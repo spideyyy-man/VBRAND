@@ -16,19 +16,19 @@ async function main() {
   await page.addInitScript(() => sessionStorage.setItem('vbrnd:intro', '1'))
 
   /* 1. deep link opens a case study directly */
-  await page.goto(URL + '/#work/atlasfold', { waitUntil: 'networkidle' })
+  await page.goto(URL + '/#work/atlas-fold', { waitUntil: 'networkidle' })
   await page.waitForTimeout(2200)
   log('deepLinkOpens', await page.locator('[role="dialog"]').count() === 1)
   log('deepLinkTitle', await page.locator('#case-title').innerText().catch(() => 'none'))
 
   /* 2. prev / next navigation rewrites the hash */
-  await page.locator('nav[aria-label="Other case studies"] button').nth(1).click()
+  await page.locator('nav[aria-label="Other concept studies"] button').nth(1).click()
   await page.waitForTimeout(500)
   log('nextProject', {
     title: await page.locator('#case-title').innerText(),
     hash: await page.evaluate(() => location.hash),
   })
-  await page.locator('nav[aria-label="Other case studies"] button').nth(0).click()
+  await page.locator('nav[aria-label="Other concept studies"] button').nth(0).click()
   await page.waitForTimeout(400)
   log('prevProject', await page.locator('#case-title').innerText())
 
@@ -42,7 +42,7 @@ async function main() {
   await page.waitForTimeout(1800)
   await page.evaluate(() => document.querySelector('#work').scrollIntoView())
   await page.waitForTimeout(500)
-  await page.locator('.work-row').first().click()
+  await page.locator('#work a[href^="#work/"]').first().click()
   await page.waitForTimeout(600)
   await page.keyboard.press('Escape')
   await page.waitForTimeout(500)
@@ -50,12 +50,22 @@ async function main() {
   log('bodyScrollRestored', await page.evaluate(() => getComputedStyle(document.body).overflow))
 
   /* 5. service CTA pre-fills the enquiry form */
-  await page.evaluate(() => document.querySelector('#service-brand-strategy').scrollIntoView())
-  await page.waitForTimeout(600)
-  const cta = page.getByRole('button', { name: /discuss brand strategy/i })
-  await cta.click()
-  await page.waitForTimeout(1400)
+  await page.evaluate(() => document.querySelector('#services').scrollIntoView())
+  await page.waitForTimeout(700)
+  await page.getByRole('tab', { name: /Brand Strategy/ }).click()
+  await page.waitForTimeout(500)
+  await page.getByRole('button', { name: /Start with Brand Strategy/i }).click()
+  await page.waitForTimeout(1500)
   log('servicePrefill', await page.inputValue('#field-service').catch(() => 'field missing'))
+
+  /* keyboard: arrows move between service tabs */
+  await page.evaluate(() => document.querySelector('#services').scrollIntoView())
+  await page.waitForTimeout(500)
+  await page.getByRole('tab', { name: /Brand Strategy/ }).focus()
+  await page.keyboard.press('ArrowDown')
+  await page.waitForTimeout(300)
+  const focusedTab = await page.evaluate(() => document.activeElement?.textContent ?? '')
+  log('tabKeyboard', /Creative Direction/.test(focusedTab) ? 'moved to next tab' : focusedTab.slice(0, 30))
 
   /* 6. client validation on the new form */
   await page.getByRole('button', { name: /compose email|send enquiry/i }).click()
@@ -63,7 +73,9 @@ async function main() {
   log('validationErrors', await page.locator('[role="alert"]').count())
   await page.fill('#field-name', 'Alex Mercer')
   await page.fill('#field-email', 'alex@brand.com')
-  await page.fill('#field-message', 'We are relaunching the roaster and need a position first.')
+  await page.selectOption('#field-service', 'Brand Strategy')
+  await page.selectOption('#field-objectives', 'Reposition an existing brand')
+  await page.fill('#field-message', 'We are relaasting the roaster and need a position first.')
   await page.getByRole('button', { name: /compose email|send enquiry/i }).click()
   await page.waitForTimeout(800)
   log('noEndpointDisclosesDraft', {

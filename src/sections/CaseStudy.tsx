@@ -66,6 +66,7 @@ export function CaseStudy({
   const index = PROJECTS.findIndex((p) => p.id === project.id)
   const prev = PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length]
   const next = PROJECTS[(index + 1) % PROJECTS.length]
+  const lead = project.images[0]
 
   return (
     <div
@@ -83,7 +84,7 @@ export function CaseStudy({
         <div className="flex min-w-0 items-baseline gap-3">
           <span className="truncate font-display text-[0.9rem] tracking-[0.18em]">{project.name}</span>
           <span className="hidden font-mono text-[0.58rem] uppercase tracking-[0.18em] opacity-50 sm:inline">
-            Concept study
+            {project.kind}
           </span>
         </div>
         <button
@@ -100,7 +101,7 @@ export function CaseStudy({
       </div>
 
       <div className="mx-auto max-w-[1280px] px-5 pb-20 pt-10 sm:px-8">
-        {/* statement */}
+        {/* claim */}
         <div className="grid grid-cols-12 gap-x-8 gap-y-8">
           <div className="col-span-12 lg:col-span-8">
             <h2
@@ -111,19 +112,19 @@ export function CaseStudy({
               {project.name}
             </h2>
             <p
-              className="mt-5 max-w-[44ch] font-display leading-snug"
+              className="mt-5 max-w-[40ch] font-display leading-snug"
               style={{ fontSize: 'clamp(1.05rem,1.7vw,1.45rem)', letterSpacing: '-0.02em' }}
             >
-              {project.summary}
+              {project.thesis}
             </p>
           </div>
           <div className="col-span-12 self-end lg:col-span-4">
             <dl className="grid grid-cols-2 gap-x-4 gap-y-4 font-mono text-[0.58rem] uppercase tracking-[0.16em]">
               {[
-                ['Discipline', project.discipline],
                 ['Sector', project.sector],
                 ['Year', project.year],
-                ['Nature', 'Concept direction'],
+                ['Nature', project.kind],
+                ['Discipline', project.deliverables[0]],
               ].map(([k, v]) => (
                 <div key={k}>
                   <dt className="opacity-45">{k}</dt>
@@ -134,53 +135,110 @@ export function CaseStudy({
           </div>
         </div>
 
-        {/* the art direction itself */}
-        <div className="mt-10 border" style={{ borderColor: hair }}>
-          <ProjectVisual project={project} />
+        {/* the photograph */}
+        {lead && (
+          <figure className="mt-10 overflow-hidden border" style={{ borderColor: hair }}>
+            <img
+              src={lead.src}
+              alt={lead.alt}
+              className="h-[240px] w-full object-cover sm:h-[360px] lg:h-[440px]"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        )}
+
+        {/* the objective */}
+        <div className="mt-12 grid grid-cols-12 gap-x-8 gap-y-8">
+          <div className="col-span-12 md:col-span-4">
+            <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] opacity-45">Objective</p>
+          </div>
+          <div className="col-span-12 md:col-span-8">
+            <p className="max-w-[58ch] text-[1rem] leading-relaxed opacity-85">{project.objective}</p>
+          </div>
         </div>
 
-        {/* the argument */}
-        <div className="mt-14 grid grid-cols-12 gap-x-8 gap-y-10">
-          {project.chapters.map((c) => (
-            <div key={c.label} className="col-span-12 md:col-span-6">
-              <div className="flex items-center gap-3">
-                <span className="h-px w-6" style={{ backgroundColor: palette.accent }} />
-                <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] opacity-60">{c.label}</p>
+        {/* the approach */}
+        <div className="mt-12 grid grid-cols-12 gap-x-8 gap-y-8 border-t pt-8" style={{ borderColor: hair }}>
+          <div className="col-span-12 md:col-span-4">
+            <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] opacity-45">Approach</p>
+          </div>
+          <div className="col-span-12 grid gap-8 md:col-span-8 sm:grid-cols-3">
+            {project.approach.map((a) => (
+              <div key={a.label}>
+                <div className="flex items-center gap-2">
+                  <span className="h-px w-4" style={{ backgroundColor: palette.accent }} />
+                  <p className="font-mono text-[0.55rem] uppercase tracking-[0.18em] opacity-60">{a.label}</p>
+                </div>
+                <p className="mt-2.5 text-[0.86rem] leading-relaxed opacity-75">{a.body}</p>
               </div>
-              <p className="mt-3 max-w-[46ch] text-[0.94rem] leading-relaxed opacity-80">{c.body}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
-        {/* deliverables + outcome */}
-        <div className="mt-14 grid grid-cols-12 gap-x-8 gap-y-10 border-t pt-8" style={{ borderColor: hair }}>
-          <div className="col-span-12 md:col-span-5">
+        {/* the system */}
+        <div className="mt-12">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] opacity-45">
+              The system, applied
+            </p>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1">
+              {project.visualNotes.map((n) => (
+                <li key={n} className="font-mono text-[0.55rem] uppercase tracking-[0.14em] opacity-40">
+                  {n}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-4 border" style={{ borderColor: hair }}>
+            <ProjectVisual project={project} />
+          </div>
+        </div>
+
+        {/* direction */}
+        <div className="mt-12 grid grid-cols-12 gap-x-8 gap-y-8 border-t pt-8" style={{ borderColor: hair }}>
+          <div className="col-span-12 md:col-span-4">
+            <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] opacity-45">Creative direction</p>
+          </div>
+          <div className="col-span-12 md:col-span-8">
+            <p className="max-w-[58ch] text-[0.95rem] leading-relaxed opacity-80">{project.direction}</p>
+          </div>
+        </div>
+
+        {/* deliverables + honesty */}
+        <div className="mt-12 grid grid-cols-12 gap-x-8 gap-y-10 border-t pt-8" style={{ borderColor: hair }}>
+          <div className="col-span-12 md:col-span-6">
             <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] opacity-45">Deliverables</p>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {project.deliverables.map((d) => (
-                <li key={d} className="flex items-center gap-3 text-[0.88rem] opacity-75">
-                  <span className="h-px w-3 shrink-0" style={{ backgroundColor: `${palette.fg}55` }} />
+                <li key={d} className="flex items-start gap-3 text-[0.86rem] opacity-75">
+                  <span className="mt-[9px] h-px w-3 shrink-0" style={{ backgroundColor: `${palette.fg}55` }} />
                   {d}
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="col-span-12 md:col-span-7">
+          <div className="col-span-12 md:col-span-6">
             <div className="flex flex-wrap items-center gap-3">
-              <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] opacity-45">Outcome</p>
+              <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] opacity-45">Status</p>
               <span
                 className="rounded-full border px-2.5 py-1 font-mono text-[0.5rem] uppercase tracking-[0.16em]"
                 style={{ borderColor: `${palette.accent}66`, color: palette.accent }}
               >
-                {project.outcome.verified ? 'Verified' : 'Not verified'}
+                Concept — not a client engagement
               </span>
             </div>
-            <p className="mt-3 max-w-[52ch] text-[0.9rem] leading-relaxed opacity-70">
-              {project.outcome.body}
+            <p className="mt-3 max-w-[52ch] text-[0.88rem] leading-relaxed opacity-70">
+              This is an original speculative direction made to show how VBRAND works: the
+              positioning, the system and the writing are ours; there is no client, no brief and no
+              verified result behind it.
             </p>
-            <p className="mt-4 border-t pt-3 font-mono text-[0.55rem] uppercase leading-relaxed tracking-[0.16em] opacity-40" style={{ borderColor: hair }}>
-              {project.note}
+            <p
+              className="mt-4 border-t pt-3 font-mono text-[0.55rem] uppercase leading-relaxed tracking-[0.16em] opacity-40"
+              style={{ borderColor: hair }}
+            >
+              Photography: Unsplash License. Not commissioned for this project.
             </p>
           </div>
         </div>
@@ -192,7 +250,7 @@ export function CaseStudy({
             className="rounded-full px-6 py-3 font-mono text-[0.66rem] uppercase tracking-[0.16em] transition-transform hover:-translate-y-px"
             style={{ backgroundColor: palette.accent, color: palette.bg }}
           >
-            Start something like this
+            Brief us on something similar
           </button>
           <a
             href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Project enquiry — ${project.name}`)}`}
@@ -202,9 +260,9 @@ export function CaseStudy({
           </a>
         </div>
 
-        {/* project navigation */}
+        {/* navigation */}
         <nav
-          aria-label="Other case studies"
+          aria-label="Other concept studies"
           className="mt-12 grid grid-cols-1 gap-px border-t sm:grid-cols-2"
           style={{ borderColor: hair, backgroundColor: hair }}
         >
@@ -219,10 +277,9 @@ export function CaseStudy({
               style={{ backgroundColor: palette.bg }}
             >
               <span className="px-1">
-                <span className="font-mono text-[0.55rem] uppercase tracking-[0.18em] opacity-45">
-                  {dir}
-                </span>
+                <span className="font-mono text-[0.55rem] uppercase tracking-[0.18em] opacity-45">{dir}</span>
                 <span className="mt-1 block font-display text-[1.05rem] tracking-[0.1em]">{p.name}</span>
+                <span className="mt-1 block max-w-[30ch] text-[0.75rem] leading-snug opacity-50">{p.thesis}</span>
               </span>
               <svg
                 width="16"
@@ -231,7 +288,7 @@ export function CaseStudy({
                 fill="none"
                 aria-hidden
                 className="mr-1 transition-transform group-hover:translate-x-0.5"
-                style={{ transform: dir === 'Previous' ? 'rotate(180deg)' : undefined }}
+                style={{ transform: dir === 'Previous' ? 'rotate(180deg)' : 'none' }}
               >
                 <path d="M3 7h11M7.5 2.5 12 7l-4.5 4.5" stroke="currentColor" strokeWidth="1.3" />
               </svg>

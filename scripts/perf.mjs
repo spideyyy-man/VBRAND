@@ -66,11 +66,15 @@ async function main() {
 
   const probes = [
     ['hero', 0],
-    ['philosophy', 2],
-    ['strategy', 4],
-    ['digital', 6],
-    ['work(3d off)', 8],
-    ['contact', 11],
+    ['problem', 2],
+    ['position', 4],
+    ['personal', 7],
+    ['services', 9],
+    ['blueprint', 12],
+    ['social', 17],
+    ['growth', 20],
+    ['work(3d off)', 22],
+    ['contact', 25],
   ]
 
   const rows = []

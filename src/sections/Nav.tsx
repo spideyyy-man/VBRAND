@@ -139,7 +139,7 @@ export function Nav({ booted }: { booted: boolean }) {
                 key={l.id}
                 onClick={() => go(l.id)}
                 aria-current={active === l.id ? 'true' : undefined}
-                className={`label link-sweep py-2 transition-colors ${
+                className={`label link-sweep inline-flex min-h-[44px] items-center py-2 transition-colors ${
                   active === l.id ? 'text-lime' : 'text-paper/74 hover:text-paper'
                 }`}
               >

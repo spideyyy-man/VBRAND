@@ -15,7 +15,7 @@ export function Footer() {
               </span>
             </div>
             <p className="mt-5 max-w-[26ch] font-display text-[1.1rem] leading-snug tracking-editorial text-paper/80">
-              Make your brand impossible to ignore.
+              Be the brand people choose.
             </p>
           </div>
 
@@ -23,15 +23,17 @@ export function Footer() {
             <p className="label mb-4 text-paper/55">Navigate</p>
             <ul className="space-y-2">
               {[
-                ['Work', 'work'],
                 ['Services', 'services'],
+                ['Method', 'method'],
+                ['Work', 'work'],
+                ['Measurement', 'measurement'],
                 ['Studio', 'studio'],
                 ['Contact', 'contact'],
               ].map(([label, id]) => (
                 <li key={id}>
                   <button
                     onClick={() => scrollToId(id, 60)}
-                    className="link-sweep block py-2 text-[0.86rem] text-paper/68 transition-colors hover:text-paper"
+                    className="link-sweep flex min-h-[40px] py-2.5 text-[0.86rem] text-paper/68 transition-colors hover:text-paper"
                   >
                     {label}
                   </button>

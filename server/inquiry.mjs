@@ -15,6 +15,7 @@ const LIMITS = {
   email: 254,
   brand: 120,
   service: 60,
+  objectives: 80,
   budget: 40,
   message: 2000,
 }
@@ -24,11 +25,23 @@ const SERVICES = [
   'Brand Strategy',
   'Creative Direction',
   'Content Production',
+  'Social Media Management',
   'Digital Presence',
-  'Marketing & Growth',
+  'Campaign Development',
+  'Growth Strategy',
 ]
 
-const BUDGETS = ['Under $5k', '$5k – $15k', '$15k – $40k', '$40k+', 'Not sure yet']
+const OBJECTIVES = [
+  'Reposition an existing brand',
+  'Launch something new',
+  'Fix an inconsistent identity',
+  'Build personal or executive presence',
+  'Produce content consistently',
+  'Grow reach and recognition',
+  'Something else',
+]
+
+const BUDGETS = ['Under $10k', '$10k – $25k', '$25k – $60k', '$60k – $120k', '$120k+', 'Not sure yet']
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const MAX_BODY = 32 * 1024
@@ -68,6 +81,11 @@ export function validate(body, now = Date.now()) {
 
   clean.service = str(body.service)
   if (clean.service && !SERVICES.includes(clean.service)) errors.service = 'Unknown service.'
+
+  clean.objectives = str(body.objectives)
+  if (clean.objectives && !OBJECTIVES.includes(clean.objectives)) {
+    errors.objectives = 'Unknown objective.'
+  }
 
   clean.budget = str(body.budget)
   if (clean.budget && !BUDGETS.includes(clean.budget)) errors.budget = 'Unknown budget range.'

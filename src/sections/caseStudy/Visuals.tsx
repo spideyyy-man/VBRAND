@@ -155,7 +155,7 @@ export function EditorialVisual({ project }: { project: Project }) {
             />
             <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
               <span className={mono} style={{ color: `${fg}99` }}>
-                Setup 01 — 85 mm
+                Setup · 85 mm
               </span>
               <span className={mono} style={{ color: accent }}>
                 f/2.0

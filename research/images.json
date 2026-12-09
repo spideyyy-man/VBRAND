@@ -1,0 +1,86 @@
+[
+  {
+    "key": "portrait-studio",
+    "query": "studio portrait dark background editorial",
+    "base": "https://images.unsplash.com/photo-1788500657759-6af4660f20eb",
+    "alt": "A woman with long dark hair in a grey vest and trousers",
+    "photographer": ""
+  },
+  {
+    "key": "portrait-exec",
+    "query": "confident businesswoman portrait natural light",
+    "base": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2",
+    "alt": "shallow focus photo of woman in gray jacket",
+    "photographer": ""
+  },
+  {
+    "key": "portrait-founder",
+    "query": "founder portrait black and white",
+    "base": "https://images.unsplash.com/photo-1506863530036-1efeddceb993",
+    "alt": "grayscale photo of woman wearing necklace and top",
+    "photographer": ""
+  },
+  {
+    "key": "campaign-outdoor",
+    "query": "outdoor advertising campaign billboard city",
+    "base": "https://images.unsplash.com/photo-1616101811331-e081942f2c7e",
+    "alt": "black and gray bicycle on road during daytime",
+    "photographer": ""
+  },
+  {
+    "key": "packaging",
+    "query": "minimal packaging design studio table",
+    "base": "https://images.unsplash.com/photo-1763705857830-30596ce48569",
+    "alt": "Wooden table displaying socks and small items",
+    "photographer": ""
+  },
+  {
+    "key": "editorial-print",
+    "query": "open magazine spread typography",
+    "base": "https://images.unsplash.com/photo-1609605348579-3123e3d40eb8",
+    "alt": "text",
+    "photographer": ""
+  },
+  {
+    "key": "social-content",
+    "query": "content creator filming phone tripod",
+    "base": "https://images.unsplash.com/photo-1759393852314-59dc00faeed3",
+    "alt": "Woman recording herself on a smartphone tripod",
+    "photographer": ""
+  },
+  {
+    "key": "retail-signage",
+    "query": "retail storefront signage minimal",
+    "base": "https://images.unsplash.com/photo-1791732775876-ce3000801ff0",
+    "alt": "A corner of a building with a green metal roof and a sign reading LIQUORS",
+    "photographer": ""
+  },
+  {
+    "key": "work-desk",
+    "query": "design studio workspace sketches",
+    "base": "https://images.unsplash.com/photo-1764737734436-7eb904d3a4ab",
+    "alt": "A person using a dial caliper to measure technical drawings on a desk",
+    "photographer": ""
+  },
+  {
+    "key": "type-specimen",
+    "query": "letterpress typography metal type close up",
+    "base": "https://images.unsplash.com/photo-1533226458520-6f71cffeaa6a",
+    "alt": "black alphabetical wall decor",
+    "photographer": ""
+  },
+  {
+    "key": "motion-set",
+    "query": "film set lighting production crew",
+    "base": "https://images.unsplash.com/photo-1612544409025-e1f6a56c1152",
+    "alt": "A film crew working on a large soundstage with lighting equipment and cameras",
+    "photographer": ""
+  },
+  {
+    "key": "texture-dark",
+    "query": "dark concrete texture minimal",
+    "base": "https://images.unsplash.com/photo-1578662996442-48f60103fc96",
+    "alt": "a black and white photo of a dark background",
+    "photographer": ""
+  }
+]

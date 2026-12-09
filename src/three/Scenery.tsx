@@ -308,61 +308,6 @@ export function StrategyNetwork() {
   )
 }
 
-export function GrowthRings() {
-  const geo = useMemo(() => {
-    const verts: number[] = []
-    const rings = 6
-    const seg = 72
-    for (let r = 1; r <= rings; r++) {
-      const rad = r * 1.45
-      for (let i = 0; i < seg; i++) {
-        const a0 = (i / seg) * Math.PI * 2
-        const a1 = ((i + 1) / seg) * Math.PI * 2
-        verts.push(Math.cos(a0) * rad, Math.sin(a0) * rad, 0, Math.cos(a1) * rad, Math.sin(a1) * rad, 0)
-      }
-    }
-    const spokes = 18
-    for (let i = 0; i < spokes; i++) {
-      const a = (i / spokes) * Math.PI * 2
-      verts.push(
-        Math.cos(a) * 1.5,
-        Math.sin(a) * 1.5,
-        0,
-        Math.cos(a) * rings * 1.45,
-        Math.sin(a) * rings * 1.45,
-        0,
-      )
-    }
-    const g = new THREE.BufferGeometry()
-    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(verts), 3))
-    return g
-  }, [])
-  const mat = useMemo(
-    () => new THREE.LineBasicMaterial({ color: '#C6FF3D', transparent: true, opacity: 0.36 }),
-    [],
-  )
-  useDispose(geo, mat)
-  const group = useRef<THREE.Group>(null)
-
-  useFrame((state) => {
-    if (!group.current || W.reduce) return
-    const t = state.clock.elapsedTime
-    const pulse = 0.94 + Math.sin(t * 0.6) * 0.06
-    group.current.scale.setScalar(pulse)
-    group.current.rotation.z = t * 0.045
-  })
-
-  return (
-    <group ref={group} position={[9, 0, -108]} rotation={[-0.24, 0.28, 0]}>
-      <lineSegments geometry={geo} material={mat} />
-      <mesh>
-        <circleGeometry args={[0.7, 24]} />
-        <meshBasicMaterial color="#C6FF3D" toneMapped={false} />
-      </mesh>
-    </group>
-  )
-}
-
 /* ------------------------------------------------------------------ */
 /* Creative direction — a mounted gallery of art-direction plates       */
 /* ------------------------------------------------------------------ */

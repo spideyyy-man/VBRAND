@@ -4,6 +4,7 @@ import { PROJECTS } from '../content/site'
 export function Work({ onOpen }: { onOpen: (id: string) => void }) {
   const [active, setActive] = useState(0)
   const project = PROJECTS[active]
+  const lead = project.images[0]
 
   return (
     <section
@@ -18,140 +19,124 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
             <p data-reveal className="label mb-5 text-ink/62">
               Selected work
             </p>
-            <h2 id="work-title" data-reveal className="display-md max-w-[22ch] text-obsidian">
-              Four brands,
-              <br />
-              four different problems.
+            <h2 id="work-title" data-reveal="mask" className="display-md max-w-[20ch] text-obsidian">
+              Four problems,
+              <br />{' '}
+              four positions.
             </h2>
           </div>
-          <p data-reveal className="max-w-[40ch] text-[0.72rem] leading-relaxed text-ink/62">
+          <p data-reveal className="max-w-[42ch] text-[0.74rem] leading-relaxed text-ink/65">
             <span className="font-mono uppercase tracking-[0.16em] text-ink/80">
-              Demonstration portfolio.
+              Concept portfolio.
             </span>{' '}
-            Original concept projects created to show how the work is built. They are not client
-            engagements and no performance figure here is a result.
+            Original speculative directions, written and designed here to show how the work is
+            argued. No client, no brief, no verified result — and no other studio&rsquo;s work
+            presented as ours.
           </p>
         </div>
 
         <div className="mt-10 grid grid-cols-12 gap-x-8 gap-y-10">
-          {/* preview */}
+          {/* the image that belongs to the selected project */}
           <div className="col-span-12 lg:col-span-5">
-            <div
-              className="relative aspect-[16/11] w-full overflow-hidden border border-ink/10 sm:aspect-[4/5] transition-colors duration-500 lg:sticky lg:top-24"
-              style={{ backgroundColor: project.palette.bg, color: project.palette.fg }}
-            >
-              <div
-                className="absolute inset-0 opacity-[0.14]"
-                style={{
-                  backgroundImage: 'linear-gradient(to right, currentColor 1px, transparent 1px)',
-                  backgroundSize: '25% 100%',
-                }}
-                aria-hidden
-              />
-              <div className="relative flex h-full flex-col justify-between p-6 sm:p-8">
-                <div className="flex items-start justify-between">
-                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] opacity-70">
-                    {project.sector}
-                  </span>
-                  <span className="font-mono text-[0.6rem] tracking-[0.2em] opacity-60">
-                    {project.year}
-                  </span>
-                </div>
-
-                <div className="pointer-events-none select-none">
-                  <div
-                    className="font-display leading-[0.8]"
-                    style={{
-                      fontSize: 'clamp(3.5rem, 9vw, 7rem)',
-                      letterSpacing: '-0.06em',
-                      color: project.palette.accent,
-                    }}
-                  >
-                    {project.mark}
+            <figure className="lg:sticky lg:top-24">
+              <div className="relative aspect-[16/11] w-full overflow-hidden border border-ink/12 sm:aspect-[4/5]">
+                {lead && (
+                  <img
+                    key={lead.src}
+                    src={lead.src}
+                    alt={lead.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                    style={{ filter: 'saturate(0.92)' }}
+                  />
+                )}
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background: `linear-gradient(180deg, ${project.palette.bg}00 55%, ${project.palette.bg}99 100%)`,
+                  }}
+                  aria-hidden
+                />
+                <figcaption
+                  className="absolute inset-x-0 bottom-0 p-5 sm:p-6"
+                  style={{ color: project.palette.fg, backgroundColor: project.palette.bg }}
+                >
+                  <div className="flex items-center gap-3">
+                    <span aria-hidden className="block h-[2px] w-6" style={{ backgroundColor: project.palette.accent }} />
+                    <span className="font-mono text-[0.58rem] uppercase tracking-[0.2em] opacity-75">
+                      {project.kind}
+                    </span>
                   </div>
-                </div>
-
-                <div>
-                  <div className="mb-4 h-px w-full" style={{ backgroundColor: project.palette.accent }} />
-                  <p className="font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-[0.95] tracking-editorial">
-                    {project.name}
+                  <p className="mt-3 max-w-[26ch] font-display text-[1.15rem] leading-snug tracking-editorial">
+                    {project.thesis}
                   </p>
-                  <p className="mt-3 max-w-[32ch] text-[0.78rem] leading-relaxed opacity-75">
-                    {project.summary}
-                  </p>
-                </div>
+                </figcaption>
               </div>
-            </div>
-            <p className="mt-3 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-ink/65">
-              Concept direction · {project.name}
-            </p>
+              <div className="mt-3 flex items-center justify-between">
+                <div className="flex items-center gap-1.5" aria-hidden>
+                  {[project.palette.bg, project.palette.accent, project.palette.fg].map((c) => (
+                    <span key={c} className="block h-3 w-3 rounded-full border border-ink/20" style={{ backgroundColor: c }} />
+                  ))}
+                </div>
+                <span className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-ink/68">
+                  Photo · Unsplash License
+                </span>
+              </div>
+            </figure>
           </div>
 
-          {/* list — real links, so case studies are addressable and openable in a new tab */}
+          {/* the index */}
           <div className="col-span-12 lg:col-span-7">
             <ul className="border-t border-ink/15">
               {PROJECTS.map((p, i) => (
-                <li key={p.id}>
+                <li key={p.id} className="border-b border-ink/15">
                   <a
                     href={`#work/${p.id}`}
-                    className="work-row group border-b border-ink/15"
-                    style={
-                      {
-                        '--bg': p.palette.bg,
-                        '--fg': p.palette.fg,
-                      } as React.CSSProperties
-                    }
-                    data-active={i === active ? 'true' : undefined}
-                    onMouseEnter={() => setActive(i)}
-                    onFocus={() => setActive(i)}
                     onClick={(e) => {
                       e.preventDefault()
                       onOpen(p.id)
                     }}
+                    onMouseEnter={() => setActive(i)}
+                    onFocus={() => setActive(i)}
+                    className="group flex items-start gap-4 py-6 sm:gap-6"
                   >
-                    <div className="grid grid-cols-12 items-center gap-4 px-2 py-7 sm:px-4">
-                      <div className="col-span-9 sm:col-span-6">
-                        <p className="font-display text-[clamp(1.35rem,2.4vw,2rem)] leading-none tracking-editorial">
+                    <span className="mt-1 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-ink/65">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+
+                    <span className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <span className="font-display text-[clamp(1.4rem,3vw,2.1rem)] leading-none tracking-tightest text-obsidian transition-opacity duration-300 group-hover:opacity-60">
                           {p.name}
-                        </p>
-                        <p className="work-row__meta mt-2 font-mono text-[0.6rem] uppercase tracking-[0.18em] sm:hidden">
-                          {p.discipline}
-                        </p>
-                      </div>
-                      <div className="col-span-3 hidden sm:block">
-                        <p className="work-row__meta font-mono text-[0.62rem] uppercase leading-relaxed tracking-[0.14em]">
-                          {p.discipline}
-                        </p>
-                      </div>
-                      <div className="col-span-3 hidden lg:block">
-                        <p className="work-row__meta font-mono text-[0.62rem] uppercase tracking-[0.14em]">
+                        </span>
+                        <span className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-ink/65">
                           {p.sector}
-                        </p>
-                      </div>
-                      <div className="col-span-2 hidden sm:block">
-                        <p className="work-row__meta font-mono text-[0.62rem] tracking-[0.14em]">{p.year}</p>
-                      </div>
-                      <div className="col-span-3 flex justify-end sm:col-span-1">
-                        <svg
-                          className="work-row__arrow"
-                          width="16"
-                          height="16"
-                          viewBox="0 0 16 16"
-                          fill="none"
-                          aria-hidden
-                        >
-                          <path d="M3 13 13 3M5.5 3H13v7.5" stroke="currentColor" strokeWidth="1.3" />
-                        </svg>
-                      </div>
-                    </div>
+                        </span>
+                      </span>
+                      <span className="mt-2 block max-w-[44ch] text-[0.9rem] leading-relaxed text-ink/70">
+                        {p.thesis}
+                      </span>
+                      <span className="mt-3 inline-flex items-center gap-2 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-ink/70 transition-colors group-hover:text-obsidian">
+                        Read the concept
+                        <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                      </span>
+                    </span>
+
+                    <span
+                      aria-hidden
+                      className="mt-1 hidden h-10 w-1 shrink-0 sm:block"
+                      style={{ backgroundColor: active === i ? p.palette.accent : 'transparent' }}
+                    />
                   </a>
                 </li>
               ))}
             </ul>
 
-            <p data-reveal className="mt-8 max-w-[46ch] text-[0.82rem] leading-relaxed text-ink/62">
-              Each case study is a design argument: the problem, the strategy, the direction, the
-              execution and the deliverables.
+            <p className="mt-8 max-w-[46ch] text-[0.78rem] leading-relaxed text-ink/70">
+              Each study shows the objective, the position taken, the system that followed and what
+              was produced. Photography is licensed stock used to stand in for a shoot that would be
+              commissioned on a real engagement.
             </p>
           </div>
         </div>

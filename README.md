@@ -42,68 +42,61 @@ object read inside `useFrame`).
 
 ---
 
-## Architecture
+## Architecture — a 26-scene journey
+
+The site is one continuous scroll through five chapters. Scene numbers are **never shown**
+(label text only ever names the idea). `[data-act]` elements mark where each scene begins and
+must stay in the same order as `CAM_KEYS` in `src/three/path.ts` — 26 keys, 26 scenes.
+
+```
+Opening      identity · enter · problem · transformation
+Identity     position · anatomy · perception · personal · signature · services
+Strategy     difference · audience · blueprint · execution
+Creative     art-direction · content · digital · social
+Influence    distribution · engagement · growth · ecosystem
+Proof        work · before/after
+Studio       studio · contact
+```
 
 ```
 src/
-  App.tsx                  composition, reveal wiring, hash routing for case studies
-  brand/SignatureMark.tsx  the A mark (nav / intro / footer / favicon)
-  content/site.ts          all copy, services and project data
-  lib/
-    scroll.ts              single scroll store, act blending, anchors
-    useReveals.ts          GSAP ScrollTrigger batch reveals + parallax
-    device.ts              GPU/perf tier detection and per-tier budgets
-    inquiry.ts             service/project → contact form handoff
-  three/
-    Experience.tsx         canvas, lighting, environment, error boundary
-    CameraRig.tsx          the one continuous camera move
-    path.ts                13 camera keys + Catmull-Rom curves + shared world state
-    geometry.ts            extruded A letterform, gradients, seeded random
-    Atmosphere.tsx         camera-following skydome + receding grid floor
-    SignatureA.tsx         the mark: metal frame, lime inlay, edge drawing
-    Dust.tsx               two point clouds
-    Scenery.tsx            pillars, portrait panels, gallery, screens, networks, slabs
-  sections/                one component per scene; capabilities/ holds the six services
+  App.tsx                  composition, hash routing for case studies, lazy 3D chunk
+  brand/SignatureMark.tsx  the A mark
+  content/site.ts          services, projects, method, measurement, studio data
+  content/narrative.ts     the long-form story: anatomy, perception, personas,
+                           blueprint, distribution, engagement model, closing
+  lib/                     scroll store, reveals, device tiers, form handoff
+  sections/                one component per scene (26 of them)
+  sections/Scene.tsx       shared scene shell (label / title / intro / body)
   sections/caseStudy/      four distinct case-study compositions
-  styles/index.css         tokens, type ramp, reveal primitives, chart bars
+  three/
+    Experience.tsx         canvas, lighting, error boundary, canvas opacity per act
+    CameraRig.tsx          the single continuous camera move
+    path.ts                26 camera keys + Catmull-Rom curves + shared world state
+    Scenery.tsx            pillars, portraits, network, screens, panels, gallery, slabs
+    Zones.tsx              chaos field, identity stack, social wall, ecosystem web
+    SignatureA.tsx / Atmosphere.tsx / Dust.tsx / geometry.ts
 server/inquiry.mjs         validated, rate-limited enquiry endpoint
 scripts/                   QA harness (Playwright + real server tests)
 ```
 
 ### Scroll → 3D
 
-One source of truth for scroll (`lib/scroll.ts`). The DOM writes to it on scroll
-(rAF-throttled); the camera reads it inside `useFrame`. **No scroll value enters React
-state**, so scrolling cannot re-render the page while the GPU draws.
+One source of truth (`lib/scroll.ts`). The DOM writes on scroll; the camera reads inside
+`useFrame`. **No scroll value enters React state**, so scrolling never re-renders the page
+while the GPU draws. `actBlend()` returns a fractional act; that is damped and sampled from
+two Catmull-Rom curves. Damping is frame-rate independent and scroll-velocity aware.
 
-`[data-act]` elements mark where each scene begins. `actBlend()` returns a fractional act
-(e.g. `3.4`); that value is damped and sampled from two Catmull-Rom curves (position and
-look-at). Damping is frame-rate independent *and* scroll-velocity aware, so a fast flick
-catches up and a slow read stays deliberate. FOV interpolates between keys (34° on the mark,
-56° inside it).
+The canvas is mounted **after first paint** (idle callback), loads as its own chunk, and is
+faded out with `frameloop: 'never'` across the two light scenes (Work, Before/After) so the
+GPU idles while the visitor reads.
 
-### The thirteen scenes
+### Performance notes
 
-| # | Scene | Section | Notes |
-|---|---|---|---|
-| 0 | The A | `Hero` | mark composed in the right half, headline left |
-| 1 | Enter the identity | hero transition band | camera dives through the counter |
-| 2 | The philosophy | `Philosophy` | past the monoliths |
-| 3 | Personal branding | `capabilities/Personal` | editorial portrait panels |
-| 4 | Brand strategy | `capabilities/Strategy` | connected node field |
-| 5 | Creative direction | `capabilities/Direction` | mounted gallery wall |
-| 6 | Content production | `capabilities/Content` | floating work surfaces |
-| 7 | Digital presence | `capabilities/Digital` | vertical screen cluster |
-| 8 | Marketing & growth | `capabilities/Growth` | expanding rings |
-| 9 | Selected work | `Work` | light section, canvas hidden |
-| 10 | The transformation | `Transformation` | canvas hidden |
-| 11 | The studio | `Studio` | opaque commercial section |
-| 12 | Start something different | `Contact` | the mark returns, visible behind a scrim |
-
-No scene numbers appear in the UI. The canvas fades out and switches to `frameloop: 'never'`
-across scenes 9–11 so the GPU idles through the portfolio and studio sections.
-
----
+Scene density is tiered (`lib/device.ts`). The new zones share one geometry and a four-material
+pool rather than allocating per card, and the social wall memoises its plane/edge geometries —
+both were found by the frame-rate probe, which after the fix reads 60 fps at all ten sampled
+scenes (p50 16.6–16.7 ms).
 
 ## Contact form
 
@@ -146,16 +139,16 @@ survive reload, close with Back or Escape, trap focus, and have previous/next na
 Measured on the development machine — Windows, **Intel Iris Xe integrated graphics**,
 1440×900, production build, Chromium (headed, real GPU).
 
-| Metric | Before hardening | After hardening |
-|---|---|---|
-| FPS, median sustained (hero / philosophy / strategy / digital / contact) | 59–60 | **60 / 60 / 60 / 60 / 60**, 1–4% hitches, p95 19–23 ms |
-| LCP | 1076 ms (single run) | **median ~1.1 s** (0.73–1.68 s across runs; one 3.1 s outlier under OS load) |
-| CLS | 0.0011 | **0.006–0.008** (threshold is 0.1) |
-| TTFB | 72 ms | 104 ms (local variance) |
-| Transferred JS+CSS+fonts | 478 kB | 485 kB (four case studies added) |
-| Draw calls / triangles | 63 / 5.2k | 15–72 / 5.2k depending on scene |
-| Contrast failures (AA) | 0 | **0** (at real opacity values — see note) |
-| Console errors | 0 | **0** |
+| Metric | Result on the 26-scene build |
+|---|---|
+| FPS, median sustained across 10 sampled scenes | **60 at every scene**, p50 16.6–16.7 ms, 0–12% hitches |
+| LCP | **1.04–1.39 s** (three consecutive runs) |
+| CLS | **0.011** (threshold 0.1) |
+| Page length | 26 scenes · ~29,800 px · ~33 screens |
+| Draw calls / triangles | 7–132 / 4.1k–7.1k depending on scene |
+| Contrast failures (AA) | **0** at 1440×900 and 390×844 |
+| Console errors | **0** |
+| Production bundle | app 424 kB (138 kB gzip) + lazy 3D chunk 992 kB (268 kB gzip) |
 
 How the budget is held: per-tier scene density (`lib/device.ts`), adaptive DPR via drei
 `PerformanceMonitor`, one material/geometry per object type with explicit disposal, no

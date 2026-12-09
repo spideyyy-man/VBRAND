@@ -1,109 +1,122 @@
-import { ENGAGEMENTS, PROCESS } from '../content/site'
+import { COLLABORATION, PROCESS_STEPS, STUDIO_PHILOSOPHY } from '../content/narrative'
+import { ENGAGEMENTS, STUDIO } from '../content/site'
 
 export function Studio() {
   return (
     <section
       id="studio"
       data-act="studio"
-      className="relative z-10 border-t border-paper/10 bg-obsidian py-[12vh]"
       aria-labelledby="studio-title"
+      className="relative z-10 border-t border-paper/10 py-[10vh] md:py-[14vh]"
     >
       <div className="shell">
+        {/* philosophy */}
         <div className="grid grid-cols-12 gap-x-8 gap-y-10">
-          <div className="col-span-12 lg:col-span-7">
+          <div className="col-span-12 lg:col-span-6">
             <p data-reveal className="label mb-5">
-              The studio
+              {STUDIO_PHILOSOPHY.label}
             </p>
-            <h2 id="studio-title" data-reveal className="display-md max-w-[18ch]">
-              Small studio.
-              <br />
-              Long horizon.
+            <h2 id="studio-title" data-reveal="mask" className="display-md max-w-[16ch]">
+              {STUDIO_PHILOSOPHY.claim.split('. ')[0]}.
+              <br />{' '}
+              {STUDIO_PHILOSOPHY.claim.split('. ')[1]}
             </h2>
+            <p data-reveal className="mt-8 max-w-[40ch] font-display text-[clamp(1.05rem,1.7vw,1.35rem)] leading-snug tracking-editorial text-paper/90">
+              {STUDIO_PHILOSOPHY.body}
+            </p>
           </div>
-          <div className="col-span-12 lg:col-span-4 lg:col-start-9">
-            <p data-reveal className="text-[0.94rem] leading-relaxed text-paper/74">
-              VBRAND is a brand studio working with founders and teams who would rather be remembered
-              than noticed.
+
+          <div className="col-span-12 lg:col-span-5 lg:col-start-8">
+            <p data-reveal className="text-[0.92rem] leading-relaxed text-paper/72">
+              {STUDIO.body}
             </p>
-            <p data-reveal className="mt-4 text-[0.94rem] leading-relaxed text-paper/55">
-              We keep the core small and assemble specialists per engagement — strategy, design, film
-              and development — so the team is exactly as large as the problem.
-            </p>
-            <div className="mt-6 border-t border-paper/10 pt-4">
-              <p className="label text-paper/55">
-                No invented team page. Collaborators are named in proposals, per project.
-              </p>
+
+            <div className="mt-8 border-t border-paper/10 pt-5">
+              <h3 className="label mb-4 text-paper/55">What we do not do</h3>
+              <ul className="space-y-2.5">
+                {STUDIO.not.map((n) => (
+                  <li key={n} className="flex items-baseline gap-3 text-[0.86rem] leading-relaxed text-paper/62">
+                    <span aria-hidden className="font-mono text-[0.7rem] text-lime">×</span>
+                    {n}
+                  </li>
+                ))}
+              </ul>
             </div>
+
+            <p className="mt-6 border-t border-paper/10 pt-4 font-mono text-[0.6rem] uppercase leading-relaxed tracking-[0.12em] text-paper/58">
+              No team page, no office photographs, no founding myth. Collaborators are named in the
+              proposal, not on a website.
+            </p>
           </div>
         </div>
 
-        {/* process */}
+        {/* the process — six stages, each with an artefact */}
         <div className="mt-20">
-          <div className="flex items-end justify-between border-b border-paper/10 pb-4">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-paper/10 pb-4">
             <p data-reveal className="label">
-              Process
+              How the work runs
             </p>
-            <p data-reveal className="label text-paper/55">
-              Four movements
+            <p data-reveal className="label text-paper/64">
+              Every stage ends in something you own
             </p>
           </div>
-          <ul>
-            {PROCESS.map((p, i) => (
+
+          <ol className="grid gap-px overflow-hidden rounded-sm bg-paper/10 sm:grid-cols-2 xl:grid-cols-3">
+            {PROCESS_STEPS.map((s, i) => (
               <li
-                key={p.step}
+                key={s.n}
                 data-reveal
-                className="group grid grid-cols-12 items-baseline gap-4 border-b border-paper/10 py-7 transition-colors duration-500 hover:bg-paper/[0.03]"
-                style={{ ['--d' as string]: `${i * 70}ms` }}
+                className="group bg-obsidian p-6 transition-colors duration-500 hover:bg-[#151515]"
+                style={{ ['--d' as string]: `${i * 55}ms` }}
               >
-                <div className="col-span-12 sm:col-span-4 lg:col-span-3">
-                  <p className="font-display text-[clamp(1.3rem,2.2vw,1.8rem)] tracking-editorial text-paper">
-                    <span className="mr-3 inline-block h-[7px] w-[7px] rounded-full bg-paper/20 align-middle transition-colors duration-500 group-hover:bg-lime" />
-                    {p.step}
-                  </p>
+                <div className="flex items-center justify-between">
+                  <span className="label text-lime">{s.n}</span>
+                  <span className="font-mono text-[0.52rem] uppercase tracking-[0.14em] text-paper/58">
+                    {s.out}
+                  </span>
                 </div>
-                <div className="col-span-12 sm:col-span-6 lg:col-span-6">
-                  <p className="max-w-[46ch] text-[0.9rem] leading-relaxed text-paper/68">{p.body}</p>
-                </div>
-                <div className="col-span-12 sm:col-span-2 lg:col-span-3">
-                  <p className="label text-paper/55 sm:text-right">{p.meta}</p>
-                </div>
+                <h3 className="mt-4 font-display text-[1.15rem] uppercase tracking-[0.02em] text-paper">
+                  {s.name}
+                </h3>
+                <p className="mt-2 text-[0.84rem] leading-relaxed text-paper/58">{s.body}</p>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
 
-        {/* engagements */}
-        <div className="mt-20">
-          <div className="flex items-end justify-between border-b border-paper/10 pb-4">
-            <p data-reveal className="label">
-              How to work together
+        {/* collaboration */}
+        <div className="mt-20 grid grid-cols-12 gap-x-8 gap-y-10 border-t border-paper/10 pt-10">
+          <div className="col-span-12 lg:col-span-5">
+            <p className="label mb-4">{COLLABORATION.label}</p>
+            <h3 className="font-display text-[clamp(1.3rem,2.4vw,1.9rem)] leading-tight tracking-editorial text-paper">
+              {COLLABORATION.claim}
+            </h3>
+            <p className="mt-4 max-w-[40ch] text-[0.88rem] leading-relaxed text-paper/62">
+              {COLLABORATION.body}
             </p>
           </div>
-          <div className="grid grid-cols-1 gap-px bg-paper/10 md:grid-cols-3">
-            {ENGAGEMENTS.map((e, i) => (
-              <div
-                key={e.name}
-                data-reveal
-                className="group flex flex-col justify-between bg-obsidian px-2 py-8 transition-colors duration-500 hover:bg-graphite/40 sm:px-6"
-                style={{ ['--d' as string]: `${i * 80}ms` }}
-              >
-                <div>
-                  <div className="flex items-baseline justify-between">
-                    <p className="font-display text-[1.35rem] tracking-editorial">{e.name}</p>
-                    <p className="label text-lime">{e.price}</p>
-                  </div>
-                  <p className="mt-4 max-w-[30ch] text-[0.88rem] leading-relaxed text-paper/62">{e.body}</p>
+
+          <div className="col-span-12 lg:col-span-6 lg:col-start-7">
+            <dl className="border-t border-paper/12">
+              {COLLABORATION.terms.map((t) => (
+                <div key={t.k} className="grid grid-cols-3 gap-4 border-b border-paper/12 py-3.5">
+                  <dt className="label col-span-1 text-paper/62">{t.k}</dt>
+                  <dd className="col-span-2 text-[0.86rem] leading-relaxed text-paper/70">{t.v}</dd>
                 </div>
-                <ul className="mt-8 space-y-2 border-t border-paper/10 pt-4">
-                  {e.items.map((it) => (
-                    <li key={it} className="label flex items-center gap-2 text-paper/55">
-                      <span className="h-px w-3 bg-paper/30" />
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+              ))}
+            </dl>
+
+            <div className="mt-8 grid gap-px overflow-hidden rounded-sm bg-paper/10 md:grid-cols-3">
+              {ENGAGEMENTS.map((e) => (
+                <div key={e.name} className="bg-obsidian px-4 py-5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <p className="font-display text-[1.05rem] tracking-editorial text-paper">{e.name}</p>
+                    <p className="font-mono text-[0.55rem] uppercase tracking-[0.1em] text-lime">{e.length}</p>
+                  </div>
+                  <p className="mt-2 text-[0.78rem] leading-relaxed text-paper/55">{e.body}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

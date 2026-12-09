@@ -46,8 +46,8 @@ export function Hero({ booted }: { booted: boolean }) {
         <div ref={root} className="shell">
           <div className="flex items-start justify-between gap-6">
             <p data-hero-fade className="label max-w-[16ch] leading-relaxed">
-              VBRAND — creative studio <span className="text-paper/55">/</span> identity, strategy,
-              presence
+              VBRAND — brand &amp; creative studio <span className="text-paper/55">/</span> identity,
+              strategy, content, presence
             </p>
             <p data-hero-fade className="label flex items-center gap-2 whitespace-nowrap">
               <span
@@ -66,7 +66,7 @@ export function Hero({ booted }: { booted: boolean }) {
                 className="display block text-paper"
                
               >
-                Make your brand
+                Be the brand{' '}
               </span>
             </span>
             <span className="block overflow-hidden">
@@ -75,12 +75,12 @@ export function Hero({ booted }: { booted: boolean }) {
                 className="display text-outline block"
                
               >
-                impossible to
+                people{' '}
               </span>
             </span>
             <span className="block overflow-hidden">
               <span data-hero-line className="display block text-paper">
-                ignore<span className="text-lime">.</span>
+                choose<span className="text-lime">.</span>
               </span>
             </span>
           </h1>
@@ -89,8 +89,9 @@ export function Hero({ booted }: { booted: boolean }) {
           <div className="mt-[6vh] grid grid-cols-12 items-end gap-x-6 gap-y-8">
             <div className="col-span-12 lg:col-span-6">
               <p data-hero-fade className="lede text-[1.02rem] leading-relaxed text-paper/80">
-                We build the identity, the strategy and the digital presence that make a brand the only
-                sensible choice in its category.
+                A brand and creative studio for founders, executives and teams whose reputation has
+                outgrown how they are seen. Strategy, identity, content and presence — built as one
+                system, not four projects.
               </p>
             </div>
             <div data-hero-fade className="col-span-12 flex flex-wrap items-center gap-3 lg:col-span-6 lg:justify-end">
@@ -110,9 +111,9 @@ export function Hero({ booted }: { booted: boolean }) {
         {/* footer meta */}
         <div className="shell mt-10">
           <div className="grid grid-cols-2 gap-y-3 border-t border-paper/10 pt-5 sm:grid-cols-4">
-            <p className="label">Branding</p>
-            <p className="label">Strategy</p>
-            <p className="label">Production</p>
+            <p className="label">Personal branding</p>
+            <p className="label">Brand strategy</p>
+            <p className="label">Creative direction</p>
             <p className="label flex items-center gap-2 text-paper/74">
               Scroll to enter
               <svg width="10" height="14" viewBox="0 0 10 14" fill="none" aria-hidden>
@@ -127,7 +128,7 @@ export function Hero({ booted }: { booted: boolean }) {
       <div className="relative h-[100svh]">
         <div data-act="enter" className="absolute left-0 top-0 h-px w-px" aria-hidden />
         <div className="pointer-events-none absolute inset-x-0 bottom-10 flex justify-center">
-          <span className="label text-paper/55">Enter the identity</span>
+          <span className="label text-paper/55">Enter the work</span>
         </div>
       </div>
     </section>

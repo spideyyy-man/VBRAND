@@ -1,0 +1,258 @@
+{
+  "arch": [
+    {
+      "src": "https://images.unsplash.com/photo-1546414701-81cc6963c67f",
+      "alt": "landscape photography of gray concrete building"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1600730424902-a3a3be6af112",
+      "alt": "gray concrete building under blue sky during daytime"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1484882918957-e9f6567be3c8",
+      "alt": "grayscale photo of concrete building"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1626116826759-1cf1ace3aca5",
+      "alt": "brown concrete building with glass windows"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1760389944963-3f2d0d56a1e3",
+      "alt": "Modern concrete building with geometric balconies"
+    }
+  ],
+  "magazine": [
+    {
+      "src": "https://images.unsplash.com/photo-1643485839726-c9d4fac1c9bd",
+      "alt": "a book opened to a page with markers on it"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1640497089714-cc7b247790e3",
+      "alt": "a book opened to a page with pictures of people"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1678120242187-bd7d8a98e3db",
+      "alt": "a magazine sitting on top of a table"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1721491702252-dafcd4169a51",
+      "alt": "A white book with black and white designs on it"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1623413838834-313b61b34064",
+      "alt": "a book with a red don't crush print on it"
+    }
+  ],
+  "device": [
+    {
+      "src": "https://images.unsplash.com/photo-1735948055457-8d816fb80a87",
+      "alt": "A desk with a computer on top of it"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1520583457224-aee11bad5112",
+      "alt": "MacBook Pro open near black Canon mug"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1599206896158-17641638f5b5",
+      "alt": "silver ipad on black table"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1643114964010-8b077e281a50",
+      "alt": "a desk with a keyboard and a monitor"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1586202690666-e1f32e218afe",
+      "alt": "macbook pro on brown wooden table"
+    }
+  ],
+  "package": [
+    {
+      "src": "https://images.unsplash.com/photo-1781157080927-934c869f8889",
+      "alt": "Pastel-colored giorgio morandi boxes with vase outlines on a shelf"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1772211402680-e93766d859b6",
+      "alt": "Wooden hand holding a yellow flower with petals scattered"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1772191530787-b9546da02fbc",
+      "alt": "White cream jar with gold accents on tiered display"
+    }
+  ],
+  "film": [
+    {
+      "src": "https://images.unsplash.com/photo-1612544409025-e1f6a56c1152",
+      "alt": "A film crew working on a large soundstage with lighting equipment and cameras"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1603126004372-e63e3b53934b",
+      "alt": "silhouette of people standing on stage"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1518929458119-e5bf444c30f4",
+      "alt": "four men standing outside Feed and Grain store"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1496559249665-c7e2874707ea",
+      "alt": "man taking photo of another man"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1579912437184-595291124a34",
+      "alt": "black dslr camera on brown cardboard box"
+    }
+  ],
+  "portrait-dark": [
+    {
+      "src": "https://images.unsplash.com/photo-1587397845856-e6cf49176c70",
+      "alt": "man in black crew neck shirt"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1596502059330-be10388e3ba0",
+      "alt": "man in white dress shirt"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1533101585792-27f81a845550",
+      "alt": "low-light photography of man wearing blue collared shirt"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1628619487942-01c58eed5c33",
+      "alt": "man in black crew neck shirt wearing eyeglasses"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1623143819953-fe376df5cb04",
+      "alt": "a man in the dark with a mustache"
+    }
+  ],
+  "portrait-natural": [
+    {
+      "src": "https://images.unsplash.com/photo-1559433804-f883aa33026a",
+      "alt": "woman standing and looking through glass window"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1730887764783-44756f8dc874",
+      "alt": "A woman sitting on a window sill looking out the window"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1579983880984-a202306861b7",
+      "alt": "woman in black shirt in grayscale photography"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1771148885669-bd3e3a1af640",
+      "alt": "Young woman in front of ornate window at sunset"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1651769852103-29f8305969d4",
+      "alt": "a woman wearing a hat"
+    }
+  ],
+  "sketch": [
+    {
+      "src": "https://images.unsplash.com/photo-1501618669935-18b6ecb13d6d",
+      "alt": "black and silver retractable pen on blank book"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1523726491678-bf852e717f6a",
+      "alt": "blue ballpoint pen on white notebook"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1581464668854-0da56c32393c",
+      "alt": "person writing on white notebook"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1685661242103-888850e9b8b8",
+      "alt": "a person writing on a piece of paper with a pen"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1493421419110-74f4e85ba126",
+      "alt": "man writing on paper in front of DSLR"
+    }
+  ],
+  "billboard": [
+    {
+      "src": "https://images.unsplash.com/photo-1639054515827-41fb52f3058d",
+      "alt": "a man walking past a large advertisement of a woman wearing a red hat"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1763029642343-aed2718052a3",
+      "alt": "Neon signs and blurred car lights at night"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1764745224194-047d46e2f94e",
+      "alt": "O canada! sign above healthy planet store"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1736994474570-f8f6fb193f71",
+      "alt": "A city street at night with tall buildings"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1791823573814-c8a1bce3772e",
+      "alt": "A wide city street with cars and a white van under a metal overhead sign structure"
+    }
+  ],
+  "creative-team": [
+    {
+      "src": "https://images.unsplash.com/photo-1752650736677-94fe8cdb9d5c",
+      "alt": "Two women look at photos at a table"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1731917668002-3350dfae3464",
+      "alt": "A table and chairs in a room"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1675184189511-660ed7dd880d",
+      "alt": "a wooden table with four chairs next to it"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1735817558469-5a87e5994d35",
+      "alt": "A cell phone sitting on top of a table"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1747202145473-662773dd0ba6",
+      "alt": "Image editing on a tablet with photography gear"
+    }
+  ],
+  "signage": [
+    {
+      "src": "https://images.unsplash.com/photo-1605513524006-063ed6ed31e7",
+      "alt": "white dress shirt hanging on brown wooden cabinet"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1633509524117-6482f9c35a33",
+      "alt": "a window with a sign that reads 9 %"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1567360145036-e9ed8c99c969",
+      "alt": "architectural photo of white and black window panels"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1678270835396-458b0cd89468",
+      "alt": "a red neon sign that reads i am bold"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1765448806017-cc2c746a0f35",
+      "alt": "Modern coffee shop exterior at night with illuminated sign"
+    }
+  ],
+  "texture-paper": [
+    {
+      "src": "https://images.unsplash.com/photo-1601662528567-526cd06f6582",
+      "alt": "white textured paper or plaster surface"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1712145176570-6cb1d98a126a",
+      "alt": "a close up of a piece of white paper"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1706790608898-eaa96ece269c",
+      "alt": "a black and white photo of a snow covered ground"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1603513492128-ba7bc9b3e143",
+      "alt": "white printer paper on white surface"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1776278515671-fe179ba9cfd3",
+      "alt": "A wrinkled light brown paper texture"
+    }
+  ]
+}

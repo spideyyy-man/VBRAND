@@ -3,16 +3,28 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Nav } from './sections/Nav'
 import { Intro } from './sections/Intro'
 import { Hero } from './sections/Hero'
-import { Philosophy } from './sections/Philosophy'
-import { CapabilitiesIntro } from './sections/capabilities/Intro'
-import { PersonalBranding } from './sections/capabilities/Personal'
-import { BrandStrategy } from './sections/capabilities/Strategy'
-import { CreativeDirection } from './sections/capabilities/Direction'
-import { ContentProduction } from './sections/capabilities/Content'
-import { DigitalPresence } from './sections/capabilities/Digital'
-import { GrowthInfluence } from './sections/capabilities/Growth'
-import { Work } from './sections/Work'
+import { Problem } from './sections/Problem'
 import { Transformation } from './sections/Transformation'
+import { Position } from './sections/Position'
+import { Anatomy } from './sections/Anatomy'
+import { Perception } from './sections/Perception'
+import { Personal } from './sections/Personal'
+import { Signature } from './sections/Signature'
+import { Services } from './sections/Services'
+import { Difference } from './sections/Difference'
+import { Audience } from './sections/Audience'
+import { Blueprint } from './sections/Blueprint'
+import { Execution } from './sections/Execution'
+import { ArtDirection } from './sections/ArtDirection'
+import { ContentFormats } from './sections/ContentFormats'
+import { Digital } from './sections/Digital'
+import { Social } from './sections/Social'
+import { Distribution } from './sections/Distribution'
+import { Engagement } from './sections/Engagement'
+import { Growth } from './sections/Growth'
+import { Ecosystem } from './sections/Ecosystem'
+import { Work } from './sections/Work'
+import { BeforeAfter } from './sections/BeforeAfter'
 import { Studio } from './sections/Studio'
 import { Contact } from './sections/Contact'
 import { Footer } from './sections/Footer'
@@ -162,16 +174,28 @@ export default function App() {
 
       <main className="relative z-10">
         <Hero booted={booted} />
-        <Philosophy />
-        <CapabilitiesIntro />
-        <PersonalBranding />
-        <BrandStrategy />
-        <CreativeDirection />
-        <ContentProduction />
-        <DigitalPresence />
-        <GrowthInfluence />
-        <Work onOpen={openProject} />
+        <Problem />
         <Transformation />
+        <Position />
+        <Anatomy />
+        <Perception />
+        <Personal />
+        <Signature />
+        <Services />
+        <Difference />
+        <Audience />
+        <Blueprint />
+        <Execution />
+        <ArtDirection />
+        <ContentFormats />
+        <Digital />
+        <Social />
+        <Distribution />
+        <Engagement />
+        <Growth />
+        <Ecosystem />
+        <Work onOpen={openProject} />
+        <BeforeAfter />
         <Studio />
         <Contact />
         <Footer />

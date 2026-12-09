@@ -10,12 +10,12 @@ import {
   ContentScreens,
   DigitalPanels,
   GalleryWall,
-  GrowthRings,
   Pillars,
   PortraitFrames,
   StrategyNetwork,
   StudioSlabs,
 } from './Scenery'
+import { ChaosField, EcosystemWeb, IdentityStack, SocialWall } from './Zones'
 import { W } from './path'
 import { actBlend, onScroll } from '../lib/scroll'
 import { PERF, getTier } from '../lib/device'
@@ -23,10 +23,10 @@ import { usePrefersReducedMotion } from '../lib/usePrefersReducedMotion'
 
 /** How visible the WebGL world is, per act. Keeps the GPU idle in light sections. */
 function canvasOpacity(f: number) {
-  if (f < 8.45) return 1
-  if (f < 8.95) return 1 - (f - 8.45) / 0.5
-  if (f < 11.45) return 0
-  if (f < 11.8) return (f - 11.45) / 0.35
+  if (f < 21.45) return 1
+  if (f < 21.9) return 1 - (f - 21.45) / 0.45
+  if (f < 23.5) return 0
+  if (f < 23.9) return (f - 23.5) / 0.4
   return 1
 }
 
@@ -156,13 +156,16 @@ export function Experience() {
             <Atmosphere />
             <SignatureA />
             <Dust />
+            <ChaosField />
+            <IdentityStack />
             <Pillars />
             <PortraitFrames />
             <StrategyNetwork />
             <ContentScreens />
             <DigitalPanels />
             <GalleryWall />
-            <GrowthRings />
+            <SocialWall />
+            <EcosystemWeb />
             <StudioSlabs />
           </Suspense>
         </Canvas>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BUDGETS, CONTACT_EMAIL, SERVICES } from '../content/site'
+import { BUDGETS, CONTACT_EMAIL, PROJECT_GOALS, SERVICES } from '../content/site'
 import { scrollToId } from '../lib/scroll'
 import { onInquiry } from '../lib/inquiry'
 
@@ -8,6 +8,7 @@ type Fields = {
   email: string
   brand: string
   service: string
+  objectives: string
   budget: string
   message: string
   website: string // honeypot — must stay empty
@@ -20,6 +21,7 @@ const EMPTY: Fields = {
   email: '',
   brand: '',
   service: '',
+  objectives: '',
   budget: '',
   message: '',
   website: '',
@@ -65,6 +67,7 @@ export function Contact() {
     email: v.email.trim(),
     brand: v.brand.trim(),
     service: v.service,
+    objectives: v.objectives,
     budget: v.budget,
     message: v.message.trim(),
     website: v.website,
@@ -78,6 +81,7 @@ export function Contact() {
       `Email: ${v.email}`,
       `Brand: ${v.brand || '—'}`,
       `Interested in: ${v.service || '—'}`,
+      `Objective: ${v.objectives || '—'}`,
       `Budget: ${v.budget || '—'}`,
       '',
       v.message,
@@ -90,6 +94,8 @@ export function Contact() {
     if (!v.name.trim()) next.name = 'Please add your name.'
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim()))
       next.email = 'A working email address is required.'
+    if (!v.service) next.service = 'Choose the service closest to what you need.'
+    if (!v.objectives) next.objectives = 'Pick the outcome you are after.'
     if (v.message.trim().length < 12)
       next.message = 'A sentence or two is enough — twelve characters minimum.'
     if (v.message.length > 2000) next.message = 'Please keep this under 2000 characters.'
@@ -151,7 +157,7 @@ export function Contact() {
   }
 
   const fieldCls =
-    'w-full border-b border-paper/15 bg-transparent pb-3 pt-2 text-[0.98rem] text-paper outline-none transition-colors placeholder:text-paper/45 focus:border-lime'
+    'w-full border-b border-paper/15 bg-transparent pb-3 pt-2 text-[0.98rem] text-paper outline-none transition-colors placeholder:text-paper/62 focus:border-lime'
 
   const sending = status === 'sending'
 
@@ -180,10 +186,13 @@ export function Contact() {
             </p>
             <h2 id="contact-title" className="display">
               <span data-reveal="mask" className="block">
-                Your brand
+                Your brand is already{' '}
               </span>
-              <span data-reveal="mask" className="block text-paper/68" style={{ ['--d' as string]: '120ms' }}>
-                deserves more.
+              <span data-reveal="mask" className="block" style={{ ['--d' as string]: '90ms' }}>
+                telling a story.{' '}
+              </span>
+              <span data-reveal="mask" className="block text-paper/68" style={{ ['--d' as string]: '180ms' }}>
+                Make it worth remembering.
               </span>
             </h2>
 
@@ -255,6 +264,7 @@ export function Contact() {
                     ['Name', v.name],
                     ['Email', v.email],
                     ['Interest', v.service || '—'],
+                    ['Objective', v.objectives || '—'],
                   ].map(([k, val]) => (
                     <div key={k} className="flex justify-between gap-4">
                       <dt className="label text-paper/55">{k}</dt>
@@ -343,15 +353,49 @@ export function Contact() {
                       className={`${fieldCls} appearance-none`}
                       value={v.service}
                       onChange={set('service')}
+                      aria-invalid={Boolean(errors.service)}
+                      aria-describedby={errors.service ? 'err-service' : undefined}
                       disabled={sending}
                     >
                       <option value="">Select a service</option>
                       {SERVICES.map((s) => (
-                        <option key={s.key} value={s.label} className="bg-obsidian text-paper">
-                          {s.label}
+                        <option key={s.id} value={s.name} className="bg-obsidian text-paper">
+                          {s.name}
                         </option>
                       ))}
                     </select>
+                    {errors.service && (
+                      <p id="err-service" role="alert" className="mt-2 text-[0.72rem] text-lime">
+                        {errors.service}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label htmlFor="field-objectives" className="label mb-2 block text-paper/55">
+                      What are you trying to change?
+                    </label>
+                    <select
+                      id="field-objectives"
+                      className={`${fieldCls} appearance-none`}
+                      value={v.objectives}
+                      onChange={set('objectives')}
+                      aria-invalid={Boolean(errors.objectives)}
+                      aria-describedby={errors.objectives ? 'err-objectives' : undefined}
+                      disabled={sending}
+                    >
+                      <option value="">Select an objective</option>
+                      {PROJECT_GOALS.map((g) => (
+                        <option key={g} value={g} className="bg-obsidian text-paper">
+                          {g}
+                        </option>
+                      ))}
+                    </select>
+                    {errors.objectives && (
+                      <p id="err-objectives" role="alert" className="mt-2 text-[0.72rem] text-lime">
+                        {errors.objectives}
+                      </p>
+                    )}
                   </div>
 
                   <div className="sm:col-span-2">
