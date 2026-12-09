@@ -20,7 +20,7 @@ export function Dust() {
       for (let i = 0; i < count; i++) {
         arr[i * 3] = (rand() - 0.5) * spread
         arr[i * 3 + 1] = (rand() - 0.5) * spread * 0.62
-        arr[i * 3 + 2] = -60 + (rand() - 0.5) * spread * 1.5
+        arr[i * 3 + 2] = -68 + (rand() - 0.5) * spread * 1.75
       }
       const g = new THREE.BufferGeometry()
       g.setAttribute('position', new THREE.BufferAttribute(arr, 3))

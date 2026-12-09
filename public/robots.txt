@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# No crawl-delay: the site is static and cheap.
+Sitemap: https://vbrand.design/sitemap.xml

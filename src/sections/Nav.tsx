@@ -12,16 +12,39 @@ const LINKS = [
 export function Nav({ booted }: { booted: boolean }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [pastHero, setPastHero] = useState(false)
+  const [active, setActive] = useState<string>('top')
   const bar = useRef<HTMLDivElement>(null)
   const shell = useRef<HTMLElement>(null)
+  const pill = useRef<HTMLButtonElement>(null)
 
   /* progress bar + solid state, written straight to the DOM */
   useEffect(() => {
     return onScroll((s) => {
       if (bar.current) bar.current.style.transform = `scaleX(${s.p})`
-      const next = s.y > 32
-      setScrolled((prev) => (prev === next ? prev : next))
+      const nextScrolled = s.y > 32
+      const nextPast = s.y > s.vh * 0.85
+      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled))
+      setPastHero((prev) => (prev === nextPast ? prev : nextPast))
     })
+  }, [])
+
+  /* which section is on screen — used for aria-current, not for layout */
+  useEffect(() => {
+    const ids = ['top', 'work', 'services', 'studio', 'contact']
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
+    if (els.length === 0) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (visible?.target.id) setActive(visible.target.id)
+      },
+      { rootMargin: '-42% 0px -52% 0px', threshold: [0, 0.2, 0.5] },
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
   }, [])
 
   /* hide on scroll down, reveal on scroll up */
@@ -50,6 +73,20 @@ export function Nav({ booted }: { booted: boolean }) {
     )
   }, [booted])
 
+  /* the compact CTA fades in once the hero is behind you */
+  useEffect(() => {
+    const el = pill.current
+    if (!el) return
+    const show = pastHero && !open
+    gsap.to(el, {
+      autoAlpha: show ? 1 : 0,
+      y: show ? 0 : 14,
+      duration: 0.45,
+      ease: 'power2.out',
+      overwrite: true,
+    })
+  }, [pastHero, open])
+
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
     const onKey = (e: KeyboardEvent) => {
@@ -70,11 +107,7 @@ export function Nav({ booted }: { booted: boolean }) {
   return (
     <>
       <div className="fixed inset-x-0 top-0 z-[60] h-[2px] bg-paper/10">
-        <div
-          ref={bar}
-          className="h-full w-full origin-left bg-lime"
-          style={{ transform: 'scaleX(0)' }}
-        />
+        <div ref={bar} className="h-full w-full origin-left bg-lime" style={{ transform: 'scaleX(0)' }} />
       </div>
 
       <header
@@ -92,6 +125,7 @@ export function Nav({ booted }: { booted: boolean }) {
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
             className="group flex items-center gap-3"
+            aria-current={active === 'top' ? 'true' : undefined}
           >
             <SignatureMark className="h-[26px] w-[26px] transition-transform duration-500 group-hover:rotate-[-6deg]" />
             <span className="font-display text-[15px] font-medium tracking-[0.14em]">
@@ -104,7 +138,10 @@ export function Nav({ booted }: { booted: boolean }) {
               <button
                 key={l.id}
                 onClick={() => go(l.id)}
-                className="label link-sweep py-2 text-paper/80 transition-colors hover:text-paper"
+                aria-current={active === l.id ? 'true' : undefined}
+                className={`label link-sweep py-2 transition-colors ${
+                  active === l.id ? 'text-lime' : 'text-paper/74 hover:text-paper'
+                }`}
               >
                 {l.label}
               </button>
@@ -117,7 +154,7 @@ export function Nav({ booted }: { booted: boolean }) {
             </button>
             <button
               onClick={() => setOpen((v) => !v)}
-              className="flex h-10 w-10 items-center justify-center md:hidden"
+              className="flex h-11 w-11 items-center justify-center md:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
@@ -139,6 +176,19 @@ export function Nav({ booted }: { booted: boolean }) {
         </nav>
       </header>
 
+      {/* persistent CTA: the conversion path never scrolls away */}
+      <button
+        ref={pill}
+        onClick={() => go('contact')}
+        className="fixed bottom-5 right-5 z-40 hidden items-center gap-2 rounded-full bg-lime px-5 py-3 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-obsidian shadow-[0_14px_40px_-12px_rgba(198,255,61,0.45)] sm:inline-flex"
+        style={{ visibility: 'hidden', opacity: 0 }}
+      >
+        Start a project
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden>
+          <path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+      </button>
+
       {/* mobile menu */}
       <div
         id="mobile-menu"
@@ -152,10 +202,11 @@ export function Nav({ booted }: { booted: boolean }) {
               <li key={l.id}>
                 <button
                   onClick={() => go(l.id)}
-                  className="display-md block py-2 text-left text-paper transition-transform duration-500"
+                  className="display-md block py-2 text-left text-paper"
                   style={{
                     transform: open ? 'translateY(0)' : 'translateY(18px)',
                     opacity: open ? 1 : 0,
+                    transition: 'transform .5s cubic-bezier(.22,1,.36,1), opacity .5s',
                     transitionDelay: `${100 + i * 55}ms`,
                   }}
                 >

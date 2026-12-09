@@ -19,9 +19,9 @@ export function Hero({ booted }: { booted: boolean }) {
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
     tl.fromTo(
       lines,
-      { yPercent: 108, opacity: 0 },
-      { yPercent: 0, opacity: 1, duration: 1.25, stagger: 0.11 },
-    ).fromTo(fade, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.09 }, '-=0.75')
+      { yPercent: 24 },
+      { yPercent: 0, duration: 0.62, stagger: 0.05 },
+    ).fromTo(fade, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06 }, '-=0.62')
     return () => {
       tl.kill()
     }
@@ -29,7 +29,19 @@ export function Hero({ booted }: { booted: boolean }) {
 
   return (
     <section id="top" data-act="identity" className="relative">
-      <div className="relative flex min-h-[100svh] flex-col justify-between pb-8 pt-[104px]">
+      {/* Guarantees the headline reads regardless of what the 3D is doing behind it. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-0 md:hidden"
+        style={{ background: 'linear-gradient(180deg, rgba(16,16,16,0.94) 0%, rgba(16,16,16,0.75) 55%, rgba(16,16,16,0.15) 100%)' }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-0 hidden md:block"
+        style={{ background: 'linear-gradient(90deg, rgba(16,16,16,0.95) 0%, rgba(16,16,16,0.72) 42%, rgba(16,16,16,0) 68%)' }}
+      />
+
+      <div className="relative z-10 flex min-h-[100svh] flex-col justify-between pb-8 pt-[104px]">
         {/* eyebrow row */}
         <div ref={root} className="shell">
           <div className="flex items-start justify-between gap-6">
@@ -52,7 +64,7 @@ export function Hero({ booted }: { booted: boolean }) {
               <span
                 data-hero-line
                 className="display block text-paper"
-                style={{ opacity: 0 }}
+               
               >
                 Make your brand
               </span>
@@ -61,13 +73,13 @@ export function Hero({ booted }: { booted: boolean }) {
               <span
                 data-hero-line
                 className="display text-outline block"
-                style={{ opacity: 0 }}
+               
               >
                 impossible to
               </span>
             </span>
             <span className="block overflow-hidden">
-              <span data-hero-line className="display block text-paper" style={{ opacity: 0 }}>
+              <span data-hero-line className="display block text-paper">
                 ignore<span className="text-lime">.</span>
               </span>
             </span>

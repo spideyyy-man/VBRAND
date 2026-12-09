@@ -1,11 +1,12 @@
-import { CAPABILITIES } from '../../content/site'
+import { SERVICES } from '../../content/site'
+import { ServiceCta } from './ServiceCta'
 
 /**
  * Strategy surface — symmetric and architectural. The geometry here is a
  * deliberate contrast to the asymmetric branding panel above it.
  */
 export function BrandStrategy() {
-  const cap = CAPABILITIES[1]
+  const cap = SERVICES.find((s) => s.key === 'brand-strategy')!
   const pillars = [
     { k: 'Position', v: 'The one sentence a stranger repeats.' },
     { k: 'Audience', v: 'Who it is for, and who it is not.' },
@@ -14,6 +15,7 @@ export function BrandStrategy() {
 
   return (
     <section
+      id="service-brand-strategy"
       data-act="strategy"
       className="relative flex min-h-[100svh] items-center border-t border-paper/10 py-[12vh]"
       aria-labelledby="cap-strategy"
@@ -55,6 +57,10 @@ export function BrandStrategy() {
               </p>
             </div>
           ))}
+        </div>
+
+        <div className="mt-10 flex justify-center">
+          <ServiceCta service={cap.label} label={cap.cta} />
         </div>
       </div>
     </section>

@@ -27,12 +27,6 @@ let lastY = 0
 let lastT = 0
 let cleanupFns: Array<() => void> = []
 
-export function registerAnchor(id: string, el: HTMLElement | null) {
-  anchors = anchors.filter((a) => a.id !== id)
-  if (el) anchors.push({ id, top: 0 })
-  measureAnchors()
-}
-
 export function measureAnchors() {
   // offsetTop is relative to the nearest positioned ancestor, which is wrong for
   // markers nested inside sections. Use document-absolute geometry instead.
@@ -79,10 +73,6 @@ export function actBlend(): { i: number; t: number } {
     }
   }
   return { i: anchors.length - 2, t: 1 }
-}
-
-export function actCount() {
-  return anchors.length
 }
 
 export function onScroll(fn: (s: ScrollState) => void) {
@@ -142,4 +132,3 @@ export function scrollToId(id: string, offset = 0) {
 }
 
 export const smoothstep = (t: number) => t * t * (3 - 2 * t)
-export const clamp01 = (v: number) => Math.min(1, Math.max(0, v))

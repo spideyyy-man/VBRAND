@@ -3,7 +3,6 @@ import { chromium } from 'playwright-core'
 const EXE = 'C:/Users/GOD/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe'
 const URL = process.env.URL || 'http://localhost:4180'
 
-const keys = ['hero', 'enter', 'philosophy', 'brand', 'strategy', 'content', 'digital', 'growth', 'work', 'transform', 'studio', 'contact']
 
 async function pixelStats(page, buffer) {
   const b64 = buffer.toString('base64')
@@ -141,7 +140,7 @@ async function main() {
     })),
   )
 
-  for (const [i, label] of keys.entries()) {
+  for (const [i, label] of anchors.map((a) => a.act).entries()) {
     await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), anchors[i].top + 60)
     await page.waitForTimeout(1250)
     const buf = await page.screenshot()

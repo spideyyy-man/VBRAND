@@ -21,6 +21,24 @@ export default {
         editorial: '-0.035em',
         label: '0.16em',
       },
+      /*
+       * The type ramp uses these exact steps for text opacity. Tailwind only
+       * generates a colour opacity modifier for values present in this scale,
+       * so any step missing here is silently dropped and the text falls back to
+       * full brightness.
+       */
+      opacity: {
+        55: '0.55',
+        58: '0.58',
+        62: '0.62',
+        65: '0.65',
+        68: '0.68',
+        74: '0.74',
+        78: '0.78',
+        82: '0.82',
+        88: '0.88',
+        92: '0.92',
+      },
     },
   },
   plugins: [],

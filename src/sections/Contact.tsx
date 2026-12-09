@@ -1,22 +1,75 @@
-import { useState } from 'react'
-import { BUDGETS, CONTACT_EMAIL } from '../content/site'
+import { useEffect, useRef, useState } from 'react'
+import { BUDGETS, CONTACT_EMAIL, SERVICES } from '../content/site'
 import { scrollToId } from '../lib/scroll'
+import { onInquiry } from '../lib/inquiry'
 
-type Fields = { name: string; email: string; brand: string; budget: string; message: string }
+type Fields = {
+  name: string
+  email: string
+  brand: string
+  service: string
+  budget: string
+  message: string
+  website: string // honeypot — must stay empty
+}
 type Errors = Partial<Record<keyof Fields, string>>
+type Status = 'idle' | 'sending' | 'error' | 'sent' | 'draft'
 
-const EMPTY: Fields = { name: '', email: '', brand: '', budget: '', message: '' }
+const EMPTY: Fields = {
+  name: '',
+  email: '',
+  brand: '',
+  service: '',
+  budget: '',
+  message: '',
+  website: '',
+}
+
+/**
+ * Submission target. When VITE_INQUIRY_ENDPOINT is set the form POSTs to the
+ * server handler in server/inquiry.mjs (server-side validation, rate limiting,
+ * forwarding). With no endpoint configured the form does NOT pretend to submit:
+ * it composes a mail draft and says so.
+ */
+const ENDPOINT = import.meta.env.VITE_INQUIRY_ENDPOINT as string | undefined
 
 export function Contact() {
   const [v, setV] = useState<Fields>(EMPTY)
   const [errors, setErrors] = useState<Errors>({})
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState<Status>('idle')
+  const [serverError, setServerError] = useState('')
   const [copied, setCopied] = useState(false)
+  const openedAt = useRef(Date.now())
+  const formRef = useRef<HTMLFormElement>(null)
 
-  const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setV((prev) => ({ ...prev, [k]: e.target.value }))
-    setErrors((prev) => ({ ...prev, [k]: undefined }))
-  }
+  /* A service card can pre-fill the interest field. */
+  useEffect(
+    () =>
+      onInquiry((payload) => {
+        if (!payload.service) return
+        setV((prev) => ({ ...prev, service: payload.service ?? prev.service }))
+        setStatus('idle')
+      }),
+    [],
+  )
+
+  const set =
+    (k: keyof Fields) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+      setV((prev) => ({ ...prev, [k]: e.target.value }))
+      setErrors((prev) => ({ ...prev, [k]: undefined }))
+    }
+
+  const payload = () => ({
+    name: v.name.trim(),
+    email: v.email.trim(),
+    brand: v.brand.trim(),
+    service: v.service,
+    budget: v.budget,
+    message: v.message.trim(),
+    website: v.website,
+    elapsedMs: Date.now() - openedAt.current,
+  })
 
   const composeMailto = () => {
     const subject = `Project enquiry — ${v.brand.trim() || v.name.trim()}`
@@ -24,6 +77,7 @@ export function Contact() {
       `Name: ${v.name}`,
       `Email: ${v.email}`,
       `Brand: ${v.brand || '—'}`,
+      `Interested in: ${v.service || '—'}`,
       `Budget: ${v.budget || '—'}`,
       '',
       v.message,
@@ -31,21 +85,59 @@ export function Contact() {
     return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   }
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault()
+  const validate = () => {
     const next: Errors = {}
     if (!v.name.trim()) next.name = 'Please add your name.'
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim()))
       next.email = 'A working email address is required.'
-    if (v.message.trim().length < 12) next.message = 'A sentence or two is enough — twelve characters minimum.'
+    if (v.message.trim().length < 12)
+      next.message = 'A sentence or two is enough — twelve characters minimum.'
+    if (v.message.length > 2000) next.message = 'Please keep this under 2000 characters.'
     setErrors(next)
+    return next
+  }
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setServerError('')
+    const next = validate()
     if (Object.keys(next).length > 0) {
       const first = Object.keys(next)[0]
       document.getElementById(`field-${first}`)?.focus()
       return
     }
-    window.location.href = composeMailto()
-    setSent(true)
+
+    // Bots fill the hidden field or submit within two seconds of landing.
+    if (v.website.trim() !== '' || Date.now() - openedAt.current < 2000) {
+      setStatus('sent')
+      return
+    }
+
+    if (!ENDPOINT) {
+      window.location.href = composeMailto()
+      setStatus('draft')
+      return
+    }
+
+    setStatus('sending')
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload()),
+      })
+      if (!res.ok) {
+        const detail = await res.json().catch(() => ({}))
+        throw new Error(
+          (detail as { error?: string }).error ?? `The enquiry could not be sent (${res.status}).`,
+        )
+      }
+      setStatus('sent')
+      setV(EMPTY)
+    } catch (err) {
+      setServerError(err instanceof Error ? err.message : 'Network error — please try again.')
+      setStatus('error')
+    }
   }
 
   const copy = async () => {
@@ -59,16 +151,28 @@ export function Contact() {
   }
 
   const fieldCls =
-    'w-full border-b border-paper/15 bg-transparent pb-3 pt-2 text-[0.98rem] text-paper outline-none transition-colors placeholder:text-paper/55 focus:border-lime'
+    'w-full border-b border-paper/15 bg-transparent pb-3 pt-2 text-[0.98rem] text-paper outline-none transition-colors placeholder:text-paper/45 focus:border-lime'
+
+  const sending = status === 'sending'
 
   return (
     <section
       id="contact"
       data-act="contact"
-      className="relative z-10 border-t border-paper/10 bg-obsidian pb-16 pt-[12vh]"
+      className="relative z-10 border-t border-paper/10 pb-16 pt-[12vh]"
       aria-labelledby="contact-title"
     >
-      <div className="shell">
+      {/* The closing frame of the film sits behind this section — a scrim keeps
+          every field readable while letting the mark's lime edge show through. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background:
+            'radial-gradient(120% 82% at 50% 42%, rgba(16,16,16,0.52) 0%, rgba(16,16,16,0.9) 54%, #101010 100%)',
+        }}
+      />
+      <div className="shell relative z-10">
         <div className="grid grid-cols-12 gap-x-8 gap-y-14">
           <div className="col-span-12 lg:col-span-6">
             <p data-reveal className="label mb-6">
@@ -78,7 +182,7 @@ export function Contact() {
               <span data-reveal="mask" className="block">
                 Your brand
               </span>
-              <span data-reveal="mask" className="block text-paper/55" style={{ ['--d' as string]: '120ms' }}>
+              <span data-reveal="mask" className="block text-paper/68" style={{ ['--d' as string]: '120ms' }}>
                 deserves more.
               </span>
             </h2>
@@ -110,40 +214,25 @@ export function Contact() {
           </div>
 
           <div className="col-span-12 lg:col-span-5 lg:col-start-8">
-            {sent ? (
-              <div className="panel-in border border-lime/30 bg-lime/[0.04] p-6 sm:p-8">
-                <p className="label mb-3 text-lime">Draft prepared</p>
+            {status === 'sent' ? (
+              <div className="panel-in border border-lime/30 bg-lime/[0.04] p-6 sm:p-8" role="status">
+                <p className="label mb-3 text-lime">Enquiry received</p>
                 <p className="font-display text-[1.35rem] leading-snug tracking-editorial text-paper">
-                  Your enquiry is ready to send.
+                  Thank you — this is with the studio.
                 </p>
                 <p className="mt-3 text-[0.88rem] leading-relaxed text-paper/68">
-                  We opened a draft in your email app addressed to{' '}
-                  <span className="text-paper">{CONTACT_EMAIL}</span>. If nothing opened, copy the
-                  address below and send it from any client.
+                  You will get a reply at the address you gave within two working days. If it is
+                  urgent, write directly to{' '}
+                  <span className="text-paper">{CONTACT_EMAIL}</span>.
                 </p>
-
-                <dl className="mt-6 space-y-3 border-t border-paper/10 pt-5 text-[0.82rem]">
-                  {[
-                    ['Name', v.name],
-                    ['Email', v.email],
-                    ['Brand', v.brand || '—'],
-                    ['Budget', v.budget || '—'],
-                  ].map(([k, val]) => (
-                    <div key={k} className="flex justify-between gap-4">
-                      <dt className="label text-paper/55">{k}</dt>
-                      <dd className="text-right text-paper/82">{val}</dd>
-                    </div>
-                  ))}
-                </dl>
-
                 <div className="mt-7 flex flex-wrap gap-3">
                   <button onClick={copy} className="btn btn-primary">
-                    {copied ? 'Copied' : 'Copy email address'}
+                    {copied ? 'Copied' : 'Copy studio address'}
                   </button>
                   <button
                     onClick={() => {
-                      setSent(false)
-                      setV(EMPTY)
+                      setStatus('idle')
+                      openedAt.current = Date.now()
                     }}
                     className="btn btn-ghost"
                   >
@@ -151,8 +240,39 @@ export function Contact() {
                   </button>
                 </div>
               </div>
+            ) : status === 'draft' ? (
+              <div className="panel-in border border-paper/20 p-6 sm:p-8" role="status">
+                <p className="label mb-3 text-paper/74">Draft prepared — not sent</p>
+                <p className="font-display text-[1.3rem] leading-snug tracking-editorial text-paper">
+                  Your email app should now hold this enquiry.
+                </p>
+                <p className="mt-3 text-[0.86rem] leading-relaxed text-paper/68">
+                  This deployment has no form endpoint configured, so nothing was submitted from this
+                  page. Send the draft, or copy the address below and write from any client.
+                </p>
+                <dl className="mt-6 space-y-2 border-t border-paper/10 pt-4 text-[0.82rem]">
+                  {[
+                    ['Name', v.name],
+                    ['Email', v.email],
+                    ['Interest', v.service || '—'],
+                  ].map(([k, val]) => (
+                    <div key={k} className="flex justify-between gap-4">
+                      <dt className="label text-paper/55">{k}</dt>
+                      <dd className="text-right text-paper/85">{val}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <button onClick={copy} className="btn btn-primary">
+                    {copied ? 'Copied' : 'Copy email address'}
+                  </button>
+                  <a href={composeMailto()} className="btn btn-ghost">
+                    Reopen draft
+                  </a>
+                </div>
+              </div>
             ) : (
-              <form onSubmit={submit} noValidate className="space-y-7">
+              <form ref={formRef} onSubmit={submit} noValidate className="space-y-7">
                 <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
                   <div>
                     <label htmlFor="field-name" className="label mb-2 block text-paper/55">
@@ -167,6 +287,7 @@ export function Contact() {
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'err-name' : undefined}
                       autoComplete="name"
+                      disabled={sending}
                     />
                     {errors.name && (
                       <p id="err-name" role="alert" className="mt-2 text-[0.72rem] text-lime">
@@ -189,6 +310,7 @@ export function Contact() {
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? 'err-email' : undefined}
                       autoComplete="email"
+                      disabled={sending}
                     />
                     {errors.email && (
                       <p id="err-email" role="alert" className="mt-2 text-[0.72rem] text-lime">
@@ -208,18 +330,40 @@ export function Contact() {
                       onChange={set('brand')}
                       placeholder="Optional"
                       autoComplete="organization"
+                      disabled={sending}
                     />
                   </div>
 
                   <div>
+                    <label htmlFor="field-service" className="label mb-2 block text-paper/55">
+                      Service interest
+                    </label>
+                    <select
+                      id="field-service"
+                      className={`${fieldCls} appearance-none`}
+                      value={v.service}
+                      onChange={set('service')}
+                      disabled={sending}
+                    >
+                      <option value="">Select a service</option>
+                      {SERVICES.map((s) => (
+                        <option key={s.key} value={s.label} className="bg-obsidian text-paper">
+                          {s.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="sm:col-span-2">
                     <label htmlFor="field-budget" className="label mb-2 block text-paper/55">
-                      Budget
+                      Budget range
                     </label>
                     <select
                       id="field-budget"
                       className={`${fieldCls} appearance-none`}
                       value={v.budget}
                       onChange={set('budget')}
+                      disabled={sending}
                     >
                       <option value="">Select a range</option>
                       {BUDGETS.map((b) => (
@@ -243,24 +387,74 @@ export function Contact() {
                     onChange={set('message')}
                     placeholder="Where the brand is now, and where it should be."
                     aria-invalid={Boolean(errors.message)}
-                    aria-describedby={errors.message ? 'err-message' : undefined}
+                    aria-describedby={errors.message ? 'err-message' : 'msg-help'}
+                    maxLength={2000}
+                    disabled={sending}
                   />
-                  {errors.message && (
+                  {errors.message ? (
                     <p id="err-message" role="alert" className="mt-2 text-[0.72rem] text-lime">
                       {errors.message}
+                    </p>
+                  ) : (
+                    <p id="msg-help" className="mt-2 text-[0.7rem] text-paper/55">
+                      {2000 - v.message.length} characters remaining
                     </p>
                   )}
                 </div>
 
+                {/* honeypot — hidden from people, ignored by screen readers */}
+                <div className="absolute h-px w-px overflow-hidden opacity-0" aria-hidden="true">
+                  <label htmlFor="field-website">Website</label>
+                  <input
+                    id="field-website"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={v.website}
+                    onChange={set('website')}
+                  />
+                </div>
+
+                {status === 'error' && (
+                  <div role="alert" className="border border-lime/40 bg-lime/[0.05] p-4">
+                    <p className="text-[0.82rem] leading-relaxed text-paper/85">
+                      {serverError || 'The enquiry could not be sent.'} Nothing was lost — you can{' '}
+                      <a href={composeMailto()} className="underline underline-offset-4">
+                        send it by email instead
+                      </a>
+                      .
+                    </p>
+                  </div>
+                )}
+
                 <div className="flex flex-wrap items-center gap-4 pt-1">
-                  <button type="submit" className="btn btn-primary">
-                    Start a project
-                    <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden>
-                      <path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" stroke="currentColor" strokeWidth="1.4" />
-                    </svg>
+                  <button type="submit" className="btn btn-primary" disabled={sending}>
+                    {sending ? (
+                      <>
+                        Sending
+                        <span
+                          className="inline-block h-3 w-3 rounded-full border border-obsidian/40 border-t-obsidian"
+                          style={{ animation: 'pulseDot 0.9s linear infinite' }}
+                          aria-hidden
+                        />
+                      </>
+                    ) : (
+                      <>
+                        {ENDPOINT ? 'Send enquiry' : 'Compose email'}
+                        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden>
+                          <path
+                            d="M1 7h11M7.5 2.5 12 7l-4.5 4.5"
+                            stroke="currentColor"
+                            strokeWidth="1.4"
+                          />
+                        </svg>
+                      </>
+                    )}
                   </button>
-                  <p className="max-w-[24ch] text-[0.66rem] leading-relaxed text-paper/55">
-                    Opens a draft in your email app. Nothing is stored on this site.
+                  <p className="max-w-[28ch] text-[0.66rem] leading-relaxed text-paper/55">
+                    {ENDPOINT
+                      ? 'Sent over a validated endpoint. Nothing is stored in this browser.'
+                      : 'Server submission is not configured on this deployment — this opens a draft in your email app.'}
                   </p>
                 </div>
               </form>

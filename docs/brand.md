@@ -41,8 +41,7 @@ Five values, with one rule: **lime is an event, not a background.**
 
 Measured accent density per viewport (from `scripts/audit.mjs`): hero peaks at ~4% because
 the mark's inlay and edge are lime; most sections sit under 0.6%; the growth chart reaches
-~1.6% because lime marks the last four data points. Section 8 (digital) was reduced from
-2.0% to 1.4% after it started reading as neon.
+~1.6% because lime marks the last four data points. The digital scene was reduced from 2.0% to about 1.3% after it started reading as neon.
 
 Tints come from opacity of these five, never from new hues. Project palettes are the one
 exception — each portfolio piece carries its own three colours so the work has its own art
@@ -72,13 +71,14 @@ Three families, no fourth.
 | 3 Philosophy | masked line reveal, top-down | the sentence is read in the order it thinks |
 | 4 Personal branding | panels drift ±0.2 units | human-scale, unsteady |
 | 5 Strategy | node field rotates at 0.055 rad/s | slow enough to imply structure, not spinning |
-| 6 Production | screens drift in z, ±0.22 | depth as a timeline |
-| 7 Digital | staggered `scale` reveals | things arriving, not sliding |
-| 8 Growth | bars grow from the baseline, staggered 55 ms | measurement, one unit at a time |
-| 9 Work | row hover inverts the whole row into the project's palette | the work changes the room |
-| 10 Transformation | one native range input drives a clip-path split | the visitor holds the comparison |
-| 11 Studio | rows highlight on hover; the mark is lit from behind | quiet, architectural |
-| 12 Contact | masked closing statement, nothing else moves | the page stops performing |
+| 6 Creative direction | plates drift ±0.05 in a mounted wall | the work is hung, not floating |
+| 7 Production | screens drift in z, ±0.22 | depth as a timeline |
+| 8 Digital | staggered `scale` reveals | things arriving, not sliding |
+| 9 Growth | bars grow from the baseline, staggered 55 ms | measurement, one unit at a time |
+| 10 Work | row hover inverts the whole row into the project's palette | the work changes the room |
+| 11 Transformation | one native range input drives a clip-path split | the visitor holds the comparison |
+| 12 Studio | rows highlight on hover | quiet, architectural |
+| 13 Contact | masked closing statement; the mark returns behind a scrim | the page stops performing |
 
 Banned throughout: continuous rotation of decorative objects, bounce, blur as a transition,
 glassmorphism, particles without a spatial purpose, and any animation that runs without

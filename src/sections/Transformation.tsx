@@ -47,9 +47,9 @@ export function Transformation() {
                     <p className="mb-5 font-mono text-[0.55rem] uppercase tracking-[0.18em] text-lime">
                       Single origin · Roasted weekly
                     </p>
-                    <h3 className="max-w-[16ch] font-display text-[clamp(1.5rem,4vw,3.1rem)] leading-[0.92] tracking-tightest">
+                    <p className="max-w-[16ch] font-display text-[clamp(1.5rem,4vw,3.1rem)] leading-[0.92] tracking-tightest">
                       Coffee with a postal code.
-                    </h3>
+                    </p>
                     <div className="mt-7 flex items-center gap-5">
                       <span className="rounded-full bg-lime px-4 py-2 font-mono text-[0.55rem] uppercase tracking-[0.16em] text-obsidian">
                         Shop the roast
@@ -89,9 +89,9 @@ export function Transformation() {
                     <span>Contact</span>
                   </div>
                   <div className="mt-6 h-16 w-full rounded bg-[linear-gradient(90deg,#7c3aed,#f59e0b,#ef4444)]" />
-                  <h3 className="mt-5 max-w-[24ch] font-sans text-[clamp(1.1rem,2.4vw,1.6rem)] font-extrabold leading-tight text-[#1a1a1a]">
+                  <p className="mt-5 max-w-[24ch] font-sans text-[clamp(1.1rem,2.4vw,1.6rem)] font-extrabold leading-tight text-[#1a1a1a]">
                     WELCOME TO OUR WEBSITE! Best Coffee In Town Since 2019!!
-                  </h3>
+                  </p>
                   <p className="mt-2 max-w-[30ch] font-serif text-[0.6rem] leading-relaxed text-[#4b4b4b]">
                     We are a family owned business that prides itself on quality, service excellence
                     and community values. Click below to learn more!

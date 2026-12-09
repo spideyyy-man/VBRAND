@@ -1,4 +1,5 @@
-import { CAPABILITIES } from '../../content/site'
+import { SERVICES } from '../../content/site'
+import { ServiceCta } from './ServiceCta'
 
 const SERIES = [22, 27, 31, 29, 39, 46, 43, 55, 63, 70, 78, 91]
 const H = 168
@@ -75,10 +76,11 @@ function Chart() {
 }
 
 export function GrowthInfluence() {
-  const cap = CAPABILITIES[4]
+  const cap = SERVICES.find((s) => s.key === 'marketing-growth')!
 
   return (
     <section
+      id="service-marketing-growth"
       data-act="growth"
       className="relative flex min-h-[100svh] items-center border-t border-paper/10 py-[12vh]"
       aria-labelledby="cap-growth"
@@ -98,6 +100,16 @@ export function GrowthInfluence() {
               {cap.line} Reach is a by-product of a position that is worth repeating — so we build the
               position first and instrument it second.
             </p>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-paper/10 pt-4">
+              {cap.outputs.map((o) => (
+                <span key={o} data-reveal className="label text-paper/55">
+                  {o}
+                </span>
+              ))}
+            </div>
+            <div className="mt-6">
+              <ServiceCta service={cap.label} label={cap.cta} />
+            </div>
           </div>
 
           <div className="col-span-12 lg:col-span-6 lg:col-start-7">

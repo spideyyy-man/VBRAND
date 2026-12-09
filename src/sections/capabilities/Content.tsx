@@ -1,4 +1,5 @@
-import { CAPABILITIES } from '../../content/site'
+import { SERVICES } from '../../content/site'
+import { ServiceCta } from './ServiceCta'
 
 const MARQUEE = ['Campaign', 'Editorial', 'Film', 'Art direction', 'Social system', 'Packaging']
 
@@ -84,11 +85,12 @@ function Frame({
  * sideways for a moment, then three framed outputs beneath it.
  */
 export function ContentProduction() {
-  const cap = CAPABILITIES[2]
+  const cap = SERVICES.find((s) => s.key === 'content-production')!
   const band = [...MARQUEE, ...MARQUEE]
 
   return (
     <section
+      id="service-content-production"
       data-act="content"
       className="relative flex min-h-[100svh] flex-col justify-center border-t border-paper/10 py-[10vh]"
       aria-labelledby="cap-content"
@@ -104,9 +106,14 @@ export function ContentProduction() {
                 {cap.headline}
               </h2>
             </div>
-            <p data-reveal className="lede max-w-[34ch] text-[0.95rem]">
-              {cap.line}
-            </p>
+            <div>
+              <p data-reveal className="lede max-w-[34ch] text-[0.95rem]">
+                {cap.line}
+              </p>
+              <div className="mt-3">
+                <ServiceCta service={cap.label} label={cap.cta} />
+              </div>
+            </div>
           </div>
         </div>
 

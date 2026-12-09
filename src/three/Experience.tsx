@@ -9,6 +9,7 @@ import { Dust } from './Dust'
 import {
   ContentScreens,
   DigitalPanels,
+  GalleryWall,
   GrowthRings,
   Pillars,
   PortraitFrames,
@@ -22,10 +23,10 @@ import { usePrefersReducedMotion } from '../lib/usePrefersReducedMotion'
 
 /** How visible the WebGL world is, per act. Keeps the GPU idle in light sections. */
 function canvasOpacity(f: number) {
-  if (f < 7.45) return 1
-  if (f < 7.95) return 1 - (f - 7.45) / 0.5
-  if (f < 9.35) return 0
-  if (f < 9.9) return (f - 9.35) / 0.55
+  if (f < 8.45) return 1
+  if (f < 8.95) return 1 - (f - 8.45) / 0.5
+  if (f < 11.45) return 0
+  if (f < 11.8) return (f - 11.45) / 0.35
   return 1
 }
 
@@ -60,6 +61,12 @@ export function Experience() {
   const reduce = usePrefersReducedMotion()
   const wrap = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(true)
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setReady(true))
+    return () => cancelAnimationFrame(id)
+  }, [])
 
   useEffect(() => {
     W.tier = tier
@@ -103,6 +110,10 @@ export function Experience() {
       className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-700 will-change-[opacity]"
       style={{ opacity: 1 }}
     >
+      <div
+        className="h-full w-full transition-opacity duration-700"
+        style={{ opacity: ready ? 1 : 0 }}
+      >
       <GLBoundary>
         <Canvas
           dpr={counts.dpr}
@@ -150,11 +161,13 @@ export function Experience() {
             <StrategyNetwork />
             <ContentScreens />
             <DigitalPanels />
+            <GalleryWall />
             <GrowthRings />
             <StudioSlabs />
           </Suspense>
         </Canvas>
       </GLBoundary>
+      </div>
     </div>
   )
 }

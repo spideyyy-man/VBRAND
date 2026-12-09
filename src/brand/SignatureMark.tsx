@@ -32,11 +32,3 @@ export function SignatureMark({ className, accent = '#C6FF3D', stroke = '#F5F3EF
   )
 }
 
-/** Wordmark: V + BRAND with the signature A carrying the accent. */
-export function Wordmark({ className = '' }: { className?: string }) {
-  return (
-    <span className={`font-display font-medium tracking-editorial ${className}`}>
-      VBR<span className="text-lime">A</span>ND
-    </span>
-  )
-}

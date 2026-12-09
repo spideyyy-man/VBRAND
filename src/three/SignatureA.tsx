@@ -19,10 +19,10 @@ export function SignatureA() {
   const frameMat = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: '#181818',
-        metalness: 0.94,
-        roughness: 0.24,
-        envMapIntensity: 1.5,
+        color: '#232323',
+        metalness: 0.82,
+        roughness: 0.31,
+        envMapIntensity: 1.85,
       }),
     [],
   )

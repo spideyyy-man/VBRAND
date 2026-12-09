@@ -1,22 +1,23 @@
-import { CAPABILITIES } from '../../content/site'
+import { SERVICES } from '../../content/site'
+import { ServiceCta } from './ServiceCta'
 
 /**
  * Capability surface — editorial split. Huge statement on the left,
  * the deliverable list as a set of ruled rows on the right.
  */
 export function PersonalBranding() {
-  const cap = CAPABILITIES[0]
+  const cap = SERVICES.find((s) => s.key === 'personal-branding')!
 
   return (
     <section
-      id="services"
+      id="service-personal-branding"
       data-act="brand"
       className="relative flex min-h-[100svh] items-center py-[12vh]"
       aria-labelledby="cap-personal"
     >
       <div className="shell w-full">
         <div className="grid grid-cols-12 items-end gap-x-6 gap-y-14">
-          <div className="col-span-12 lg:col-span-7">
+          <div className="col-span-12 md:col-span-7">
             <div className="flex items-start gap-6">
               <span className="mt-1 hidden h-16 w-px shrink-0 bg-lime sm:block" aria-hidden />
               <div>
@@ -34,9 +35,12 @@ export function PersonalBranding() {
               A founder is the most efficient piece of marketing a company owns. We turn one person
               into a position, a voice and a recognisable surface — then keep it fed.
             </p>
+            <div className="mt-7">
+              <ServiceCta service={cap.label} label={cap.cta} />
+            </div>
           </div>
 
-          <div className="col-span-12 lg:col-span-4 lg:col-start-9">
+          <div className="col-span-12 md:col-span-5 lg:col-span-4 lg:col-start-9">
             <p data-reveal className="label mb-5">
               Delivered
             </p>

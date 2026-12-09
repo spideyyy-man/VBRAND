@@ -1,8 +1,8 @@
 import { useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { CAM_KEYS, POS_CURVE, TGT_CURVE, W, fovAt } from './path'
-import { actBlend, smoothstep } from '../lib/scroll'
+import { LAST_ACT, POS_CURVE, TGT_CURVE, W, fovAt } from './path'
+import { actBlend, S, smoothstep } from '../lib/scroll'
 
 /**
  * Drives the single continuous camera move.
@@ -16,15 +16,21 @@ export function CameraRig() {
   const fRef = useRef(0)
   const pos = useMemo(() => new THREE.Vector3(), [])
   const tgt = useMemo(() => new THREE.Vector3(), [])
-  const last = useMemo(() => new THREE.Vector3(), [])
 
   useFrame((_, delta) => {
     const { i, t } = actBlend()
     const goal = i + smoothstep(t)
-    const fMax = CAM_KEYS.length - 1
+    const fMax = LAST_ACT
 
-    const responsive = W.reduce ? 1 : Math.min(1, delta * 2.6)
-    fRef.current += (goal - fRef.current) * responsive
+    /*
+     * Frame-rate independent easing that also responds to scroll velocity:
+     * a fast flick catches up quickly, a slow read moves deliberately. This
+     * keeps the camera from lagging behind the content on a quick scroll and
+     * from feeling twitchy on a gentle one.
+     */
+    const speed = Math.min(3.2, Math.abs(S.vel) * 46)
+    const k = W.reduce ? 1 : 1 - Math.exp(-delta * (2.7 + speed))
+    fRef.current += (goal - fRef.current) * k
     const f = THREE.MathUtils.clamp(fRef.current, 0, fMax)
     W.f = f
 
@@ -53,8 +59,6 @@ export function CameraRig() {
       camera.fov = fov
       camera.updateProjectionMatrix()
     }
-
-    last.copy(pos)
   })
 
   return null

@@ -13,8 +13,8 @@ export function Intro({ onBoot, onFinish }: { onBoot: () => void; onFinish: () =
     document.body.style.overflow = 'hidden'
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const hold = reduce ? 120 : 1150
-    const exit = reduce ? 200 : 700
+    const hold = reduce ? 100 : 380
+    const exit = reduce ? 160 : 320
 
     let bootTimer = window.setTimeout(() => {
       setLeaving(true)
@@ -47,7 +47,7 @@ export function Intro({ onBoot, onFinish }: { onBoot: () => void; onFinish: () =
   return (
     <div
       aria-hidden
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-obsidian transition-[clip-path,opacity] duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-obsidian transition-[clip-path,opacity] duration-[320ms] ease-[cubic-bezier(0.76,0,0.24,1)]"
       style={{
         clipPath: leaving ? 'inset(0 0 100% 0)' : 'inset(0 0 0 0)',
         opacity: leaving ? 0.4 : 1,

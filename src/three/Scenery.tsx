@@ -198,7 +198,7 @@ export function ContentScreens() {
     return list
   }, [n])
 
-  return <ScreenField center={[0, 2, -66]} panels={panels} />
+  return <ScreenField center={[0, 2, -78]} panels={panels} />
 }
 
 export function DigitalPanels() {
@@ -211,7 +211,7 @@ export function DigitalPanels() {
     ],
     [],
   )
-  return <ScreenField center={[-13, 0, -78]} panels={panels} />
+  return <ScreenField center={[-13, 0, -92]} panels={panels} />
 }
 
 /* ------------------------------------------------------------------ */
@@ -338,7 +338,7 @@ export function GrowthRings() {
     return g
   }, [])
   const mat = useMemo(
-    () => new THREE.LineBasicMaterial({ color: '#C6FF3D', transparent: true, opacity: 0.45 }),
+    () => new THREE.LineBasicMaterial({ color: '#C6FF3D', transparent: true, opacity: 0.36 }),
     [],
   )
   useDispose(geo, mat)
@@ -353,12 +353,82 @@ export function GrowthRings() {
   })
 
   return (
-    <group ref={group} position={[9, 0, -92]} rotation={[-0.24, 0.28, 0]}>
+    <group ref={group} position={[9, 0, -108]} rotation={[-0.24, 0.28, 0]}>
       <lineSegments geometry={geo} material={mat} />
       <mesh>
         <circleGeometry args={[0.7, 24]} />
         <meshBasicMaterial color="#C6FF3D" toneMapped={false} />
       </mesh>
+    </group>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Creative direction — a mounted gallery of art-direction plates       */
+/* ------------------------------------------------------------------ */
+
+export function GalleryWall() {
+  const tex = useMemo(() => makeGradientTexture('#555555', '#1a1a1a'), [])
+  const panelGeo = useMemo(() => new THREE.PlaneGeometry(2.3, 3.0), [])
+  const panelMat = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        map: tex,
+        color: '#ffffff',
+        metalness: 0.15,
+        roughness: 0.55,
+        side: THREE.DoubleSide,
+      }),
+    [tex],
+  )
+  const rimGeo = useMemo(() => new THREE.PlaneGeometry(2.42, 3.12), [])
+  const rimMat = useMemo(
+    () =>
+      new THREE.MeshBasicMaterial({
+        color: '#C6FF3D',
+        transparent: true,
+        opacity: 0.62,
+        toneMapped: false,
+      }),
+    [],
+  )
+  const slabGeo = useMemo(() => new THREE.BoxGeometry(15.8, 4.6, 0.4), [])
+  const slabMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: '#101010', metalness: 0.5, roughness: 0.62 }),
+    [],
+  )
+  useDispose(tex, panelGeo, panelMat, rimGeo, rimMat, slabGeo, slabMat)
+
+  const plates = useMemo(
+    () => [
+      { x: -5.9, y: 2.5, s: 0.92 },
+      { x: -2.95, y: 2.35, s: 1.0 },
+      { x: 0, y: 2.55, s: 1.12 },
+      { x: 2.95, y: 2.3, s: 0.96 },
+      { x: 5.9, y: 2.5, s: 0.88 },
+    ],
+    [],
+  )
+
+  const group = useRef<THREE.Group>(null)
+  useFrame((state) => {
+    if (!group.current || W.reduce) return
+    const t = state.clock.elapsedTime
+    group.current.children.forEach((c, i) => {
+      if (i === 0) return // the slab stays put
+      c.position.y = plates[i - 1].y + Math.sin(t * 0.24 + i) * 0.05
+    })
+  })
+
+  return (
+    <group ref={group} position={[0, 2.4, -62]}>
+      <mesh geometry={slabGeo} material={slabMat} position={[0, 0, -0.28]} />
+      {plates.map((p, i) => (
+        <group key={i} position={[p.x, p.y - 2.4, 0]} scale={p.s}>
+          <mesh geometry={rimGeo} material={rimMat} position={[0, 0, -0.01]} />
+          <mesh geometry={panelGeo} material={panelMat} />
+        </group>
+      ))}
     </group>
   )
 }
