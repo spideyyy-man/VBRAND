@@ -148,12 +148,12 @@ Measured on the development machine — Windows, **Intel Iris Xe integrated grap
 
 | Metric | Before hardening | After hardening |
 |---|---|---|
-| FPS (hero / philosophy / strategy / digital / contact) | 59–60 | 60 / 55 / 60 / 60 / 60 |
-| LCP | 1076 ms (single run) | **676–1336 ms** (intro exercised), 780 ms with intro skipped |
-| CLS | 0.0011 | **0.0078** (still far below the 0.1 threshold) |
+| FPS, median sustained (hero / philosophy / strategy / digital / contact) | 59–60 | **60 / 60 / 60 / 60 / 60**, 1–4% hitches, p95 19–23 ms |
+| LCP | 1076 ms (single run) | **median ~1.1 s** (0.73–1.68 s across runs; one 3.1 s outlier under OS load) |
+| CLS | 0.0011 | **0.006–0.008** (threshold is 0.1) |
 | TTFB | 72 ms | 104 ms (local variance) |
 | Transferred JS+CSS+fonts | 478 kB | 485 kB (four case studies added) |
-| Draw calls / triangles | 63 / 5.2k | 72 / 5.2k |
+| Draw calls / triangles | 63 / 5.2k | 15–72 / 5.2k depending on scene |
 | Contrast failures (AA) | 0 | **0** (at real opacity values — see note) |
 | Console errors | 0 | **0** |
 
@@ -163,7 +163,9 @@ post-processing (emissive + `toneMapped: false` instead of bloom; fog + a real g
 instead of DOF), the WebGL chunk lazily loaded **after first paint**, and `frameloop: 'never'`
 while the canvas is hidden.
 
-> **Fixed during hardening:** the type ramp used Tailwind colour-opacity steps (`/55`, `/62`,
+> **Fixed during hardening (measurement):** the frame-rate probe reported a mean, so one stall (or Chromium throttling  to 1 fps because its window was occluded) produced readings like "13 fps". It now disables background throttling and reports the median frame interval with p95 and a hitch percentage, and prints  instead of a number it cannot stand behind. The numbers above come from that version.
+
+> **Fixed during hardening (contrast):** the type ramp used Tailwind colour-opacity steps (`/55`, `/62`,
 > `/68`, `/74`) that are not in the default scale, so those classes were silently dropped and
 > secondary text rendered at full brightness. The scale is now declared in
 > `tailwind.config.js`; contrast was re-measured against the *actual* values.

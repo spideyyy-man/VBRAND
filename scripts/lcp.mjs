@@ -1,6 +1,6 @@
 import { chromium } from 'playwright-core'
 const EXE = 'C:/Users/GOD/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe'
-const b = await chromium.launch({ executablePath: EXE, headless: false })
+const b = await chromium.launch({ executablePath: EXE, headless: false, args: ['--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding','--disable-features=CalculateNativeWinOcclusion'] })
 for (const run of [1, 2, 3]) {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } })
   const p = await ctx.newPage()
