@@ -1,0 +1,123 @@
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { scrollToId } from '../lib/scroll'
+
+export function Hero({ booted }: { booted: boolean }) {
+  const root = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!booted || !root.current) return
+    const lines = root.current.querySelectorAll<HTMLElement>('[data-hero-line]')
+    const fade = root.current.querySelectorAll<HTMLElement>('[data-hero-fade]')
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (reduced) {
+      gsap.set([lines, fade], { opacity: 1, y: 0, clipPath: 'inset(0 0 0 0)' })
+      return
+    }
+
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
+    tl.fromTo(
+      lines,
+      { yPercent: 108, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 1.25, stagger: 0.11 },
+    ).fromTo(fade, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.09 }, '-=0.75')
+    return () => {
+      tl.kill()
+    }
+  }, [booted])
+
+  return (
+    <section id="top" data-act="identity" className="relative">
+      <div className="relative flex min-h-[100svh] flex-col justify-between pb-8 pt-[104px]">
+        {/* eyebrow row */}
+        <div ref={root} className="shell">
+          <div className="flex items-start justify-between gap-6">
+            <p data-hero-fade className="label max-w-[16ch] leading-relaxed">
+              VBRAND — creative studio <span className="text-paper/55">/</span> identity, strategy,
+              presence
+            </p>
+            <p data-hero-fade className="label flex items-center gap-2 whitespace-nowrap">
+              <span
+                className="inline-block h-[6px] w-[6px] rounded-full bg-lime"
+                style={{ animation: 'pulseDot 2.6s ease-in-out infinite' }}
+              />
+              Accepting projects
+            </p>
+          </div>
+
+          {/* headline */}
+          <h1 className="mt-[9vh] select-none">
+            <span className="block overflow-hidden">
+              <span
+                data-hero-line
+                className="display block text-paper"
+                style={{ opacity: 0 }}
+              >
+                Make your brand
+              </span>
+            </span>
+            <span className="block overflow-hidden">
+              <span
+                data-hero-line
+                className="display text-outline block"
+                style={{ opacity: 0 }}
+              >
+                impossible to
+              </span>
+            </span>
+            <span className="block overflow-hidden">
+              <span data-hero-line className="display block text-paper" style={{ opacity: 0 }}>
+                ignore<span className="text-lime">.</span>
+              </span>
+            </span>
+          </h1>
+
+          {/* supporting row */}
+          <div className="mt-[6vh] grid grid-cols-12 items-end gap-x-6 gap-y-8">
+            <div className="col-span-12 lg:col-span-6">
+              <p data-hero-fade className="lede text-[1.02rem] leading-relaxed text-paper/80">
+                We build the identity, the strategy and the digital presence that make a brand the only
+                sensible choice in its category.
+              </p>
+            </div>
+            <div data-hero-fade className="col-span-12 flex flex-wrap items-center gap-3 lg:col-span-6 lg:justify-end">
+              <button onClick={() => scrollToId('contact', 60)} className="btn btn-primary">
+                Start a project
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden>
+                  <path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" stroke="currentColor" strokeWidth="1.4" />
+                </svg>
+              </button>
+              <button onClick={() => scrollToId('work', 60)} className="btn btn-ghost">
+                Explore our work
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* footer meta */}
+        <div className="shell mt-10">
+          <div className="grid grid-cols-2 gap-y-3 border-t border-paper/10 pt-5 sm:grid-cols-4">
+            <p className="label">Branding</p>
+            <p className="label">Strategy</p>
+            <p className="label">Production</p>
+            <p className="label flex items-center gap-2 text-paper/74">
+              Scroll to enter
+              <svg width="10" height="14" viewBox="0 0 10 14" fill="none" aria-hidden>
+                <path d="M5 0v12M1 8.5 5 12.5 9 8.5" stroke="currentColor" strokeWidth="1.2" />
+              </svg>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Transition space: the camera dives through the mark across this band. */}
+      <div className="relative h-[100svh]">
+        <div data-act="enter" className="absolute left-0 top-0 h-px w-px" aria-hidden />
+        <div className="pointer-events-none absolute inset-x-0 bottom-10 flex justify-center">
+          <span className="label text-paper/55">Enter the identity</span>
+        </div>
+      </div>
+    </section>
+  )
+}
