@@ -163,7 +163,7 @@ post-processing (emissive + `toneMapped: false` instead of bloom; fog + a real g
 instead of DOF), the WebGL chunk lazily loaded **after first paint**, and `frameloop: 'never'`
 while the canvas is hidden.
 
-> **Fixed during hardening (measurement):** the frame-rate probe reported a mean, so one stall (or Chromium throttling  to 1 fps because its window was occluded) produced readings like "13 fps". It now disables background throttling and reports the median frame interval with p95 and a hitch percentage, and prints  instead of a number it cannot stand behind. The numbers above come from that version.
+> **Fixed during hardening (measurement):** the frame-rate probe reported a *mean*, so a single stall — or Chromium throttling `requestAnimationFrame` to 1 fps because its window was occluded — produced readings like "13 fps". It now disables background throttling, reports the median frame interval with p95 and a hitch percentage, and prints `THROTTLED` instead of a number it cannot stand behind. The numbers above come from that version.
 
 > **Fixed during hardening (contrast):** the type ramp used Tailwind colour-opacity steps (`/55`, `/62`,
 > `/68`, `/74`) that are not in the default scale, so those classes were silently dropped and
