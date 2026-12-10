@@ -46,8 +46,8 @@ export function Hero({ booted }: { booted: boolean }) {
         <div ref={root} className="shell">
           <div className="flex items-start justify-between gap-6">
             <p data-hero-fade className="label max-w-[16ch] leading-relaxed">
-              VBRAND — brand &amp; creative studio <span className="text-paper/55">/</span> identity,
-              strategy, content, presence
+              VBRAND — branding &amp; marketing agency <span className="text-paper/55">/</span> strategy,
+              identity, content, growth
             </p>
             <p data-hero-fade className="label flex items-center gap-2 whitespace-nowrap">
               <span
@@ -89,9 +89,9 @@ export function Hero({ booted }: { booted: boolean }) {
           <div className="mt-[6vh] grid grid-cols-12 items-end gap-x-6 gap-y-8">
             <div className="col-span-12 lg:col-span-6">
               <p data-hero-fade className="lede text-[1.02rem] leading-relaxed text-paper/80">
-                A brand and creative studio for founders, executives and teams whose reputation has
-                outgrown how they are seen. Strategy, identity, content and presence — built as one
-                system, not four projects.
+                We build brands that get chosen: positioning, identity, content and the digital
+                surface, made as one system. For founders, executives and teams whose reputation has
+                outgrown how they are seen.
               </p>
             </div>
             <div data-hero-fade className="col-span-12 flex flex-wrap items-center gap-3 lg:col-span-6 lg:justify-end">

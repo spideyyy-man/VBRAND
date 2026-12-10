@@ -42,7 +42,7 @@ export function Scene({
         light
           ? 'bg-paper text-obsidian'
           : 'border-t border-paper/10'
-      } ${size === 'tall' ? 'py-[14vh] md:py-[22vh]' : 'py-[10vh] md:py-[14vh]'}`}
+      } ${size === 'tall' ? 'py-[18vh] md:py-[26vh]' : 'py-[13vh] md:py-[18vh]'}`}
     >
       <div className="shell">
         <header className="grid grid-cols-12 gap-x-6 gap-y-6">
