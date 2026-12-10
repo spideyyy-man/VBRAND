@@ -205,18 +205,18 @@ export function Contact() {
               <button onClick={() => scrollToId('work', 60)} className="btn btn-ghost">
                 Explore our work
               </button>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="link-sweep label inline-block py-2 text-paper/74">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="link-sweep label inline-flex min-h-[44px] items-center py-2 text-paper/74">
                 {CONTACT_EMAIL}
               </a>
             </div>
 
             <div className="mt-12 grid grid-cols-2 gap-6 border-t border-paper/10 pt-6">
               <div>
-                <p className="label mb-2 text-paper/55">Studio</p>
+                <p className="label mb-2 text-paper/68">Studio</p>
                 <p className="text-[0.86rem] text-paper/74">Remote · working worldwide</p>
               </div>
               <div>
-                <p className="label mb-2 text-paper/55">Response</p>
+                <p className="label mb-2 text-paper/68">Response</p>
                 <p className="text-[0.86rem] text-paper/74">Within 2 working days</p>
               </div>
             </div>
@@ -267,7 +267,7 @@ export function Contact() {
                     ['Objective', v.objectives || '—'],
                   ].map(([k, val]) => (
                     <div key={k} className="flex justify-between gap-4">
-                      <dt className="label text-paper/55">{k}</dt>
+                      <dt className="label text-paper/68">{k}</dt>
                       <dd className="text-right text-paper/85">{val}</dd>
                     </div>
                   ))}
@@ -285,7 +285,7 @@ export function Contact() {
               <form ref={formRef} onSubmit={submit} noValidate className="space-y-7">
                 <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="field-name" className="label mb-2 block text-paper/55">
+                    <label htmlFor="field-name" className="label mb-2 block text-paper/68">
                       Your name
                     </label>
                     <input
@@ -307,7 +307,7 @@ export function Contact() {
                   </div>
 
                   <div>
-                    <label htmlFor="field-email" className="label mb-2 block text-paper/55">
+                    <label htmlFor="field-email" className="label mb-2 block text-paper/68">
                       Email
                     </label>
                     <input
@@ -330,7 +330,7 @@ export function Contact() {
                   </div>
 
                   <div>
-                    <label htmlFor="field-brand" className="label mb-2 block text-paper/55">
+                    <label htmlFor="field-brand" className="label mb-2 block text-paper/68">
                       Brand or company
                     </label>
                     <input
@@ -345,7 +345,7 @@ export function Contact() {
                   </div>
 
                   <div>
-                    <label htmlFor="field-service" className="label mb-2 block text-paper/55">
+                    <label htmlFor="field-service" className="label mb-2 block text-paper/68">
                       Service interest
                     </label>
                     <select
@@ -372,7 +372,7 @@ export function Contact() {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label htmlFor="field-objectives" className="label mb-2 block text-paper/55">
+                    <label htmlFor="field-objectives" className="label mb-2 block text-paper/68">
                       What are you trying to change?
                     </label>
                     <select
@@ -399,7 +399,7 @@ export function Contact() {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label htmlFor="field-budget" className="label mb-2 block text-paper/55">
+                    <label htmlFor="field-budget" className="label mb-2 block text-paper/68">
                       Budget range
                     </label>
                     <select
@@ -420,7 +420,7 @@ export function Contact() {
                 </div>
 
                 <div>
-                  <label htmlFor="field-message" className="label mb-2 block text-paper/55">
+                  <label htmlFor="field-message" className="label mb-2 block text-paper/68">
                     What are we looking at?
                   </label>
                   <textarea
@@ -440,7 +440,7 @@ export function Contact() {
                       {errors.message}
                     </p>
                   ) : (
-                    <p id="msg-help" className="mt-2 text-[0.7rem] text-paper/55">
+                    <p id="msg-help" className="mt-2 text-[0.70rem] text-paper/68">
                       {2000 - v.message.length} characters remaining
                     </p>
                   )}
@@ -495,7 +495,7 @@ export function Contact() {
                       </>
                     )}
                   </button>
-                  <p className="max-w-[28ch] text-[0.66rem] leading-relaxed text-paper/55">
+                  <p className="max-w-[30ch] text-[0.82rem] leading-relaxed text-paper/70">
                     {ENDPOINT
                       ? 'Sent over a validated endpoint. Nothing is stored in this browser.'
                       : 'Server submission is not configured on this deployment — this opens a draft in your email app.'}

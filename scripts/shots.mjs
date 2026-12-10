@@ -5,7 +5,7 @@ const EXE = 'C:/Users/GOD/AppData/Local/ms-playwright/chromium-1255/chrome-win64
 const URL = process.env.URL || 'http://localhost:4180'
 fs.mkdirSync('shots', { recursive: true })
 
-const PICK = ['identity', 'problem', 'anatomy', 'services', 'difference', 'blueprint', 'art-direction', 'digital', 'social', 'growth', 'work', 'beforeafter', 'studio', 'contact']
+const PICK = ['identity', 'problem', 'anatomy', 'services', 'difference', 'audience', 'blueprint', 'art', 'content', 'digital', 'social', 'growth', 'ecosystem', 'work', 'beforeafter', 'studio', 'contact']
 
 const browser = await chromium.launch({
   executablePath: EXE,

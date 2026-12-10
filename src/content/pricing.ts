@@ -16,13 +16,16 @@ export type Band = {
   name: string
   length: string
   from: string
+  ideal: string
+  outcome: string
   body: string
   includes: string[]
   featured?: boolean
 }
 
 export const PRICING = {
-  note: 'Engagement bands are ours. The market ranges are published benchmarks — cited, not our claims.',
+  note: 'Engagement bands are ours and indicative. The market ranges below are published third-party benchmarks — cited, not our claims, and not what we charge.',
+  placeholder: 'Indicative bands, not a published rate card. Confirmed per engagement after the first call.',
   market: [
     {
       label: 'Visual identity only',
@@ -54,6 +57,8 @@ export const PRICING = {
       name: 'Sprint',
       length: '2–4 weeks',
       from: '$9k',
+      ideal: 'A founder with one decision blocking everything else.',
+      outcome: 'A written position you can defend in a room.',
       body: 'One question answered properly: a position, a name, or a direction. Fixed scope, fixed fee, one decision-maker.',
       includes: ['Positioning or naming', 'One direction, built for real', 'Written rationale', 'Files you own'],
     },
@@ -61,6 +66,8 @@ export const PRICING = {
       name: 'Build',
       length: '6–12 weeks',
       from: '$38k',
+      ideal: 'A team whose reputation has outgrown how it is seen.',
+      outcome: 'One system, documented, that a second person can run.',
       body: 'A complete system — strategy through identity, content direction and the digital surface — delivered with documentation.',
       includes: ['Discovery + strategy', 'Identity system', 'Art direction', 'Site design and build', 'Guidelines and handover'],
       featured: true,
@@ -69,6 +76,8 @@ export const PRICING = {
       name: 'Partner',
       length: 'Monthly',
       from: '$6k / mo',
+      ideal: 'A brand already shipping, that needs to keep shipping.',
+      outcome: 'A cadence, not a launch — with the evidence to adjust it.',
       body: 'Ongoing direction and production on a retainer, so the work keeps shipping after launch.',
       includes: ['Strategic direction', 'Monthly production', 'Campaign support', 'Quarterly review'],
     },

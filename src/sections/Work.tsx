@@ -25,7 +25,7 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
               four positions.
             </h2>
           </div>
-          <p data-reveal className="max-w-[42ch] text-[0.74rem] leading-relaxed text-ink/65">
+          <p data-reveal className="max-w-[42ch] text-[0.84rem] leading-relaxed text-ink/65">
             <span className="font-mono uppercase tracking-[0.16em] text-ink/80">
               Concept portfolio.
             </span>{' '}
@@ -64,7 +64,7 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
                 >
                   <div className="flex items-center gap-3">
                     <span aria-hidden className="block h-[2px] w-6" style={{ backgroundColor: project.palette.accent }} />
-                    <span className="font-mono text-[0.58rem] uppercase tracking-[0.2em] opacity-75">
+                    <span className="font-mono text-[0.68rem] uppercase tracking-[0.2em] opacity-75">
                       {project.kind}
                     </span>
                   </div>
@@ -79,7 +79,7 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
                     <span key={c} className="block h-3 w-3 rounded-full border border-ink/20" style={{ backgroundColor: c }} />
                   ))}
                 </div>
-                <span className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-ink/68">
+                <span className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ink/68">
                   Photo · Unsplash License
                 </span>
               </div>
@@ -101,7 +101,7 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
                     onFocus={() => setActive(i)}
                     className="group flex items-start gap-4 py-6 sm:gap-6"
                   >
-                    <span className="mt-1 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-ink/65">
+                    <span className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ink/65">
                       {String(i + 1).padStart(2, '0')}
                     </span>
 
@@ -110,14 +110,14 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
                         <span className="font-display text-[clamp(1.4rem,3vw,2.1rem)] leading-none tracking-tightest text-obsidian transition-opacity duration-300 group-hover:opacity-60">
                           {p.name}
                         </span>
-                        <span className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-ink/65">
+                        <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink/65">
                           {p.sector}
                         </span>
                       </span>
-                      <span className="mt-2 block max-w-[44ch] text-[0.9rem] leading-relaxed text-ink/70">
+                      <span className="mt-2 block max-w-[44ch] text-[0.90rem] leading-relaxed text-ink/70">
                         {p.thesis}
                       </span>
-                      <span className="mt-3 inline-flex items-center gap-2 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-ink/70 transition-colors group-hover:text-obsidian">
+                      <span className="mt-3 inline-flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ink/70 transition-colors group-hover:text-obsidian">
                         Read the concept
                         <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                       </span>
@@ -133,7 +133,7 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
               ))}
             </ul>
 
-            <p className="mt-8 max-w-[46ch] text-[0.78rem] leading-relaxed text-ink/70">
+            <p className="mt-8 max-w-[46ch] text-[0.84rem] leading-relaxed text-ink/70">
               Each study shows the objective, the position taken, the system that followed and what
               was produced. Photography is licensed stock used to stand in for a shoot that would be
               commissioned on a real engagement.

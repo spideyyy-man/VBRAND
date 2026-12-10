@@ -32,18 +32,18 @@ export function Studio() {
             </p>
 
             <div className="mt-8 border-t border-paper/10 pt-5">
-              <h3 className="label mb-4 text-paper/55">What we do not do</h3>
+              <h3 className="label mb-4 text-paper/68">What we do not do</h3>
               <ul className="space-y-2.5">
                 {STUDIO.not.map((n) => (
                   <li key={n} className="flex items-baseline gap-3 text-[0.86rem] leading-relaxed text-paper/62">
-                    <span aria-hidden className="font-mono text-[0.7rem] text-lime">×</span>
+                    <span aria-hidden className="font-mono text-[0.70rem] text-lime">×</span>
                     {n}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <p className="mt-6 border-t border-paper/10 pt-4 font-mono text-[0.6rem] uppercase leading-relaxed tracking-[0.12em] text-paper/58">
+            <p className="mt-6 border-t border-paper/10 pt-4 font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.12em] text-paper/58">
               No team page, no office photographs, no founding myth. Collaborators are named in the
               proposal, not on a website.
             </p>
@@ -71,7 +71,7 @@ export function Studio() {
               >
                 <div className="flex items-center justify-between">
                   <span className="label text-lime">{s.n}</span>
-                  <span className="font-mono text-[0.52rem] uppercase tracking-[0.14em] text-paper/58">
+                  <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/58">
                     {s.out}
                   </span>
                 </div>
@@ -111,9 +111,9 @@ export function Studio() {
                 <div key={e.name} className="bg-obsidian px-4 py-5">
                   <div className="flex items-baseline justify-between gap-2">
                     <p className="font-display text-[1.05rem] tracking-editorial text-paper">{e.name}</p>
-                    <p className="font-mono text-[0.55rem] uppercase tracking-[0.1em] text-lime">{e.length}</p>
+                    <p className="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-lime">{e.length}</p>
                   </div>
-                  <p className="mt-2 text-[0.78rem] leading-relaxed text-paper/55">{e.body}</p>
+                  <p className="mt-2 text-[0.84rem] leading-relaxed text-paper/68">{e.body}</p>
                 </div>
               ))}
             </div>

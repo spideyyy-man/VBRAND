@@ -65,7 +65,7 @@ export function Intro({ onBoot, onFinish }: { onBoot: () => void; onFinish: () =
             }}
           />
         </div>
-        <p className="label text-paper/55">VBRAND — creative studio</p>
+        <p className="label text-paper/68">VBRAND — creative studio</p>
       </div>
       <style>{`@keyframes introLine { from { transform: scaleX(0) } to { transform: scaleX(1) } }`}</style>
     </div>

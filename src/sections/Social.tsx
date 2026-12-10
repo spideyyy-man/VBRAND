@@ -26,16 +26,16 @@ export function Social() {
                     </p>
                     <span aria-hidden className="mx-auto mt-1.5 block h-px w-5 bg-paper/25" />
                   </div>
-                  <span className="absolute bottom-1.5 right-1.5 font-mono text-[0.42rem] uppercase tracking-[0.1em] text-paper/52">
+                  <span className="absolute bottom-1.5 right-1.5 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-paper/52">
                     {p.ratio}
                   </span>
                 </div>
-                <p className="mt-2.5 font-mono text-[0.55rem] uppercase tracking-[0.12em] text-paper/70">{p.name}</p>
-                <p className="mt-1 font-mono text-[0.5rem] tracking-[0.08em] text-paper/62">{p.size}</p>
+                <p className="mt-2.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/70">{p.name}</p>
+                <p className="mt-1 font-mono text-[0.68rem] tracking-[0.08em] text-paper/62">{p.size}</p>
               </div>
             ))}
           </div>
-          <p className="mt-5 font-mono text-[0.55rem] uppercase tracking-[0.14em] text-paper/58">
+          <p className="mt-5 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/58">
             {SOCIAL.note}
           </p>
         </div>
@@ -54,7 +54,7 @@ export function Social() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-[0.84rem] leading-relaxed text-paper/55">
+          <p className="mt-6 text-[0.84rem] leading-relaxed text-paper/68">
             A brand that only works in one crop is not a system. Test the identity at the smallest
             frame on the worst screen before approving it.
           </p>

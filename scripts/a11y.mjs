@@ -79,11 +79,19 @@ const tapJS = () =>
   Array.from(document.querySelectorAll('button, a[href], input, select, textarea'))
     .map((el) => {
       const r = el.getBoundingClientRect()
+      const cs = getComputedStyle(el)
+      // Intentionally hidden controls are not tap targets: the sr-only skip
+      // link (revealed on focus) and the aria-hidden honeypot field.
+      const hidden =
+        cs.visibility === 'hidden' ||
+        cs.display === 'none' ||
+        !!el.closest('[aria-hidden="true"]') ||
+        (r.width <= 1 && r.height <= 1)
       return {
         el: el.tagName + ' ' + (el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 24),
         w: Math.round(r.width),
         h: Math.round(r.height),
-        visible: r.width > 0 && r.height > 0,
+        visible: r.width > 0 && r.height > 0 && !hidden,
       }
     })
     .filter((t) => t.visible && (t.w < 40 || t.h < 40))
@@ -96,12 +104,22 @@ const lineLengthJS = () =>
       return r.top > -200 && r.bottom < window.innerHeight + 200 && r.width > 0
     })
     .map((p) => {
-      const s = getComputedStyle(p)
-      const ch = parseFloat(s.fontSize) * 0.5
-      const cpl = Math.round(p.getBoundingClientRect().width / ch)
-      return { cpl, text: (p.textContent || '').trim().slice(0, 30) }
+      // Measure real rendered lines: split the text node into client rects.
+      const node = Array.from(p.childNodes).find((n) => n.nodeType === 3 && n.textContent.trim())
+      const text = (p.textContent || '').trim()
+      if (!node) return { cpl: 0, text: text.slice(0, 30) }
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      const rects = Array.from(range.getClientRects()).filter((r) => r.width > 2)
+      if (!rects.length) return { cpl: 0, text: text.slice(0, 30) }
+      const perLine = rects.map((r) => {
+        const cs = getComputedStyle(p)
+        const ch = parseFloat(cs.fontSize) * 0.5
+        return Math.round(r.width / ch)
+      })
+      return { cpl: Math.max(...perLine), text: text.slice(0, 30) }
     })
-    .filter((x) => x.cpl > 82)
+    .filter((x) => x.cpl > 82 && x.text.length > 45)
     .slice(0, 8)
 
 async function run(browser, width, height, label) {

@@ -56,7 +56,7 @@ export function Blueprint() {
                 <span className="label shrink-0 text-lime">{String(BLUEPRINT.nodes.indexOf(n) + 1).padStart(2, '0')}</span>
                 <div>
                   <p className="font-display text-[1rem] tracking-editorial text-paper">{n.name}</p>
-                  <p className="mt-1 text-[0.82rem] leading-relaxed text-paper/55">{n.line}</p>
+                  <p className="mt-1 text-[0.82rem] leading-relaxed text-paper/68">{n.line}</p>
                 </div>
               </li>
             ))}

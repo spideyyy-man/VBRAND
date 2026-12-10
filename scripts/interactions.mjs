@@ -13,7 +13,13 @@ async function main() {
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text().slice(0, 160)))
 
-  await page.addInitScript(() => sessionStorage.setItem('vbrnd:intro', '1'))
+  await page.addInitScript(() => {
+    try {
+      sessionStorage.setItem('vbrnd:intro', '1')
+    } catch {
+      /* about:blank has no storage access */
+    }
+  })
 
   /* 1. deep link opens a case study directly */
   await page.goto(URL + '/#work/atlas-fold', { waitUntil: 'networkidle' })
@@ -100,7 +106,13 @@ async function main() {
   const rp = await rm.newPage()
   const rerr = []
   rp.on('pageerror', (e) => rerr.push(e.message))
-  await rp.addInitScript(() => sessionStorage.setItem('vbrnd:intro', '1'))
+  await rp.addInitScript(() => {
+    try {
+      sessionStorage.setItem('vbrnd:intro', '1')
+    } catch {
+      /* about:blank has no storage access */
+    }
+  })
   await rp.goto(URL, { waitUntil: 'networkidle' })
   await rp.waitForTimeout(1800)
   log('reducedMotion', {
@@ -120,7 +132,11 @@ async function main() {
       if (String(type).startsWith('webgl')) return null
       return orig.call(this, type, ...args)
     }
-    sessionStorage.setItem('vbrnd:intro', '1')
+    try {
+      sessionStorage.setItem('vbrnd:intro', '1')
+    } catch {
+      /* about:blank has no storage access */
+    }
   })
   const e3 = []
   p3.on('pageerror', (e) => e3.push(e.message.slice(0, 120)))

@@ -34,7 +34,7 @@ export function Problem() {
       <div className="grid grid-cols-12 gap-x-6 gap-y-12">
         {/* beat 1 — density */}
         <div className="col-span-12 lg:col-span-7">
-          <p className="label mb-5 text-paper/55">A week in a category</p>
+          <p className="label mb-5 text-paper/68">A week in a category</p>
           <div
             className="relative overflow-hidden rounded-sm border border-paper/10 p-5 md:p-7"
             aria-hidden
@@ -59,7 +59,7 @@ export function Problem() {
               style={{ background: 'linear-gradient(180deg, transparent 45%, #101010 100%)' }}
             />
           </div>
-          <p className="mt-4 max-w-[46ch] text-[0.82rem] leading-relaxed text-paper/55">
+          <p className="mt-4 max-w-[46ch] text-[0.82rem] leading-relaxed text-paper/68">
             Every line above is a real phrase from a real agency homepage. None of them are
             memorable, because none of them are about anything.
           </p>

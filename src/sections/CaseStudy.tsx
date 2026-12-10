@@ -82,15 +82,15 @@ export function CaseStudy({
         style={{ borderColor: hair, backgroundColor: `${palette.bg}f0`, backdropFilter: 'blur(12px)' }}
       >
         <div className="flex min-w-0 items-baseline gap-3">
-          <span className="truncate font-display text-[0.9rem] tracking-[0.18em]">{project.name}</span>
-          <span className="hidden font-mono text-[0.58rem] uppercase tracking-[0.18em] opacity-50 sm:inline">
+          <span className="truncate font-display text-[0.90rem] tracking-[0.18em]">{project.name}</span>
+          <span className="hidden font-mono text-[0.68rem] uppercase tracking-[0.18em] opacity-50 sm:inline">
             {project.kind}
           </span>
         </div>
         <button
           ref={closeRef}
           onClick={onClose}
-          className="flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-mono text-[0.6rem] uppercase tracking-[0.18em] transition-opacity hover:opacity-70"
+          className="flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.18em] transition-opacity hover:opacity-70"
           style={{ borderColor: hair }}
         >
           Close
@@ -119,7 +119,7 @@ export function CaseStudy({
             </p>
           </div>
           <div className="col-span-12 self-end lg:col-span-4">
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-4 font-mono text-[0.58rem] uppercase tracking-[0.16em]">
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-4 font-mono text-[0.68rem] uppercase tracking-[0.16em]">
               {[
                 ['Sector', project.sector],
                 ['Year', project.year],
@@ -151,7 +151,7 @@ export function CaseStudy({
         {/* the objective */}
         <div className="mt-12 grid grid-cols-12 gap-x-8 gap-y-8">
           <div className="col-span-12 md:col-span-4">
-            <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] opacity-45">Objective</p>
+            <p className="font-mono text-[0.68rem] uppercase tracking-[0.2em] opacity-45">Objective</p>
           </div>
           <div className="col-span-12 md:col-span-8">
             <p className="max-w-[58ch] text-[1rem] leading-relaxed opacity-85">{project.objective}</p>
@@ -161,14 +161,14 @@ export function CaseStudy({
         {/* the approach */}
         <div className="mt-12 grid grid-cols-12 gap-x-8 gap-y-8 border-t pt-8" style={{ borderColor: hair }}>
           <div className="col-span-12 md:col-span-4">
-            <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] opacity-45">Approach</p>
+            <p className="font-mono text-[0.68rem] uppercase tracking-[0.2em] opacity-45">Approach</p>
           </div>
           <div className="col-span-12 grid gap-8 md:col-span-8 sm:grid-cols-3">
             {project.approach.map((a) => (
               <div key={a.label}>
                 <div className="flex items-center gap-2">
                   <span className="h-px w-4" style={{ backgroundColor: palette.accent }} />
-                  <p className="font-mono text-[0.55rem] uppercase tracking-[0.18em] opacity-60">{a.label}</p>
+                  <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] opacity-60">{a.label}</p>
                 </div>
                 <p className="mt-2.5 text-[0.86rem] leading-relaxed opacity-75">{a.body}</p>
               </div>
@@ -179,12 +179,12 @@ export function CaseStudy({
         {/* the system */}
         <div className="mt-12">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] opacity-45">
+            <p className="font-mono text-[0.68rem] uppercase tracking-[0.2em] opacity-45">
               The system, applied
             </p>
             <ul className="flex flex-wrap gap-x-4 gap-y-1">
               {project.visualNotes.map((n) => (
-                <li key={n} className="font-mono text-[0.55rem] uppercase tracking-[0.14em] opacity-40">
+                <li key={n} className="font-mono text-[0.68rem] uppercase tracking-[0.14em] opacity-40">
                   {n}
                 </li>
               ))}
@@ -198,7 +198,7 @@ export function CaseStudy({
         {/* direction */}
         <div className="mt-12 grid grid-cols-12 gap-x-8 gap-y-8 border-t pt-8" style={{ borderColor: hair }}>
           <div className="col-span-12 md:col-span-4">
-            <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] opacity-45">Creative direction</p>
+            <p className="font-mono text-[0.68rem] uppercase tracking-[0.2em] opacity-45">Creative direction</p>
           </div>
           <div className="col-span-12 md:col-span-8">
             <p className="max-w-[58ch] text-[0.95rem] leading-relaxed opacity-80">{project.direction}</p>
@@ -208,7 +208,7 @@ export function CaseStudy({
         {/* deliverables + honesty */}
         <div className="mt-12 grid grid-cols-12 gap-x-8 gap-y-10 border-t pt-8" style={{ borderColor: hair }}>
           <div className="col-span-12 md:col-span-6">
-            <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] opacity-45">Deliverables</p>
+            <p className="font-mono text-[0.68rem] uppercase tracking-[0.2em] opacity-45">Deliverables</p>
             <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {project.deliverables.map((d) => (
                 <li key={d} className="flex items-start gap-3 text-[0.86rem] opacity-75">
@@ -221,9 +221,9 @@ export function CaseStudy({
 
           <div className="col-span-12 md:col-span-6">
             <div className="flex flex-wrap items-center gap-3">
-              <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] opacity-45">Status</p>
+              <p className="font-mono text-[0.68rem] uppercase tracking-[0.2em] opacity-45">Status</p>
               <span
-                className="rounded-full border px-2.5 py-1 font-mono text-[0.5rem] uppercase tracking-[0.16em]"
+                className="rounded-full border px-2.5 py-1 font-mono text-[0.68rem] uppercase tracking-[0.16em]"
                 style={{ borderColor: `${palette.accent}66`, color: palette.accent }}
               >
                 Concept — not a client engagement
@@ -235,7 +235,7 @@ export function CaseStudy({
               verified result behind it.
             </p>
             <p
-              className="mt-4 border-t pt-3 font-mono text-[0.55rem] uppercase leading-relaxed tracking-[0.16em] opacity-40"
+              className="mt-4 border-t pt-3 font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.16em] opacity-40"
               style={{ borderColor: hair }}
             >
               Photography: Unsplash License. Not commissioned for this project.
@@ -247,14 +247,14 @@ export function CaseStudy({
         <div className="mt-12 flex flex-wrap items-center gap-3 border-t pt-8" style={{ borderColor: hair }}>
           <button
             onClick={() => onContact(project.name)}
-            className="rounded-full px-6 py-3 font-mono text-[0.66rem] uppercase tracking-[0.16em] transition-transform hover:-translate-y-px"
+            className="rounded-full px-6 py-3 font-mono text-[0.68rem] uppercase tracking-[0.16em] transition-transform hover:-translate-y-px"
             style={{ backgroundColor: palette.accent, color: palette.bg }}
           >
             Brief us on something similar
           </button>
           <a
             href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Project enquiry — ${project.name}`)}`}
-            className="px-1 py-3 font-mono text-[0.66rem] uppercase tracking-[0.16em] underline underline-offset-4 opacity-70 hover:opacity-100"
+            className="px-1 py-3 font-mono text-[0.68rem] uppercase tracking-[0.16em] underline underline-offset-4 opacity-70 hover:opacity-100"
           >
             {CONTACT_EMAIL}
           </a>
@@ -277,9 +277,9 @@ export function CaseStudy({
               style={{ backgroundColor: palette.bg }}
             >
               <span className="px-1">
-                <span className="font-mono text-[0.55rem] uppercase tracking-[0.18em] opacity-45">{dir}</span>
+                <span className="font-mono text-[0.68rem] uppercase tracking-[0.18em] opacity-45">{dir}</span>
                 <span className="mt-1 block font-display text-[1.05rem] tracking-[0.1em]">{p.name}</span>
-                <span className="mt-1 block max-w-[30ch] text-[0.75rem] leading-snug opacity-50">{p.thesis}</span>
+                <span className="mt-1 block max-w-[30ch] text-[0.84rem] leading-snug opacity-50">{p.thesis}</span>
               </span>
               <svg
                 width="16"

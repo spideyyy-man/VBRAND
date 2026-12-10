@@ -46,7 +46,7 @@ export function Hero({ booted }: { booted: boolean }) {
         <div ref={root} className="shell">
           <div className="flex items-start justify-between gap-6">
             <p data-hero-fade className="label max-w-[16ch] leading-relaxed">
-              VBRAND — branding &amp; marketing agency <span className="text-paper/55">/</span> strategy,
+              VBRAND — branding &amp; marketing agency <span className="text-paper/68">/</span> strategy,
               identity, content, growth
             </p>
             <p data-hero-fade className="label flex items-center gap-2 whitespace-nowrap">
@@ -72,8 +72,7 @@ export function Hero({ booted }: { booted: boolean }) {
             <span className="block overflow-hidden">
               <span
                 data-hero-line
-                className="display text-outline block"
-               
+                className="display block text-lime"
               >
                 people{' '}
               </span>
@@ -128,7 +127,7 @@ export function Hero({ booted }: { booted: boolean }) {
       <div className="relative h-[100svh]">
         <div data-act="enter" className="absolute left-0 top-0 h-px w-px" aria-hidden />
         <div className="pointer-events-none absolute inset-x-0 bottom-10 flex justify-center">
-          <span className="label text-paper/55">Enter the work</span>
+          <span className="label text-paper/68">Enter the work</span>
         </div>
       </div>
     </section>

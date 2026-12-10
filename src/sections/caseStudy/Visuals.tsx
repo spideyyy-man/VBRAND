@@ -112,7 +112,7 @@ export function ArchitecturalVisual({ project }: { project: Project }) {
                   <span className={mono} style={{ color: accent }}>
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span className="text-[0.8rem]" style={{ color: muted }}>
+                  <span className="text-[0.86rem]" style={{ color: muted }}>
                     {t}
                   </span>
                 </li>
@@ -268,7 +268,7 @@ export function InterfaceVisual({ project }: { project: Project }) {
                     <span className={mono} style={{ color: accent }}>
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span className="text-[0.8rem]" style={{ color: fg }}>
+                    <span className="text-[0.86rem]" style={{ color: fg }}>
                       {m}
                     </span>
                   </div>

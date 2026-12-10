@@ -23,6 +23,7 @@ import { Distribution } from './sections/Distribution'
 import { Engagement } from './sections/Engagement'
 import { Growth } from './sections/Growth'
 import { Ecosystem } from './sections/Ecosystem'
+import { ChapterBreak } from './sections/ChapterBreak'
 import { Work } from './sections/Work'
 import { BeforeAfter } from './sections/BeforeAfter'
 import { Studio } from './sections/Studio'
@@ -194,6 +195,7 @@ export default function App() {
         <Engagement />
         <Growth />
         <Ecosystem />
+        <ChapterBreak />
         <Work onOpen={openProject} />
         <BeforeAfter />
         <Studio />

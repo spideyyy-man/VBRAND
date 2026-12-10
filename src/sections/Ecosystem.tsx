@@ -1,11 +1,18 @@
 import { ECOSYSTEM } from '../content/narrative'
 import { Scene } from './Scene'
 
-const R = 34
-const NODES = ECOSYSTEM.nodes.map((name, i) => {
-  const a = (-Math.PI / 2) + (i / ECOSYSTEM.nodes.length) * Math.PI * 2
-  return { name, x: 50 + Math.cos(a) * R, y: 50 + Math.sin(a) * R }
-})
+/**
+ * An operating model with a reading order, not a decorative web.
+ * Five stages, each with a job and an output — read top to bottom on mobile,
+ * left to right on desktop.
+ */
+const STAGES = [
+  { n: '01', name: 'Positioning', job: 'Decide what you are for, and what you refuse.', out: 'Claim + trade-offs' },
+  { n: '02', name: 'Identity', job: 'Make that decision visible on every surface.', out: 'Mark, type, colour, voice' },
+  { n: '03', name: 'Distribution', job: 'Route it to the people it is for.', out: 'Owned, earned, paid, shared' },
+  { n: '04', name: 'Measurement', job: 'Define what success means before you start.', out: 'Baselines + definitions' },
+  { n: '05', name: 'Optimisation', job: 'Change the next quarter from evidence.', out: 'Revised plan' },
+]
 
 export function Ecosystem() {
   return (
@@ -17,74 +24,56 @@ export function Ecosystem() {
       intro={ECOSYSTEM.body}
     >
       <div className="grid grid-cols-12 gap-x-6 gap-y-10">
-        <div className="col-span-12 lg:col-span-6">
-          <div className="rounded-sm border border-paper/12 p-4 md:p-6">
-            <div className="relative aspect-square w-full">
-              <svg viewBox="0 0 100 100" className="h-full w-full" role="img" aria-label="Five connected parts of a brand system">
-                {NODES.map((n, i) => {
-                  const next = NODES[(i + 1) % NODES.length]
-                  return (
-                    <line
-                      key={n.name + 'l'}
-                      x1={n.x}
-                      y1={n.y}
-                      x2={next.x}
-                      y2={next.y}
-                      stroke="rgba(198,255,61,0.22)"
-                      strokeWidth="0.4"
-                    />
-                  )
-                })}
-                {NODES.map((n) => (
-                  <g key={n.name}>
-                    <line x1="50" y1="50" x2={n.x} y2={n.y} stroke="rgba(245,243,239,0.10)" strokeWidth="0.3" strokeDasharray="1 1.6" />
-                    <circle cx={n.x} cy={n.y} r="2.6" fill="#101010" stroke="#C6FF3D" strokeWidth="0.5" />
-                    <text
-                      x={n.x}
-                      y={n.y + (n.y > 50 ? 7.4 : -4.6)}
-                      textAnchor="middle"
-                      fontSize="3.5"
-                      fill="rgba(245,243,239,0.85)"
-                      fontFamily="Space Grotesk, sans-serif"
-                      letterSpacing="-0.1"
-                    >
-                      {n.name}
-                    </text>
-                  </g>
-                ))}
-                <circle cx="50" cy="50" r="3" fill="#C6FF3D" />
-                <circle cx="50" cy="50" r="9" fill="none" stroke="rgba(198,255,61,0.25)" strokeWidth="0.4" />
-              </svg>
-            </div>
-          </div>
+        <div className="col-span-12 lg:col-span-8">
+          <ol className="grid gap-px overflow-hidden rounded-sm bg-paper/10 md:grid-cols-5">
+            {STAGES.map((s, i) => (
+              <li key={s.n} className="relative bg-obsidian p-4 md:p-5">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[0.68rem] tracking-[0.14em] text-lime">{s.n}</span>
+                  {i < STAGES.length - 1 && (
+                    <span aria-hidden className="hidden font-mono text-[0.70rem] text-paper/25 md:inline">
+                      →
+                    </span>
+                  )}
+                  {i < STAGES.length - 1 && (
+                    <span aria-hidden className="font-mono text-[0.70rem] text-paper/25 md:hidden">
+                      ↓
+                    </span>
+                  )}
+                </div>
+                <h3 className="mt-3 font-display text-[0.98rem] leading-tight tracking-editorial text-paper">
+                  {s.name}
+                </h3>
+                <p className="mt-2 text-[0.84rem] leading-relaxed text-paper/58">{s.job}</p>
+                <p className="mt-4 border-t border-paper/10 pt-2 font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.1em] text-paper/62">
+                  {s.out}
+                </p>
+              </li>
+            ))}
+          </ol>
+
+          <p className="mt-5 flex flex-wrap items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/62">
+            <span aria-hidden className="text-lime">↺</span>
+            Stage five changes stage one — the loop is the system
+          </p>
         </div>
 
-        <div className="col-span-12 lg:col-span-6">
-          <div className="space-y-6">
+        <div className="col-span-12 lg:col-span-4">
+          <div className="space-y-5">
             {[
-              {
-                t: 'Identity without distribution',
-                b: 'A beautiful secret. The work is right and nobody meets it.',
-              },
-              {
-                t: 'Distribution without identity',
-                b: 'Expensive noise. Every impression has to be bought again.',
-              },
-              {
-                t: 'Content without measurement',
-                b: 'A calendar that runs on taste, defended with anecdotes.',
-              },
-            ].map((x) => (
-              <div key={x.t} className="border-l border-paper/20 pl-5">
-                <p className="font-display text-[1rem] tracking-editorial text-paper">{x.t}</p>
-                <p className="mt-1.5 text-[0.85rem] leading-relaxed text-paper/58">{x.b}</p>
+              ['Identity without distribution', 'A beautiful secret. The work is right and nobody meets it.'],
+              ['Distribution without identity', 'Expensive noise. Every impression has to be bought again.'],
+              ['Content without measurement', 'A calendar run on taste, defended with anecdotes.'],
+            ].map(([t, b]) => (
+              <div key={t} className="border-l border-paper/20 pl-4">
+                <p className="font-display text-[0.92rem] tracking-editorial text-paper">{t}</p>
+                <p className="mt-1 text-[0.86rem] leading-relaxed text-paper/68">{b}</p>
               </div>
             ))}
-
-            <p className="border-t border-paper/12 pt-5 font-display text-[clamp(1.1rem,2vw,1.45rem)] leading-snug tracking-editorial text-paper/90">
-              The system is the product. Everything else is a deliverable.
-            </p>
           </div>
+          <p className="mt-6 border-t border-paper/12 pt-4 font-display text-[1.05rem] leading-snug tracking-editorial text-paper/90">
+            The system is the product. Everything else is a deliverable.
+          </p>
         </div>
       </div>
     </Scene>

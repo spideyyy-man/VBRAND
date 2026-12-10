@@ -11,6 +11,8 @@ type Props = {
   size?: 'normal' | 'tall'
   aside?: ReactNode
   titleClass?: string
+  /** Keeps the 3D from competing with body text. On by default for dark scenes. */
+  scrim?: boolean
 }
 
 /**
@@ -31,6 +33,7 @@ export function Scene({
   size = 'normal',
   aside,
   titleClass = '',
+  scrim = true,
 }: Props) {
   const light = tone === 'light'
   return (
@@ -44,7 +47,18 @@ export function Scene({
           : 'border-t border-paper/10'
       } ${size === 'tall' ? 'py-[18vh] md:py-[26vh]' : 'py-[13vh] md:py-[18vh]'}`}
     >
-      <div className="shell">
+      {!light && scrim && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(16,16,16,0.88) 0%, rgba(16,16,16,0.64) 48%, rgba(16,16,16,0.2) 80%, rgba(16,16,16,0) 100%)',
+          }}
+        />
+      )}
+
+      <div className="relative z-10 shell">
         <header className="grid grid-cols-12 gap-x-6 gap-y-6">
           <div className={aside ? 'col-span-12 lg:col-span-7' : 'col-span-12'}>
             <p data-reveal className={`label mb-5 ${light ? 'text-ink/70' : ''}`}>
@@ -65,7 +79,7 @@ export function Scene({
               {intro && (
                 <p
                   data-reveal
-                  className={`max-w-[44ch] text-[0.9rem] leading-relaxed ${light ? 'text-ink/65' : 'text-paper/62'}`}
+                  className={`max-w-[44ch] text-[0.90rem] leading-relaxed ${light ? 'text-ink/65' : 'text-paper/62'}`}
                 >
                   {intro}
                 </p>

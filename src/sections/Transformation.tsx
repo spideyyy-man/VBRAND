@@ -23,7 +23,7 @@ export function Transformation() {
             {DIAGRAMS.map((d, i) => (
               <div key={d.label} className="bg-obsidian p-5 md:p-6">
                 <div className="flex items-center justify-between">
-                  <p className="label text-paper/55">{d.label}</p>
+                  <p className="label text-paper/68">{d.label}</p>
                   <span className="label text-lime">{String(i + 1).padStart(2, '0')}</span>
                 </div>
 
@@ -46,7 +46,7 @@ export function Transformation() {
                   ))}
                 </div>
 
-                <p className="mt-5 text-[0.8rem] leading-relaxed text-paper/55">{d.note}</p>
+                <p className="mt-5 text-[0.86rem] leading-relaxed text-paper/68">{d.note}</p>
               </div>
             ))}
           </div>
@@ -56,7 +56,7 @@ export function Transformation() {
           <ol className="border-t border-paper/12">
             {OPENING.transformation.steps.map((s, i) => (
               <li key={s.to} className="border-b border-paper/12 py-4">
-                <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-paper/62">
+                <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-paper/62">
                   {s.from}
                 </p>
                 <p className="mt-1 flex items-center gap-2 font-display text-[0.98rem] tracking-editorial text-paper">
@@ -64,7 +64,7 @@ export function Transformation() {
                   {s.to}
                 </p>
                 {i === 2 && (
-                  <p className="mt-3 font-mono text-[0.58rem] uppercase leading-relaxed tracking-[0.14em] text-paper/62">
+                  <p className="mt-3 font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.14em] text-paper/62">
                     each step is cheaper than the last
                   </p>
                 )}

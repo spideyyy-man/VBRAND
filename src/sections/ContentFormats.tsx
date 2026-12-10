@@ -24,7 +24,7 @@ export function ContentFormats() {
             </p>
             <div className="mt-6 flex items-center gap-2">
               <span aria-hidden className="h-px flex-1 bg-lime/40" />
-              <span className="font-mono text-[0.55rem] uppercase tracking-[0.16em] text-paper/62">
+              <span className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-paper/62">
                 8 outputs
               </span>
             </div>
@@ -41,7 +41,7 @@ export function ContentFormats() {
                 style={{ ['--d' as string]: `${i * 45}ms` }}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-paper/58">
+                  <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/58">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <span aria-hidden className="h-1 w-1 rounded-full bg-lime/0 transition-colors duration-500 group-hover:bg-lime" />
@@ -49,14 +49,14 @@ export function ContentFormats() {
                 <p className="mt-6 font-display text-[0.95rem] leading-tight tracking-editorial text-paper">
                   {o.name}
                 </p>
-                <p className="mt-1.5 font-mono text-[0.55rem] uppercase tracking-[0.12em] text-paper/62">
+                <p className="mt-1.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/62">
                   {o.spec}
                 </p>
               </div>
             ))}
           </div>
 
-          <p className="mt-6 max-w-[54ch] text-[0.84rem] leading-relaxed text-paper/55">
+          <p className="mt-6 max-w-[54ch] text-[0.84rem] leading-relaxed text-paper/68">
             Agreeing this list before production is the difference between a shoot that feeds a
             quarter and a shoot that produces one good image and a folder nobody opens.
           </p>

@@ -35,14 +35,14 @@ export function Engagement() {
                     onFocus={() => setHover(i)}
                     onMouseLeave={() => setHover(null)}
                     onBlur={() => setHover(null)}
-                    className="group block w-full text-left"
+                    className="group block min-h-[44px] w-full text-left"
                     aria-describedby="funnel-note"
                   >
                     <div className="flex items-baseline justify-between gap-3">
-                      <span className={`font-mono text-[0.6rem] uppercase tracking-[0.14em] transition-colors ${hover === i ? 'text-lime' : 'text-paper/55'}`}>
+                      <span className={`font-mono text-[0.68rem] uppercase tracking-[0.14em] transition-colors ${hover === i ? 'text-lime' : 'text-paper/68'}`}>
                         {s.name}
                       </span>
-                      <span className="font-mono text-[0.6rem] tracking-[0.1em] text-paper/62">{s.share}%</span>
+                      <span className="font-mono text-[0.68rem] tracking-[0.1em] text-paper/62">{s.share}%</span>
                     </div>
                     <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-paper/[0.06]">
                       <div
@@ -58,7 +58,7 @@ export function Engagement() {
               ))}
             </ul>
 
-            <p id="funnel-note" className="mt-5 border-t border-paper/10 pt-3 text-[0.8rem] leading-relaxed text-paper/64">
+            <p id="funnel-note" className="mt-5 border-t border-paper/10 pt-3 text-[0.86rem] leading-relaxed text-paper/64">
               {stage ? stage.note : ENGAGEMENT.note}
             </p>
           </div>
@@ -82,7 +82,7 @@ export function Engagement() {
               ].map(([k, v]) => (
                 <li key={k} className="border-b border-paper/12 py-3.5">
                   <p className="font-display text-[0.92rem] tracking-editorial text-paper">{k}</p>
-                  <p className="mt-1 text-[0.8rem] leading-relaxed text-paper/55">{v}</p>
+                  <p className="mt-1 text-[0.86rem] leading-relaxed text-paper/68">{v}</p>
                 </li>
               ))}
             </ul>

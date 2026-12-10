@@ -53,15 +53,15 @@ export function Difference() {
             </div>
 
             <div className="mt-3 flex justify-between border-t border-paper/10 pt-3">
-              <span className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-paper/62">
+              <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/62">
                 {DIFFERENCE.axes.x}
               </span>
-              <span className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-paper/62">
+              <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/62">
                 {DIFFERENCE.axes.y}
               </span>
             </div>
           </div>
-          <p className="mt-3 font-mono text-[0.55rem] uppercase tracking-[0.14em] text-paper/58">
+          <p className="mt-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/58">
             Illustrative map. Competitors anonymised.
           </p>
         </div>

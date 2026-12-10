@@ -13,6 +13,7 @@ export function Nav({ booted }: { booted: boolean }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [pastHero, setPastHero] = useState(false)
+  const [nearEnd, setNearEnd] = useState(false)
   const [active, setActive] = useState<string>('top')
   const bar = useRef<HTMLDivElement>(null)
   const shell = useRef<HTMLElement>(null)
@@ -23,9 +24,11 @@ export function Nav({ booted }: { booted: boolean }) {
     return onScroll((s) => {
       if (bar.current) bar.current.style.transform = `scaleX(${s.p})`
       const nextScrolled = s.y > 32
-      const nextPast = s.y > s.vh * 0.85
+      const nextPast = s.y > s.vh * 1.15
       setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled))
       setPastHero((prev) => (prev === nextPast ? prev : nextPast))
+      const nextEnd = s.p > 0.93
+      setNearEnd((prev) => (prev === nextEnd ? prev : nextEnd))
     })
   }, [])
 
@@ -77,7 +80,7 @@ export function Nav({ booted }: { booted: boolean }) {
   useEffect(() => {
     const el = pill.current
     if (!el) return
-    const show = pastHero && !open
+    const show = pastHero && !open && !nearEnd
     gsap.to(el, {
       autoAlpha: show ? 1 : 0,
       y: show ? 0 : 14,
@@ -85,7 +88,7 @@ export function Nav({ booted }: { booted: boolean }) {
       ease: 'power2.out',
       overwrite: true,
     })
-  }, [pastHero, open])
+  }, [pastHero, open, nearEnd])
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -117,14 +120,14 @@ export function Nav({ booted }: { booted: boolean }) {
         }`}
         style={{ opacity: 0 }}
       >
-        <nav className="shell flex h-[68px] items-center justify-between gap-6" aria-label="Primary">
+        <nav className="shell flex h-[84px] items-center justify-between gap-6" aria-label="Primary">
           <a
             href="#top"
             onClick={(e) => {
               e.preventDefault()
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
-            className="group flex items-center gap-3"
+            className="group flex min-h-[44px] items-center gap-3"
             aria-current={active === 'top' ? 'true' : undefined}
           >
             <SignatureMark className="h-[26px] w-[26px] transition-transform duration-500 group-hover:rotate-[-6deg]" />
@@ -139,7 +142,7 @@ export function Nav({ booted }: { booted: boolean }) {
                 key={l.id}
                 onClick={() => go(l.id)}
                 aria-current={active === l.id ? 'true' : undefined}
-                className={`label link-sweep inline-flex min-h-[44px] items-center py-2 transition-colors ${
+                className={`link-sweep inline-flex min-h-[44px] items-center font-mono text-[0.84rem] uppercase tracking-[0.16em] py-2 transition-colors ${
                   active === l.id ? 'text-lime' : 'text-paper/74 hover:text-paper'
                 }`}
               >
@@ -149,7 +152,7 @@ export function Nav({ booted }: { booted: boolean }) {
           </div>
 
           <div className="flex items-center gap-3">
-            <button onClick={() => go('contact')} className="btn btn-primary hidden sm:inline-flex">
+            <button onClick={() => go('contact')} className="btn btn-primary hidden min-h-[44px] px-4 py-2 sm:inline-flex">
               Start a project
             </button>
             <button
@@ -180,7 +183,7 @@ export function Nav({ booted }: { booted: boolean }) {
       <button
         ref={pill}
         onClick={() => go('contact')}
-        className="fixed bottom-5 right-5 z-40 hidden items-center gap-2 rounded-full bg-lime px-5 py-3 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-obsidian shadow-[0_14px_40px_-12px_rgba(198,255,61,0.45)] sm:inline-flex"
+        className="fixed bottom-5 right-5 z-40 hidden items-center gap-2 rounded-full border border-lime/40 bg-obsidian/90 px-5 py-3 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-lime shadow-[0_14px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-md transition-colors hover:bg-lime hover:text-obsidian sm:inline-flex"
         style={{ visibility: 'hidden', opacity: 0 }}
       >
         Start a project
