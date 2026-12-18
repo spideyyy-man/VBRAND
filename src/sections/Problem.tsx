@@ -1,3 +1,4 @@
+import { box, whileNear } from '../lib/whileNear'
 import { useEffect, useRef, useState } from 'react'
 import { OPENING } from '../content/narrative'
 import { S } from '../lib/scroll'
@@ -69,11 +70,17 @@ export function Problem() {
     const pn = pin.current
     if (!tr || !pn) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let raf = 0, last = performance.now(), off = 0, speed = 28, cur = -2, lastOut = ''
+    let last = performance.now(), off = 0, speed = 28, cur = -2, lastOut = ''
+    // column heights only change on resize; reading them per frame forced a layout every frame
+    let halves: number[] = []
+    const measure = () => (halves = cols.current.map((c) => (c ? c.scrollHeight / 2 : 0)))
+    measure()
+    addEventListener('resize', measure)
+    document.fonts?.ready.then(measure).catch(() => {})
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
-      const r = tr.getBoundingClientRect()
+      const r = box(tr)
       const vh = innerHeight
       if (r.bottom > -vh && r.top < vh * 2) {
         const t = (-r.top) / Math.max(1, r.height - vh)
@@ -89,17 +96,19 @@ export function Problem() {
         off += speed * dt
         cols.current.forEach((c, i) => {
           if (!c) return
-          const half = c.scrollHeight / 2
+          const half = halves[i] || 0
           const y = half ? (off * SPEED[i]) % half : 0
           c.style.transform = `translate3d(0, ${(-y).toFixed(1)}px, 0)`
         })
         const out = `${(speed / 110).toFixed(1)}`
         if (out !== lastOut && speedOut.current) speedOut.current.textContent = lastOut = out
       }
-      raf = requestAnimationFrame(tick)
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    const stop = whileNear(tr, tick)
+    return () => {
+      stop()
+      removeEventListener('resize', measure)
+    }
   }, [])
 
   const beats = OPENING.problem.beats
@@ -107,7 +116,7 @@ export function Problem() {
   return (
     <section data-act="problem" data-pinned id="problem" aria-labelledby="problem-title" className="relative z-10 border-t border-paper/10">
       <div aria-hidden className="pin-scrim pointer-events-none absolute inset-0" />
-      <div ref={track} className="relative h-[380svh]">
+      <div ref={track} className="relative h-[280svh]">
         <div
           ref={pin}
           data-beat={beat}

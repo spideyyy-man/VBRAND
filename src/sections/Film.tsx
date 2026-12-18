@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { lenis } from '../lib/scroll'
 
 /**
@@ -13,6 +13,24 @@ type FilmProps = { src: string; poster?: string; alt: string; className?: string
 /** Inline film: muted loop when the file exists, the still + a "pending" label when it does not. */
 export function Film({ src, poster, alt, className = '' }: FilmProps) {
   const [missing, setMissing] = useState(false)
+  const ref = useRef<HTMLVideoElement>(null)
+
+  /* nothing downloads until the film is near the screen, and it pauses once it leaves */
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return v.pause()
+        if (!v.getAttribute('src')) v.src = src
+        if (!still) v.play().catch(() => {})
+      },
+      { rootMargin: '300px 0px' },
+    )
+    io.observe(v)
+    return () => io.disconnect()
+  }, [src])
   if (missing) {
     return (
       <div className={`relative overflow-hidden bg-ink ${className}`}>
@@ -23,15 +41,14 @@ export function Film({ src, poster, alt, className = '' }: FilmProps) {
   }
   return (
     <video
+      ref={ref}
       className={`bg-ink object-cover ${className}`}
-      src={src}
       poster={poster}
       aria-label={alt}
       muted
       loop
       playsInline
-      autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
-      preload="metadata"
+      preload="none"
       onError={() => setMissing(true)}
     />
   )

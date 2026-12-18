@@ -1,3 +1,4 @@
+import { box, whileNear } from '../lib/whileNear'
 import { useEffect, useRef, type RefObject } from 'react'
 import { drawIris } from '../lib/iris'
 
@@ -31,11 +32,10 @@ export function LensCut({ track, pin, prev }: { track: RefObject<HTMLElement | n
       last[k + (el === out ? 'o' : 'i')] = v
       el.style[k] = v
     }
-    let raf = 0
     const tick = () => {
       const tr = track.current
       const vh = innerHeight
-      const top = tr ? tr.getBoundingClientRect().top : 1e9
+      const top = tr ? box(tr).top : 1e9
       if (top < vh * 1.5 && top > -vh * 1.5) {
         const q = 1 - top / vh
         const open = reduce || q <= 0.8 || q >= 1.4 ? -1 : q < 1 ? 1 - smooth(0.8, 1, q) : smooth(1, 1.4, q)
@@ -55,10 +55,8 @@ export function LensCut({ track, pin, prev }: { track: RefObject<HTMLElement | n
         put(pin.current, 'transform', '')
         put(pin.current, 'opacity', top >= vh * 1.5 ? '0' : '1')
       }
-      raf = requestAnimationFrame(tick)
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    return whileNear(track.current, tick)
   }, [track, pin, prev])
 
   return (

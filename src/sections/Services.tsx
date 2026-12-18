@@ -1,3 +1,4 @@
+import { box, whileNear } from '../lib/whileNear'
 import { useEffect, useRef, useState } from 'react'
 import { SERVICES } from '../content/site'
 import { PRICING } from '../content/pricing'
@@ -62,9 +63,9 @@ export function Services() {
     const tr = track.current
     const pn = pin.current
     if (!tr || !pn) return
-    let raf = 0, cur = -1
+    let cur = -1
     const tick = () => {
-      const r = tr.getBoundingClientRect()
+      const r = box(tr)
       const vh = innerHeight
       if (r.bottom > -vh && r.top < vh * 2) {
         // the first tenth of the pin belongs to the iris opening, so craft 01 gets a full stretch after it
@@ -78,10 +79,8 @@ export function Services() {
         }
         pn.style.setProperty('--bp', (t * N - k).toFixed(3))
       }
-      raf = requestAnimationFrame(tick)
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    return whileNear(tr, tick)
   }, [])
 
   /* the full-bleed motion is framed by the grid slot it replaced, so it stays level with the list */
@@ -134,7 +133,7 @@ export function Services() {
       <span id="services" aria-hidden className="pointer-events-none absolute bottom-0 left-0 top-[50svh] w-px" />
       <LensCut track={track} pin={pin} prev=".pframe-pin" />
 
-      <div ref={track} className="relative h-[520svh]">
+      <div ref={track} className="relative h-[360svh]">
         <div ref={pin} data-i={idx} className="svc-pin shell sticky top-0 isolate flex h-[100svh] flex-col pb-[5vh] pt-[7vh] opacity-0">
           <div aria-hidden className="pin-scrim pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2" />
 
@@ -142,7 +141,7 @@ export function Services() {
           <div className="svc-stage pointer-events-none absolute inset-y-0 left-1/2 -z-[5] w-screen -translate-x-1/2 overflow-hidden">
             {/* each craft lights the room in its own shot's colour */}
             {SERVICES.map((s, i) => (
-              <div key={s.id} aria-hidden data-s={i === idx ? 'on' : ''} className="svc-bg" style={{ backgroundImage: `url(${SCENES[s.id].poster})` }} />
+              <div key={s.id} aria-hidden data-s={i === idx ? 'on' : ''} className="svc-bg" style={{ backgroundImage: `url(${SCENES[s.id].poster.replace('/crafts/', '/crafts/soft/')})` }} />
             ))}
             {SERVICES.map((s, i) => (
               <div

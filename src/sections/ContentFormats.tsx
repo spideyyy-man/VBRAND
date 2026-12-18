@@ -1,3 +1,4 @@
+import { box, whileNear } from '../lib/whileNear'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { CONTENT } from '../content/narrative'
 import { Typed } from './Typed'
@@ -52,7 +53,6 @@ export function ContentFormats() {
     const fr = frame.current
     if (!tr || !pn || !fr) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let raf = 0
     let lastStep = -2
     let lastFill = -1
     let snapped = false
@@ -73,7 +73,7 @@ export function ContentFormats() {
     }
 
     const tick = () => {
-      const r = tr.getBoundingClientRect()
+      const r = box(tr)
       const vw = innerWidth
       const vh = innerHeight
       const near = r.bottom > -vh * 0.2 && r.top < vh * 1.2
@@ -161,13 +161,12 @@ export function ContentFormats() {
         if (take.current && !take.current.paused) take.current.pause()
         posts.current.forEach((v) => v && !v.paused && v.pause())
       }
-      raf = requestAnimationFrame(tick)
     }
-    raf = requestAnimationFrame(tick)
+    const stop = whileNear(tr, tick)
     const io = new IntersectionObserver(([e]) => e.isIntersecting && setInView(true), { threshold: 0.25 })
     io.observe(pn)
     return () => {
-      cancelAnimationFrame(raf)
+      stop()
       io.disconnect()
     }
   }, [])

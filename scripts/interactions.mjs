@@ -91,7 +91,7 @@ async function main() {
 
   /* 7. nav active state + persistent CTA */
   await page.evaluate(() => document.querySelector('#work').scrollIntoView())
-  await page.waitForTimeout(900)
+  await page.waitForTimeout(2000)
   log('navActiveWork', await page.locator('nav[aria-label="Primary"] button[aria-current="true"]').innerText().catch(() => 'none'))
   log('persistentCtaVisible', await page.evaluate(() => {
     const b = Array.from(document.querySelectorAll('button')).find((el) => el.textContent?.includes('Start a project') && getComputedStyle(el).position === 'fixed')

@@ -1,3 +1,4 @@
+import { box, whileNear } from '../lib/whileNear'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { PROCESS_STEPS } from '../content/narrative'
 import { requestInquiry } from '../lib/inquiry'
@@ -142,9 +143,9 @@ export function Process() {
     const tr = track.current
     const pn = pin.current
     if (!tr || !pn || reduce) return
-    let raf = 0, ck = -1, cc = -2, ce = false, rolling = false
+    let ck = -1, cc = -2, ce = false, rolling = false
     const tick = () => {
-      const r = tr.getBoundingClientRect()
+      const r = box(tr)
       const vh = innerHeight
       if (r.bottom > -vh && r.top < vh * 2) {
         const t = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)))
@@ -182,10 +183,8 @@ export function Process() {
           }
         }
       }
-      raf = requestAnimationFrame(tick)
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    return whileNear(tr, tick)
   }, [reduce])
 
   if (reduce) {
@@ -212,7 +211,7 @@ export function Process() {
 
   return (
     <section id="how" data-zone="process" data-pinned aria-labelledby="how-title" className="relative z-10 bg-[#0a0a0a]">
-      <div ref={track} className="relative h-[900svh]">
+      <div ref={track} className="relative h-[600svh]">
         <div ref={pin} data-end={end ? '1' : ''} className="hw-pin sticky top-0 h-[100svh] overflow-hidden">
           <div aria-hidden className="hw-room" />
 

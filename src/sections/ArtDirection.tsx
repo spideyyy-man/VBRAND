@@ -1,3 +1,4 @@
+import { box, whileNear } from '../lib/whileNear'
 import { Fragment, useEffect, useRef, useState, type PointerEvent as RPE } from 'react'
 import { ART_DIRECTION } from '../content/narrative'
 import { Typed } from './Typed'
@@ -131,11 +132,10 @@ export function ArtDirection() {
     const pn = pin.current
     if (!tr || !pn) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let raf = 0
     let last = -2
     let lastEnd = false
     const tick = () => {
-      const r = tr.getBoundingClientRect()
+      const r = box(tr)
       const vh = innerHeight
       const near = r.bottom > -vh * 0.2 && r.top < vh * 1.2
       if (near) {
@@ -167,9 +167,8 @@ export function ArtDirection() {
         const e = t > 0.9
         if (e !== lastEnd) setEnd((lastEnd = e))
       } else videos.current.forEach((v) => v && !v.paused && v.pause())
-      raf = requestAnimationFrame(tick)
     }
-    raf = requestAnimationFrame(tick)
+    const stop = whileNear(tr, tick)
 
     // the corridor leans a few degrees toward the pointer, so it reads as a space
     const onMove = (e: PointerEvent) => {
@@ -180,7 +179,7 @@ export function ArtDirection() {
     const io = new IntersectionObserver(([e]) => e.isIntersecting && setInView(true), { threshold: 0.25 })
     io.observe(pn)
     return () => {
-      cancelAnimationFrame(raf)
+      stop()
       window.removeEventListener('pointermove', onMove)
       io.disconnect()
     }
@@ -190,7 +189,7 @@ export function ArtDirection() {
 
   return (
     <section data-act="art" data-pinned id="art" aria-labelledby="art-title" className="relative z-10">
-      <div ref={track} className="relative h-[620svh]">
+      <div ref={track} className="relative h-[420svh]">
         <div ref={pin} data-in={inView ? '1' : ''} className="art-pin sticky top-0 h-[100svh] overflow-hidden">
           {/* the point first, in the centre: what a budget actually buys */}
           <div className="art-intro shell pointer-events-none absolute inset-0 z-[2] flex flex-col items-center justify-center text-center">

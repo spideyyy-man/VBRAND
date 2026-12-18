@@ -1,6 +1,7 @@
+import { whileNear } from '../lib/whileNear'
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { scrollToId } from '../lib/scroll'
+import { S, scrollToId } from '../lib/scroll'
 import { drawIris } from '../lib/iris'
 
 /** Three words, cut like footage: each letter is a loose clip until the edit assembles it. */
@@ -99,7 +100,7 @@ export function Hero({ booted }: { booted: boolean }) {
     const glyphs = Array.from(h1.querySelectorAll<HTMLElement>('[data-glyph-o]'))
     const cuts = Array.from(h1.querySelectorAll<HTMLElement>('[data-cutline]'))
     const push = glyphs.map(() => ({ x: 0, y: 0 }))
-    let mx = -1e4, my = -1e4, raf = 0, lastTc = ''
+    let mx = -1e4, my = -1e4, lastTc = ''
     // each letter's centre inside the h1, from layout offsets only
     let offs: { x: number; y: number }[] = []
     const measure = () => {
@@ -114,9 +115,29 @@ export function Hero({ booted }: { booted: boolean }) {
         return { x, y }
       })
     }
-    measure()
-    document.fonts?.ready.then(measure).catch(() => {})
-    addEventListener('resize', measure)
+    // the headline sits in the sticky stage and the reel bar never moves sideways: measure once, not per frame
+    let h1L = 0, h1T = 0, rbX = { left: 0, width: 0 }, kidX: { left: number; right: number }[] = []
+    const place = () => {
+      const b = h1.getBoundingClientRect()
+      h1L = b.left
+      h1T = b.top + Math.max(0, scrollY - innerHeight)
+      const rb = reel.current
+      if (rb) {
+        const r = rb.getBoundingClientRect()
+        rbX = { left: r.left, width: r.width }
+        kidX = Array.from(rb.children).map((k) => {
+          const kr = k.getBoundingClientRect()
+          return { left: kr.left, right: kr.right }
+        })
+      }
+    }
+    const remeasure = () => {
+      measure()
+      place()
+    }
+    remeasure()
+    document.fonts?.ready.then(remeasure).catch(() => {})
+    addEventListener('resize', remeasure)
 
     const move = (e: PointerEvent) => {
       mx = e.clientX
@@ -125,11 +146,11 @@ export function Hero({ booted }: { booted: boolean }) {
     let onReel = -1
     const tick = () => {
       const vh = innerHeight
-      const y = scrollY
+      const y = S.y
       if (y < vh * 2.6) {
         const p = Math.min(1, Math.max(0, y / vh))
         const e = reduce ? 0 : p * p
-        const base = h1.getBoundingClientRect()
+        const base = { left: h1L, top: h1T - Math.max(0, y - vh) }
         const cx = innerWidth / 2, cy = vh / 2
         glyphs.forEach((g, i) => {
           // offsets are layout-only, so a letter's own transform never feeds back
@@ -159,7 +180,7 @@ export function Hero({ booted }: { booted: boolean }) {
         // the stage goes from black to the lit world as the letters clear
         st.style.backgroundColor = `rgba(5,5,5,${(1 - smooth(0.2, 0.6, p)).toFixed(3)})`
         // the playhead runs the whole page
-        const max = Math.max(1, document.documentElement.scrollHeight - vh)
+        const max = S.max
         if (head.current) head.current.style.left = `${((y / max) * 100).toFixed(2)}%`
         const f = Math.floor((y / max) * 180 * 24)
         const code = `00:${String(Math.floor(f / 1440)).padStart(2, '0')}:${String(Math.floor(f / 24) % 60).padStart(2, '0')}:${String(f % 24).padStart(2, '0')}`
@@ -168,13 +189,10 @@ export function Hero({ booted }: { booted: boolean }) {
         // the reel under the playhead lights up: Open, then Premise as we come through the lens
         const rb = reel.current
         if (rb) {
-          const box = rb.getBoundingClientRect()
+          const box = rbX
           const hx = box.left + (y / max) * box.width
           const kids = Array.from(rb.children) as HTMLElement[]
-          const at = kids.findIndex((k) => {
-            const r = k.getBoundingClientRect()
-            return hx >= r.left && hx <= r.right + 3
-          })
+          const at = kidX.findIndex((r) => hx >= r.left && hx <= r.right + 3)
           if (at !== onReel) {
             kids.forEach((k, i) => (k.dataset.on = i === at ? '1' : ''))
             onReel = at
@@ -201,14 +219,13 @@ export function Hero({ booted }: { booted: boolean }) {
         if (dock.current) dock.current.style.visibility = 'hidden'
         if (irisSvg.current) irisSvg.current.style.visibility = 'hidden'
       }
-      raf = requestAnimationFrame(tick)
     }
     addEventListener('pointermove', move, { passive: true })
-    raf = requestAnimationFrame(tick)
+    const stop = whileNear(sec.current, tick)
     return () => {
       removeEventListener('pointermove', move)
-      removeEventListener('resize', measure)
-      cancelAnimationFrame(raf)
+      removeEventListener('resize', remeasure)
+      stop()
     }
   }, [])
 

@@ -1,3 +1,4 @@
+import { box, whileNear } from '../lib/whileNear'
 import { useEffect, useRef, useState } from 'react'
 import { POSITION, PRINCIPLES } from '../content/site'
 import { LensCut } from './LensCut'
@@ -20,9 +21,9 @@ export function Position() {
     const tr = track.current
     const pn = pin.current
     if (!tr || !pn) return
-    let raf = 0, cur = -2, rolling = false
+    let cur = -2, rolling = 0
     const tick = () => {
-      const r = tr.getBoundingClientRect()
+      const r = box(tr)
       const vh = innerHeight
       if (r.bottom > -vh && r.top < vh * 2) {
         const t = -r.top / Math.max(1, r.height - vh)
@@ -34,20 +35,25 @@ export function Position() {
         const bp = Math.min(1, Math.max(0, (t - Math.max(0, b) * 0.33) / 0.33))
         pn.style.setProperty('--bp', bp.toFixed(3))
         // the footage only rolls once the brief is written, and only while the pin is on screen
-        const roll = b >= 1 && r.top < vh && r.bottom > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches
+        // pass 2 rolls the flat copy; the graded copy only decodes in pass 3, where it is seen
+        const roll = r.top < vh && r.bottom > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches ? Math.max(0, b) : 0
         if (roll !== rolling) {
           rolling = roll
-          pn.querySelectorAll('video').forEach((v) => {
-            if (!roll) return v.pause()
-            v.currentTime = 0
-            v.play().catch(() => {})
-          })
+          const [log, graded] = Array.from(pn.querySelectorAll('video'))
+          const run = (v: HTMLVideoElement | undefined, on: boolean, t = 0) => {
+            if (!v) return
+            if (!on) return v.pause()
+            if (v.paused) {
+              v.currentTime = t
+              v.play().catch(() => {})
+            }
+          }
+          run(log, roll >= 1)
+          run(graded, roll >= 2, log?.currentTime ?? 0)
         }
       }
-      raf = requestAnimationFrame(tick)
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    return whileNear(tr, tick)
   }, [])
 
   return (
@@ -57,7 +63,7 @@ export function Position() {
       <span id="position" aria-hidden className="absolute left-0 top-[50svh] h-px w-px" />
       <LensCut track={track} pin={pin} prev="#problem .premise" />
 
-      <div ref={track} className="relative h-[340svh]">
+      <div ref={track} className="relative h-[260svh]">
         <div
           ref={pin}
           data-p={step}

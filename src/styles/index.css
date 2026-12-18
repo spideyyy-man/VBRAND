@@ -592,7 +592,7 @@
 
 /* the scroll: the feed smears while it races */
 .feed-cols { transition: filter .4s ease, opacity .6s ease; }
-.premise[data-beat='0'] .feed-cols { filter: blur(1.1px); }
+.premise[data-beat='0'] .feed-cols { opacity: .82; } /* was a blur over a full-screen moving feed: repainted every frame */
 .premise[data-beat='3'] .feed-cols { opacity: .22; }
 
 .feed-chip {
@@ -782,7 +782,8 @@
 /* the room takes the colour of the shot: its own frame, blown up and out of focus */
 .svc-bg {
   position: absolute; inset: -8%; background-size: cover; background-position: center;
-  filter: blur(60px) saturate(1.4) brightness(.55); opacity: 0; transform: scale(1.15);
+  /* a 40px-wide frame stretched to the screen is already out of focus: no blur filter to paint */
+  filter: saturate(1.4) brightness(.55); opacity: 0; transform: scale(1.15);
   transition: opacity .7s ease, transform 1.4s cubic-bezier(.2,.8,.2,1);
 }
 .svc-bg[data-s='on'] { opacity: .9; transform: scale(1); }
@@ -808,7 +809,7 @@
 .sv-chips span {
   --a: clamp(0, (var(--bp) * var(--n) - var(--i)) * 2.5, 1);
   flex: 1; padding: 9px 10px; border-top: 2px solid rgb(255 255 255 / calc(.25 + var(--a) * .75));
-  background: linear-gradient(rgb(0 0 0 / .45), rgb(0 0 0 / .15)); backdrop-filter: blur(6px);
+  background: linear-gradient(rgb(0 0 0 / .62), rgb(0 0 0 / .3));
   font: 500 11px/1 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: rgb(255 255 255 / calc(.45 + var(--a) * .55));
 }
 .sv-cuts span, .sv-keys span, .sv-weeks span { flex: 0 1 auto; min-width: 64px; text-align: center; }
@@ -981,7 +982,7 @@
 }
 
 /* ---- one shoot, every format: a take rolls, the shutter fires, the frame splits into six posts ---- */
-.qf-track { height: 560svh; }
+.qf-track { height: 380svh; }
 .qf-pin { --intro: 0; --on: 0; --rec: 0; --flash: 0; --done: 0; --snap: url(/video/quarter/take.jpg); perspective: 1400px; }
 /* once the camera is up, the room behind goes dark so the take is the only light */
 .qf-pin::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: var(--on); background: radial-gradient(ellipse 75% 70% at 50% 45%, rgb(14 14 14 / .82), rgb(14 14 14 / .97)); }

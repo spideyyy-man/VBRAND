@@ -39,6 +39,7 @@ let lastT = 0
 let cleanupFns: Array<() => void> = []
 
 export function measureAnchors() {
+  pageH = 0
   // offsetTop is relative to the nearest positioned ancestor, which is wrong for
   // markers nested inside sections. Use document-absolute geometry instead.
   const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-act]'))
@@ -50,10 +51,13 @@ export function measureAnchors() {
   read()
 }
 
+/* page height only changes on resize / late content; measuring it per scroll tick forced a layout every frame */
+let pageH = 0
 function read() {
   const vh = window.innerHeight
-  const max = Math.max(1, document.documentElement.scrollHeight - vh)
-  const y = window.scrollY || window.pageYOffset || 0
+  if (!pageH) pageH = document.documentElement.scrollHeight
+  const max = Math.max(1, pageH - vh)
+  const y = lenis ? lenis.animatedScroll : window.scrollY || window.pageYOffset || 0
   const now = performance.now()
   const dt = Math.max(8, now - lastT)
   S.vel = (y - lastY) / dt
