@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VBRAND — 3 Section Variants · Terminal × Brutalist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --obsidian:#0A0A0A;
+    --panel:#101010;
+    --ink:#F3F1EA;
+    --dim:#9A9A8F;
+    --dimmer:#6B6B62;
+    --lime:#C6FF3D;
+    --rule:rgba(243,241,234,0.16);
+    --rule-strong:rgba(243,241,234,0.42);
+    --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--obsidian);color:var(--ink);
+    font-family:var(--display);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--lime);color:var(--obsidian)}
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+
+  /* ---------- study shell (annotation, not part of any variant) ---------- */
+  .shell-head{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:14px clamp(16px,4vw,48px);
+    border-bottom:1px solid var(--rule);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);
+  }
+  .shell-head b{color:var(--ink);font-weight:700;letter-spacing:.24em}
+  .shell-head .lime{color:var(--lime)}
+  .rail{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;
+    padding:12px clamp(16px,4vw,48px);
+    border-top:1px solid var(--rule);
+    background:#0d0d0c;
+    font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);
+  }
+  .rail span:last-child{color:var(--dim);letter-spacing:.06em;text-transform:none;font-size:11px}
+
+  /* ================= VARIANT 01 — LEDGER ================= */
+  .v1{background:var(--obsidian);border-top:1px solid var(--rule-strong)}
+  .v1-bar{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:9px clamp(16px,4vw,40px);
+    border-bottom:1px solid var(--rule);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dimmer);
+  }
+  .v1-bar .dots{display:flex;gap:5px}
+  .v1-bar .dots i{width:7px;height:7px;border:1px solid var(--rule-strong);display:block}
+  .v1-bar .dots i:last-child{border-color:var(--lime)}
+
+  .v1-body{max-width:1320px;margin:0 auto;padding:clamp(38px,6vw,80px) clamp(16px,4vw,48px) 0}
+  .v1-path{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--dimmer);margin:0}
+  .v1-path b{color:var(--lime);font-weight:500}
+  .v1-title{
+    font-weight:900;text-transform:uppercase;
+    font-size:clamp(2.9rem,9.4vw,8.4rem);
+    line-height:.84;letter-spacing:-.045em;margin:16px 0 0;
+  }
+  .v1-title em{
+    font-style:normal;color:transparent;
+    -webkit-text-stroke:1.6px var(--ink);
+  }
+  .v1-lede{
+    max-width:58ch;margin:clamp(18px,2.4vw,28px) 0 0;
+    font-family:var(--mono);font-size:12.5px;line-height:1.75;color:var(--dim);letter-spacing:.01em;
+  }
+
+  .v1-table{margin-top:clamp(30px,4.4vw,52px);border-top:1.5px solid var(--ink)}
+  .v1-row{
+    display:grid;grid-template-columns:58px minmax(0,1.1fr) minmax(0,1.5fr) 104px;
+    align-items:baseline;gap:clamp(10px,2vw,26px);width:100%;text-align:left;
+    padding:17px 10px;border-bottom:1px solid var(--rule);
+    position:relative;transition:background .16s ease;
+  }
+  .v1-row:first-child{border-top:0}
+  .v1-head{
+    padding:8px 10px;border-bottom:1px solid var(--rule-strong);
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dimmer);
+  }
+  .v1-row:not(.v1-head)::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--lime);
+    transform:scaleY(0);transform-origin:top;transition:transform .2s ease;
+  }
+  .v1-row:not(.v1-head):hover,.v1-row:not(.v1-head):focus-visible{background:#151513}
+  .v1-row:not(.v1-head):hover::before,.v1-row:not(.v1-head):focus-visible::before{transform:scaleY(1)}
+  .v1-idx{font-family:var(--mono);font-size:11px;color:var(--dimmer);letter-spacing:.1em}
+  .v1-cmd{
+    font-family:var(--mono);font-weight:700;
+    font-size:clamp(.98rem,1.9vw,1.45rem);letter-spacing:-.01em;line-height:1.1;
+    color:var(--ink);transition:color .16s ease;
+  }
+  .v1-row:not(.v1-head):hover .v1-cmd,
+  .v1-row:not(.v1-head):focus-visible .v1-cmd{color:var(--lime)}
+  .v1-idx,.v1-cmd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .v1-desc{font-family:var(--mono);font-size:12px;line-height:1.65;color:var(--dim)}
+  .v1-out{
+    justify-self:end;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--dimmer);white-space:nowrap;
+    transition:color .16s ease,transform .16s ease;
+  }
+  .v1-row:not(.v1-head):hover .v1-out{color:var(--lime);transform:translateX(3px)}
+
+  .v1-status{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    border-top:1px solid var(--rule);margin-top:clamp(26px,4vw,46px);
+    padding:11px clamp(16px,4vw,48px);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--dimmer);
+    background:#0d0d0c;
+  }
+  .v1-status .k{color:var(--lime)}
+  .v1-status .v{color:var(--ink)}
+  .v1-cursor{
+    display:inline-block;width:8px;height:14px;background:var(--lime);margin-left:2px;
+    animation:blink 1.15s steps(1) infinite;vertical-align:-2px;
+  }
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.v1-cursor{animation:none}.v1-row,.v1-cmd,.v1-out{transition:none}}
+
+  @media (max-width:780px){
+    .v1-row{grid-template-columns:34px 1fr;row-gap:7px;padding:16px 4px}
+    .v1-desc{grid-column:2}
+    .v1-out{grid-column:2;justify-self:start;margin-top:2px}
+    .v1-head{display:none}
+  }
+
+  /* ================= VARIANT 02 — SPECIMEN ================= */
+  .v2{background:var(--panel);border-top:1px solid var(--rule-strong);padding-top:clamp(44px,6vw,84px)}
+  .v2-rail{
+    max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,48px);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--dimmer);
+  }
+  .v2-rail b{color:var(--lime);font-weight:500}
+  .v2-title{
+    max-width:1320px;margin:clamp(16px,2.6vw,26px) auto 0;padding:0 clamp(16px,4vw,48px);
+    font-weight:800;text-transform:uppercase;
+    font-size:clamp(1.6rem,4.4vw,3.4rem);line-height:.9;letter-spacing:-.035em;
+  }
+  .v2-title span{color:var(--dimmer)}
+
+  .v2-list{margin-top:clamp(26px,4vw,48px);border-top:2px solid var(--ink)}
+  .v2-band{
+    display:grid;grid-template-columns:clamp(48px,7vw,86px) 1fr auto;
+    align-items:center;gap:clamp(12px,2.4vw,32px);width:100%;text-align:left;
+    padding:clamp(16px,2.6vw,30px) clamp(16px,4vw,48px);
+    border-bottom:1px solid var(--rule);
+    transition:background .2s ease,color .2s ease;
+  }
+  .v2-band > .n{
+    font-family:var(--mono);font-size:clamp(10px,1.3vw,12px);letter-spacing:.14em;color:var(--dimmer);
+    transition:color .2s ease;
+  }
+  .v2-band h3{
+    margin:0;font-weight:800;text-transform:uppercase;
+    font-size:clamp(1.75rem,6.2vw,5.4rem);line-height:.88;letter-spacing:-.042em;
+    transition:transform .38s cubic-bezier(.2,.8,.2,1),color .2s ease;
+  }
+  .v2-band.outline h3{color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+  .v2-meta{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--dimmer);text-align:right;line-height:1.7;max-width:24ch;
+    transition:color .2s ease;
+  }
+  .v2-band .arrow{
+    font-family:var(--mono);font-size:14px;color:var(--lime);
+    opacity:0;transform:translateX(-8px);transition:opacity .2s ease,transform .2s ease;
+  }
+  .v2-band:hover,.v2-band:focus-visible{background:var(--lime);color:var(--obsidian)}
+  .v2-band:hover > .n,.v2-band:hover .v2-meta,.v2-band:hover .arrow,
+  .v2-band:focus-visible > .n,.v2-band:focus-visible .v2-meta,.v2-band:focus-visible .arrow{color:var(--obsidian)}
+  .v2-band:hover h3,.v2-band:focus-visible h3{color:var(--obsidian);-webkit-text-stroke-width:0;transform:translateX(10px)}
+  .v2-band:hover .arrow,.v2-band:focus-visible .arrow{opacity:1;transform:translateX(0)}
+  @media (prefers-reduced-motion:reduce){.v2-band h3,.v2-band .arrow{transition:none}}
+  @media (max-width:820px){
+    .v2-band{grid-template-columns:34px 1fr;row-gap:6px}
+    .v2-band .v2-meta{grid-column:2;text-align:left;max-width:none}
+    .v2-band .arrow{display:none}
+    .v2-band:hover h3,.v2-band:focus-visible h3{transform:none}
+  }
+
+  /* ================= VARIANT 03 — DOSSIER ================= */
+  .v3{display:grid;grid-template-columns:minmax(300px,36%) 1fr;background:var(--obsidian);border-top:1px solid var(--rule-strong)}
+  .v3-log{
+    position:sticky;top:0;align-self:start;display:flex;flex-direction:column;
+    height:min(100svh,880px);background:#0c0c0b;border-right:1px solid var(--rule);
+    font-family:var(--mono);font-size:11.5px;line-height:1.85;
+  }
+  .v3-log-head{
+    display:flex;justify-content:space-between;gap:10px;
+    padding:11px 16px;border-bottom:1px solid var(--rule);
+    font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dimmer);
+  }
+  .v3-log-head b{color:var(--ink);font-weight:500;letter-spacing:.18em}
+  #log-lines{flex:1;overflow:hidden;padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+  .log-line{display:grid;grid-template-columns:64px 44px 1fr;gap:8px;align-items:baseline}
+  .log-line .t{color:#4E4E48}
+  .log-line .tag{font-size:9.5px;letter-spacing:.1em}
+  .log-line.ok .tag{color:var(--lime)}
+  .log-line.dim .tag{color:var(--dimmer)}
+  .log-line .msg{color:var(--dim);word-break:break-word}
+  .log-line.ok .msg{color:var(--ink)}
+  .v3-log-foot{
+    display:flex;align-items:center;gap:8px;padding:11px 16px;border-top:1px solid var(--rule);
+    color:var(--dimmer);font-size:11px;
+  }
+  .v3-log-foot .p{color:var(--lime)}
+
+  .v3-dossier{padding:clamp(32px,5vw,72px) clamp(16px,4vw,56px) clamp(48px,7vw,96px)}
+  .v3-dossier > .kicker{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--dimmer);
+    border-bottom:1.5px solid var(--ink);padding-bottom:10px;
+  }
+  .v3-entry{padding:clamp(22px,3.2vw,34px) 0;border-bottom:1px solid var(--rule)}
+  .v3-entry .top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .v3-entry .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--lime)}
+  .v3-entry h3{
+    margin:0;font-weight:700;font-size:clamp(1.35rem,3.1vw,2.35rem);
+    line-height:1;letter-spacing:-.03em;text-transform:uppercase;
+  }
+  .v3-entry .one{
+    margin:10px 0 0;max-width:60ch;font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--dim);
+  }
+  .v3-spec{margin:16px 0 0;display:grid;gap:0;max-width:560px}
+  .v3-spec-row{display:flex;align-items:baseline;gap:8px;padding:6px 0;border-bottom:1px dotted rgba(243,241,234,0.14)}
+  .v3-spec-row dt{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dimmer);margin:0;
+  }
+  .v3-spec-row dd{margin:0 0 0 auto;font-family:var(--mono);font-size:11.5px;color:var(--ink);text-align:right}
+  .v3-entry:hover h3,.v3-entry:focus-within h3{color:var(--lime)}
+  @media (prefers-reduced-motion:reduce){.v3-entry h3{transition:none}}
+  @media (max-width:900px){
+    .v3{grid-template-columns:1fr}
+    .v3-log{position:relative;height:190px;border-right:0;border-bottom:1px solid var(--rule)}
+    .v3-log-head{font-size:9px}
+    .v3-dossier{padding-top:28px}
+  }
+
+  /* ---------- colophon ---------- */
+  .colophon{
+    padding:clamp(28px,4vw,48px) clamp(16px,4vw,48px);
+    border-top:1px solid var(--rule-strong);
+    background:#0d0d0c;
+    font-family:var(--mono);font-size:10.5px;line-height:1.9;color:var(--dimmer);
+    display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  }
+  .colophon b{color:var(--ink);font-weight:500;letter-spacing:.16em;text-transform:uppercase;font-size:9.5px;display:block;margin-bottom:4px}
+  .colophon em{color:var(--lime);font-style:normal}
+</style>
+</head>
+<body>
+
+<header class="shell-head">
+  <div><b>VBRAND</b> <span class="lime">/</span> section studies</div>
+  <div>terminal × brutalist · 3 variants · services</div>
+</header>
+
+<!-- ============================ 01 ============================ -->
+<div class="rail">
+  <span>Variant 01 — Ledger</span>
+  <span>Services as a shell session: tabular rows, one live status line, hover writes the spec.</span>
+</div>
+
+<section class="v1" aria-labelledby="v1-h">
+  <div class="v1-bar">
+    <span>vbrand ~ /capabilities</span>
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  </div>
+
+  <div class="v1-body">
+    <p class="v1-path">~/capabilities <b>$</b> cat services.conf</p>
+    <h2 class="v1-title" id="v1-h">What we <em>run</em></h2>
+    <p class="v1-lede">
+      Eight disciplines, one operating system. Each one is a command you can call on its own —
+      and a dependency of the others. Pick a line to read its spec.
+    </p>
+
+    <div class="v1-table" role="list">
+      <div class="v1-row v1-head" role="presentation">
+        <span>idx</span><span>command</span><span>what it does</span><span style="justify-self:end">output</span>
+      </div>
+
+      <button class="v1-row" role="listitem" data-log="brand-strategy · 6–10 weeks · positioning doc, messaging architecture, competitor map"
+              data-spec="position → category → naming → messaging">
+        <span class="v1-idx">01</span>
+        <span class="v1-cmd">brand-strategy</span>
+        <span class="v1-desc">Find the one claim the business can own, then write down what it costs to hold.</span>
+        <span class="v1-out">→ position</span>
+      </button>
+
+      <button class="v1-row" role="listitem" data-log="personal-branding · 4–8 weeks · personal claim, proof library, cadence plan"
+              data-spec="claim → proof → presence → rhythm">
+        <span class="v1-idx">02</span>
+        <span class="v1-cmd">personal-branding</span>
+        <span class="v1-desc">Make the founder recognisable without turning them into a content machine.</span>
+        <span class="v1-out">→ claim</span>
+      </button>
+
+      <button class="v1-row" role="listitem" data-log="creative-direction · ongoing · direction doc, shot lists, motion language"
+              data-spec="light → framing → restraint → surface">
+        <span class="v1-idx">03</span>
+        <span class="v1-cmd">creative-direction</span>
+        <span class="v1-desc">A set of decisions a second person can apply on a Tuesday without asking you.</span>
+        <span class="v1-out">→ direction</span>
+      </button>
+
+      <button class="v1-row" role="listitem" data-log="content-production · per campaign · stills, film, copy, asset library"
+              data-spec="concept → shoot → edit → library">
+        <span class="v1-idx">04</span>
+        <span class="v1-cmd">content-production</span>
+        <span class="v1-desc">Campaign photography, film and the library that keeps feeding the calendar.</span>
+        <span class="v1-out">→ library</span>
+      </button>
+
+      <button class="v1-row" role="listitem" data-log="social-media · monthly · format system, cadence, community playbook"
+              data-spec="formats → cadence → response → review">
+        <span class="v1-idx">05</span>
+        <span class="v1-cmd">social-media</span>
+        <span class="v1-desc">A rhythm the team can hold, and replies that don't read like a brand account.</span>
+        <span class="v1-out">→ cadence</span>
+      </button>
+
+      <button class="v1-row" role="listitem" data-log="digital-presence · 8–14 weeks · site, product surfaces, search architecture"
+              data-spec="structure → copy → design → build">
+        <span class="v1-idx">06</span>
+        <span class="v1-cmd">digital-presence</span>
+        <span class="v1-desc">The first screen answers the buyer's first question. The rest proves it.</span>
+        <span class="v1-out">→ surface</span>
+      </button>
+
+      <button class="v1-row" role="listitem" data-log="campaign-development · per launch · concept, media plan, measurement frame"
+              data-spec="idea → plan → launch → read">
+        <span class="v1-idx">07</span>
+        <span class="v1-cmd">campaign-development</span>
+        <span class="v1-desc">One idea built to travel, with the measurement agreed before launch day.</span>
+        <span class="v1-out">→ campaign</span>
+      </button>
+
+      <button class="v1-row" role="listitem" data-log="growth-strategy · quarterly · acquisition loop, retention, attribution model"
+              data-spec="loop → retention → attribution → next">
+        <span class="v1-idx">08</span>
+        <span class="v1-cmd">growth-strategy</span>
+        <span class="v1-desc">Spend split between building memory and capturing the demand already there.</span>
+        <span class="v1-out">→ loop</span>
+      </button>
+    </div>
+
+    <div class="v1-status" aria-live="polite">
+      <span class="k">[status]</span>
+      <span class="v" id="v1-status">8 services · ready</span>
+      <span class="v1-cursor" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 02 ============================ -->
+<div class="rail">
+  <span>Variant 02 — Specimen</span>
+  <span>Brutalist bands: the service is the type. Alternating solid and outlined, full inversion on hover.</span>
+</div>
+
+<section class="v2" aria-labelledby="v2-h">
+  <div class="v2-rail"><span><b>Capabilities</b> / 08</span><span>2019 — 2026</span></div>
+  <h2 class="v2-title" id="v2-h">Every service is<br />a position <span>or it is decoration</span></h2>
+
+  <div class="v2-list">
+    <button class="v2-band"><span class="n">01</span><h3>Brand Strategy</h3><span class="v2-meta">Position · naming<br />messaging</span><span class="arrow">→</span></button>
+    <button class="v2-band outline"><span class="n">02</span><h3>Personal Branding</h3><span class="v2-meta">Claim · proof<br />cadence</span><span class="arrow">→</span></button>
+    <button class="v2-band"><span class="n">03</span><h3>Creative Direction</h3><span class="v2-meta">Light · framing<br />restraint</span><span class="arrow">→</span></button>
+    <button class="v2-band outline"><span class="n">04</span><h3>Content Production</h3><span class="v2-meta">Stills · film<br />library</span><span class="arrow">→</span></button>
+    <button class="v2-band"><span class="n">05</span><h3>Social Media</h3><span class="v2-meta">Formats · cadence<br />community</span><span class="arrow">→</span></button>
+    <button class="v2-band outline"><span class="n">06</span><h3>Digital Presence</h3><span class="v2-meta">Site · product<br />search</span><span class="arrow">→</span></button>
+    <button class="v2-band"><span class="n">07</span><h3>Campaigns</h3><span class="v2-meta">Idea · media<br />measurement</span><span class="arrow">→</span></button>
+    <button class="v2-band outline"><span class="n">08</span><h3>Growth Strategy</h3><span class="v2-meta">Loop · retention<br />attribution</span><span class="arrow">→</span></button>
+  </div>
+</section>
+
+<!-- ============================ 03 ============================ -->
+<div class="rail">
+  <span>Variant 03 — Dossier</span>
+  <span>Split pane: a live session log on the left writes itself as you read the specifications on the right.</span>
+</div>
+
+<section class="v3" aria-labelledby="v3-h">
+  <aside class="v3-log" aria-label="Session log">
+    <div class="v3-log-head"><b>session.log</b><span>vbrand@studio</span></div>
+    <div id="log-lines" aria-hidden="true"></div>
+    <div class="v3-log-foot"><span class="p">$</span><span>awaiting selection</span><span class="v1-cursor" aria-hidden="true"></span></div>
+  </aside>
+
+  <div class="v3-dossier">
+    <div class="kicker"><span>Services dossier</span><span>08 entries · illustrative scope</span></div>
+
+    <article class="v3-entry" tabindex="0" data-log="brand-strategy --depth=full||reading category map (24 competitors)||position drafted · gap owned">
+      <div class="top"><span class="n">01</span><h3>Brand Strategy</h3></div>
+      <p class="one">Find the one claim the business can own, then write down what it costs to hold.</p>
+      <dl class="v3-spec">
+        <div class="v3-spec-row"><dt>Scope</dt><dd>position, category, naming, messaging</dd></div>
+        <div class="v3-spec-row"><dt>Timeline</dt><dd>6–10 weeks</dd></div>
+        <div class="v3-spec-row"><dt>Deliverable</dt><dd>positioning doc + architecture</dd></div>
+      </dl>
+    </article>
+
+    <article class="v3-entry" tabindex="0" data-log="personal-branding --scope=founder||audit: current perception||claim + proof library drafted">
+      <div class="top"><span class="n">02</span><h3>Personal Branding</h3></div>
+      <p class="one">Make the founder recognisable without turning them into a content machine.</p>
+      <dl class="v3-spec">
+        <div class="v3-spec-row"><dt>Scope</dt><dd>claim, proof, presence, cadence</dd></div>
+        <div class="v3-spec-row"><dt>Timeline</dt><dd>4–8 weeks</dd></div>
+        <div class="v3-spec-row"><dt>Deliverable</dt><dd>personal claim + proof library</dd></div>
+      </dl>
+    </article>
+
+    <article class="v3-entry" tabindex="0" data-log="creative-direction --apply=repeatable||light: 1 source, low||framing rules written to doc">
+      <div class="top"><span class="n">03</span><h3>Creative Direction</h3></div>
+      <p class="one">A set of decisions a second person can apply on a Tuesday without asking you.</p>
+      <dl class="v3-spec">
+        <div class="v3-spec-row"><dt>Scope</dt><dd>art direction, photography, motion</dd></div>
+        <div class="v3-spec-row"><dt>Timeline</dt><dd>ongoing</dd></div>
+        <div class="v3-spec-row"><dt>Deliverable</dt><dd>direction doc + shot lists</dd></div>
+      </dl>
+    </article>
+
+    <article class="v3-entry" tabindex="0" data-log="content-production --campaign=launch||stills: 60 frames||film: 3 cuts · library indexed">
+      <div class="top"><span class="n">04</span><h3>Content Production</h3></div>
+      <p class="one">Campaign photography, film and the library that keeps feeding the calendar.</p>
+      <dl class="v3-spec">
+        <div class="v3-spec-row"><dt>Scope</dt><dd>stills, film, copy, editing</dd></div>
+        <div class="v3-spec-row"><dt>Timeline</dt><dd>per campaign</dd></div>
+        <div class="v3-spec-row"><dt>Deliverable</dt><dd>asset library + usage guide</dd></div>
+      </dl>
+    </article>
+
+    <article class="v3-entry" tabindex="0" data-log="social-media --cadence=weekly||formats: 4 core templates||community playbook committed">
+      <div class="top"><span class="n">05</span><h3>Social Media</h3></div>
+      <p class="one">A rhythm the team can hold, and replies that don't read like a brand account.</p>
+      <dl class="v3-spec">
+        <div class="v3-spec-row"><dt>Scope</dt><dd>formats, cadence, community</dd></div>
+        <div class="v3-spec-row"><dt>Timeline</dt><dd>monthly</dd></div>
+        <div class="v3-spec-row"><dt>Deliverable</dt><dd>format system + calendar</dd></div>
+      </dl>
+    </article>
+
+    <article class="v3-entry" tabindex="0" data-log="digital-presence --build=site||first screen answers question 1||search architecture mapped">
+      <div class="top"><span class="n">06</span><h3>Digital Presence</h3></div>
+      <p class="one">The first screen answers the buyer's first question. The rest proves it.</p>
+      <dl class="v3-spec">
+        <div class="v3-spec-row"><dt>Scope</dt><dd>site, product surfaces, search</dd></div>
+        <div class="v3-spec-row"><dt>Timeline</dt><dd>8–14 weeks</dd></div>
+        <div class="v3-spec-row"><dt>Deliverable</dt><dd>designed + built surfaces</dd></div>
+      </dl>
+    </article>
+
+    <article class="v3-entry" tabindex="0" data-log="campaign-development --launch=t-4w||measurement agreed before build||media plan: 3 channels">
+      <div class="top"><span class="n">07</span><h3>Campaign Development</h3></div>
+      <p class="one">One idea built to travel, with the measurement agreed before launch day.</p>
+      <dl class="v3-spec">
+        <div class="v3-spec-row"><dt>Scope</dt><dd>concept, media plan, measurement</dd></div>
+        <div class="v3-spec-row"><dt>Timeline</dt><dd>per launch</dd></div>
+        <div class="v3-spec-row"><dt>Deliverable</dt><dd>campaign book + KPI frame</dd></div>
+      </dl>
+    </article>
+
+    <article class="v3-entry" tabindex="0" data-log="growth-strategy --window=q||loop reviewed: retention first||attribution model defended">
+      <div class="top"><span class="n">08</span><h3>Growth Strategy</h3></div>
+      <p class="one">Spend split between building memory and capturing the demand already there.</p>
+      <dl class="v3-spec">
+        <div class="v3-spec-row"><dt>Scope</dt><dd>loop, retention, attribution</dd></div>
+        <div class="v3-spec-row"><dt>Timeline</dt><dd>quarterly</dd></div>
+        <div class="v3-spec-row"><dt>Deliverable</dt><dd>growth model + test plan</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<footer class="colophon">
+  <div><b>Variant 01 · Ledger</b>Best for: services page on a product-led or engineering-heavy site. <em>Strengths</em> — scannable, honest density, one interaction that costs nothing.</div>
+  <div><b>Variant 02 · Specimen</b>Best for: a homepage chapter or a pitch deck slide. <em>Strengths</em> — maximum brand voice; the type does the work, no imagery needed.</div>
+  <div><b>Variant 03 · Dossier</b>Best for: a services page with real depth, or a client-facing capability deck. <em>Strengths</em> — reads as evidence, not marketing.</div>
+</footer>
+
+<script>
+(function () {
+  // ---------- 01: live status ----------
+  var status = document.getElementById('v1-status');
+  var rows = document.querySelectorAll('.v1-row[data-log]');
+  rows.forEach(function (row) {
+    var on = function () {
+      if (!status) return;
+      status.textContent = row.getAttribute('data-log') || '';
+    };
+    var off = function () {
+      if (!status) return;
+      status.textContent = '8 services · ready';
+    };
+    row.addEventListener('mouseenter', on);
+    row.addEventListener('focus', on);
+    row.addEventListener('mouseleave', off);
+    row.addEventListener('blur', off);
+  });
+
+  // ---------- 03: session log ----------
+  var lines = document.getElementById('log-lines');
+  if (!lines) return;
+
+  var clock = 14 * 3600 + 2 * 60 + 11;
+  var stamp = function () {
+    clock += 1;
+    var h = String(Math.floor(clock / 3600) % 24).padStart(2, '0');
+    var m = String(Math.floor(clock / 60) % 60).padStart(2, '0');
+    var s = String(clock % 60).padStart(2, '0');
+    return h + ':' + m + ':' + s;
+  };
+
+  var push = function (msg, tag, cls) {
+    var d = document.createElement('div');
+    d.className = 'log-line ' + (cls || 'dim');
+    var t = document.createElement('span'); t.className = 't'; t.textContent = stamp();
+    var g = document.createElement('span'); g.className = 'tag'; g.textContent = tag;
+    var x = document.createElement('span'); x.className = 'msg'; x.textContent = msg;
+    d.appendChild(t); d.appendChild(g); d.appendChild(x);
+    lines.appendChild(d);
+    while (lines.children.length > 9) lines.removeChild(lines.firstChild);
+  };
+
+  ['session opened', 'mount //capabilities', '8 commands registered', 'index ok · 0 errors']
+    .forEach(function (m, i) { push(m, i === 0 ? '[..]' : '[ok]', i === 0 ? 'dim' : 'ok'); });
+
+  document.querySelectorAll('.v3-entry').forEach(function (entry) {
+    var fired = false;
+    var run = function () {
+      var raw = entry.getAttribute('data-log') || '';
+      raw.split('||').forEach(function (part) {
+        push(part.trim(), '[ok]', 'ok');
+      });
+      fired = true;
+    };
+    entry.addEventListener('mouseenter', run);
+    entry.addEventListener('focusin', function () { if (!fired) run(); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -21,21 +21,21 @@ export function Social() {
                   style={{ aspectRatio: p.ratio.replace(':', '/') }}
                 >
                   <div className="text-center">
-                    <p className="font-display text-[clamp(0.6rem,1.1vw,0.8rem)] leading-none tracking-[0.18em] text-lime">
+                    <p className="font-display text-[clamp(0.70rem,1.1vw,0.8rem)] leading-none tracking-[0.18em] text-lime">
                       NB
                     </p>
                     <span aria-hidden className="mx-auto mt-1.5 block h-px w-5 bg-paper/25" />
                   </div>
-                  <span className="absolute bottom-1.5 right-1.5 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-paper/52">
+                  <span className="absolute bottom-1.5 right-1.5 font-mono text-[0.70rem] uppercase tracking-[0.1em] text-paper/52">
                     {p.ratio}
                   </span>
                 </div>
-                <p className="mt-2.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/70">{p.name}</p>
-                <p className="mt-1 font-mono text-[0.68rem] tracking-[0.08em] text-paper/62">{p.size}</p>
+                <p className="mt-2.5 font-mono text-[0.70rem] uppercase tracking-[0.12em] text-paper/70">{p.name}</p>
+                <p className="mt-1 font-mono text-[0.70rem] tracking-[0.08em] text-paper/62">{p.size}</p>
               </div>
             ))}
           </div>
-          <p className="mt-5 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/58">
+          <p className="mt-5 font-mono text-[0.70rem] uppercase tracking-[0.14em] text-paper/58">
             {SOCIAL.note}
           </p>
         </div>

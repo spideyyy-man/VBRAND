@@ -32,7 +32,7 @@ export function Execution() {
               </p>
               <div className="mt-6 flex items-center gap-3 border-t border-paper/12 pt-4">
                 <span aria-hidden className="h-px w-8 bg-lime" />
-                <span className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-paper/62">
+                <span className="font-mono text-[0.70rem] uppercase tracking-[0.16em] text-paper/62">
                   4 channels · 1 argument
                 </span>
               </div>
@@ -56,19 +56,19 @@ export function Execution() {
                   className="absolute -left-6 top-[2.15rem] h-px w-4 bg-lime/50 md:-left-8 md:w-6"
                 />
                 <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <span className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-lime">
+                  <span className="font-mono text-[0.70rem] uppercase tracking-[0.16em] text-lime">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <h3 className="font-display text-[clamp(1.2rem,2.2vw,1.65rem)] tracking-editorial text-paper">
                     {c.name}
                   </h3>
-                  <span className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/62">
+                  <span className="font-mono text-[0.70rem] uppercase tracking-[0.12em] text-paper/62">
                     {c.craft}
                   </span>
                 </div>
 
                 <div className="mt-3 flex flex-wrap items-baseline gap-3 border-l border-paper/15 pl-4">
-                  <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/62">
+                  <span className="font-mono text-[0.70rem] uppercase tracking-[0.14em] text-paper/62">
                     The test
                   </span>
                   <p className="max-w-[46ch] text-[0.88rem] leading-relaxed text-paper/78">{c.test}</p>

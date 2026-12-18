@@ -12,29 +12,29 @@ function SpecimenMark() {
     <div className="grid gap-px bg-paper/10 sm:grid-cols-3">
       <div className="flex flex-col items-center justify-center gap-3 bg-obsidian p-6">
         <SignatureMark className="h-14 w-14 text-lime" />
-        <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/62">On obsidian</span>
+        <span className="font-mono text-[0.70rem] uppercase tracking-[0.14em] text-paper/62">On obsidian</span>
       </div>
       <div className="flex flex-col items-center justify-center gap-3 bg-paper p-6">
         <SignatureMark className="h-14 w-14 text-obsidian" />
-        <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink/50">On paper</span>
+        <span className="font-mono text-[0.70rem] uppercase tracking-[0.14em] text-ink/50">On paper</span>
       </div>
       <div className="flex flex-col items-center justify-center gap-3 bg-lime p-6">
         <SignatureMark className="h-14 w-14 text-obsidian" />
-        <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink/60">On lime</span>
+        <span className="font-mono text-[0.70rem] uppercase tracking-[0.14em] text-ink/60">On lime</span>
       </div>
 
       {/* clear space */}
       <div className="col-span-full bg-obsidian p-5">
         <div className="relative mx-auto flex h-24 w-40 items-center justify-center border border-dashed border-lime/40">
           <SignatureMark className="h-10 w-10 text-paper" />
-          <span className="absolute -left-1 top-1/2 -translate-y-1/2 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-lime/70">
+          <span className="absolute -left-1 top-1/2 -translate-y-1/2 font-mono text-[0.70rem] uppercase tracking-[0.1em] text-lime/70">
             ×
           </span>
-          <span className="absolute -right-1 top-1/2 -translate-y-1/2 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-lime/70">
+          <span className="absolute -right-1 top-1/2 -translate-y-1/2 font-mono text-[0.70rem] uppercase tracking-[0.1em] text-lime/70">
             ×
           </span>
         </div>
-        <p className="mt-3 text-center font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/62">
+        <p className="mt-3 text-center font-mono text-[0.70rem] uppercase tracking-[0.14em] text-paper/62">
           Clear space = 1 cap height on all sides
         </p>
       </div>
@@ -48,9 +48,9 @@ function SpecimenType() {
       <div className="border-b border-paper/10 pb-4">
         <p className="label text-paper/68">Space Grotesk · display</p>
         <p className="mt-2 font-display text-[clamp(1.6rem,3.6vw,2.6rem)] leading-[0.9] tracking-tightest text-paper">
-          Be the brand
+          Make the film
         </p>
-        <p className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/62">
+        <p className="mt-1 font-mono text-[0.70rem] uppercase tracking-[0.12em] text-paper/62">
           64/56 · −0.04em · Medium
         </p>
       </div>
@@ -61,17 +61,17 @@ function SpecimenType() {
           A brand is not a logo. It is the same decision made again at every scale — from a business
           card to the first five seconds of a homepage.
         </p>
-        <p className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/62">
+        <p className="mt-1 font-mono text-[0.70rem] uppercase tracking-[0.12em] text-paper/62">
           16/26 · 400
         </p>
       </div>
 
       <div className="pt-4">
         <p className="label text-paper/68">IBM Plex Mono · label</p>
-        <p className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.2em] text-lime">
+        <p className="mt-2 font-mono text-[0.70rem] uppercase tracking-[0.2em] text-lime">
           Position · Proof · Distinction
         </p>
-        <p className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/62">
+        <p className="mt-1 font-mono text-[0.70rem] uppercase tracking-[0.12em] text-paper/62">
           11/16 · 0.2em · uppercase
         </p>
       </div>
@@ -91,23 +91,23 @@ function SpecimenColour() {
       <div className="grid grid-cols-2 gap-px bg-paper/10 sm:grid-cols-4">
         {sw.map((c) => (
           <div key={c.name} className={`flex h-32 flex-col justify-between p-3 ${c.cls} ${c.text}`}>
-            <span className="font-mono text-[0.68rem] uppercase tracking-[0.12em] opacity-70">{c.pct}</span>
+            <span className="font-mono text-[0.70rem] uppercase tracking-[0.12em] opacity-70">{c.pct}</span>
             <span>
               <span className="block font-display text-[0.86rem] tracking-[0.02em]">{c.name}</span>
-              <span className="font-mono text-[0.68rem] tracking-[0.08em] opacity-70">{c.hex}</span>
+              <span className="font-mono text-[0.70rem] tracking-[0.08em] opacity-70">{c.hex}</span>
             </span>
           </div>
         ))}
       </div>
       <div className="mt-4 flex items-center gap-3">
-        <span className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/62">Ratio</span>
+        <span className="font-mono text-[0.70rem] uppercase tracking-[0.12em] text-paper/62">Ratio</span>
         <div className="flex h-2 flex-1 overflow-hidden rounded-full" aria-hidden>
           <span className="w-[62%] bg-obsidian ring-1 ring-inset ring-paper/20" />
           <span className="w-[26%] bg-paper/85" />
           <span className="w-[8%] bg-graphite" />
           <span className="w-[4%] bg-lime" />
         </div>
-        <span className="font-mono text-[0.68rem] tracking-[0.08em] text-paper/60">≤ 8% lime</span>
+        <span className="font-mono text-[0.70rem] tracking-[0.08em] text-paper/60">≤ 8% lime</span>
       </div>
     </div>
   )
@@ -126,7 +126,7 @@ function SpecimenVoice() {
         {rows.map(([tag, line, good], i) => (
           <li key={i} className="flex gap-4 border-b border-paper/10 py-4 last:border-b-0">
             <span
-              className={`mt-1 w-14 shrink-0 font-mono text-[0.68rem] uppercase tracking-[0.12em] ${
+              className={`mt-1 w-14 shrink-0 font-mono text-[0.70rem] uppercase tracking-[0.12em] ${
                 good ? 'text-lime' : 'text-paper/60'
               }`}
             >
@@ -138,7 +138,7 @@ function SpecimenVoice() {
           </li>
         ))}
       </ul>
-      <p className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/62">
+      <p className="mt-2 font-mono text-[0.70rem] uppercase tracking-[0.12em] text-paper/62">
         Rules a writer can follow on a deadline
       </p>
     </div>
@@ -234,7 +234,7 @@ export function Anatomy() {
           >
             <div className="mb-4 flex items-baseline justify-between">
               <p className="label text-lime">{item.name} — specification</p>
-              <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/60">VBRAND</p>
+              <p className="font-mono text-[0.70rem] uppercase tracking-[0.12em] text-paper/60">VBRAND</p>
             </div>
             <Specimen />
             <p className="mt-4 border-t border-paper/12 pt-3 text-[0.82rem] leading-relaxed text-paper/60">

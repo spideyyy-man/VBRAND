@@ -27,7 +27,8 @@ export function useReveals(deps: unknown[] = []) {
     gsap.set('[data-reveal="scale"]', { opacity: 0, y: 0, scale: 0.94 })
 
     const ctx = gsap.context(() => {
-      ScrollTrigger.batch('[data-reveal]', {
+      // Masks have their own batch; sharing targets here let overwrite:true kill the clip tween mid-reveal.
+      ScrollTrigger.batch('[data-reveal]:not([data-reveal="mask"])', {
         start: 'top 90%',
         once: true,
         onEnter: (batch) => {
@@ -37,7 +38,8 @@ export function useReveals(deps: unknown[] = []) {
             scale: 1,
             duration: 1,
             ease: 'expo.out',
-            stagger: 0.075,
+            // cap the spread: a nav jump batches every element passed, and a fixed step left late ones hidden for seconds
+            stagger: Math.min(0.075, 0.6 / batch.length),
             overwrite: true,
             onStart: () => batch.forEach((el) => el.classList.add('is-in')),
           })
@@ -52,7 +54,7 @@ export function useReveals(deps: unknown[] = []) {
             clipPath: 'inset(0% 0% 0% 0%)',
             duration: 1.15,
             ease: 'expo.out',
-            stagger: 0.09,
+            stagger: Math.min(0.09, 0.6 / batch.length),
             overwrite: true,
             onStart: () => batch.forEach((el) => el.classList.add('is-in')),
           })
@@ -83,6 +85,29 @@ export function useParallax() {
             scrub: 0.6,
           },
         })
+      })
+
+      /*
+       * Pass-through. A section's copy recedes over the same scroll band in which the
+       * camera travels to the next scene (its bottom edge crossing ~80% → 15% of the
+       * viewport, see actBlend), so text and world leave together instead of the copy
+       * scrolling flat over a moving camera. Hero and contact are the bookends: skipped,
+       * and pinned scenes ([data-pinned]) leave through their own lens cut instead.
+       */
+      gsap.utils.toArray<HTMLElement>('section[data-act]:not(#top):not(#contact):not([data-pinned])').forEach((sec) => {
+        const shell = sec.querySelector<HTMLElement>('.shell')
+        if (!shell) return
+        gsap.fromTo(
+          shell,
+          { opacity: 1, y: 0, scale: 1 },
+          {
+            opacity: 0,
+            y: -70,
+            scale: 0.96,
+            ease: 'power2.in',
+            scrollTrigger: { trigger: sec, start: 'bottom 75%', end: 'bottom 10%', scrub: true },
+          },
+        )
       })
     })
     return () => ctx.revert()

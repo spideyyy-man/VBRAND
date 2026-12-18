@@ -13,25 +13,25 @@ export function Footer() {
               Next
             </p>
             <h2 data-reveal className="display-md max-w-[18ch] text-paper">
-              Good brands are decided, not decorated.
+              Good films are decided, not decorated.
             </h2>
           </div>
           <div className="col-span-12 lg:col-span-4 lg:col-start-9">
             <p data-reveal className="max-w-[34ch] text-[0.90rem] leading-relaxed text-paper/70">
-              One conversation is usually enough to tell whether the positioning can carry the
-              business. If it cannot, better to find out before the website.
+              One conversation is usually enough to tell whether the idea can carry a film. If it
+              cannot, better to find out before the shoot.
             </p>
             <div data-reveal className="mt-7 flex flex-wrap items-center gap-3">
               <button
                 onClick={() => scrollToId('contact', 60)}
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-lime px-6 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-obsidian transition-transform duration-300 hover:-translate-y-0.5"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-lime px-6 font-mono text-[0.70rem] uppercase tracking-[0.16em] text-obsidian transition-transform duration-300 hover:-translate-y-0.5"
               >
                 Start a project
                 <span aria-hidden>→</span>
               </button>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="link-sweep inline-flex min-h-[48px] items-center font-mono text-[0.68rem] uppercase tracking-[0.16em] text-paper/80"
+                className="link-sweep inline-flex min-h-[48px] items-center font-mono text-[0.70rem] uppercase tracking-[0.16em] text-paper/80"
               >
                 {CONTACT_EMAIL}
               </a>
@@ -50,7 +50,7 @@ export function Footer() {
               </span>
             </div>
             <p className="mt-5 max-w-[26ch] font-display text-[1.1rem] leading-snug tracking-editorial text-paper/80">
-              Be the brand people choose.
+              Make the film people remember.
             </p>
           </div>
 
@@ -59,9 +59,9 @@ export function Footer() {
             <ul className="space-y-2">
               {[
                 ['Services', 'services'],
-                ['Method', 'method'],
+                ['Craft', 'art'],
                 ['Work', 'work'],
-                ['Measurement', 'measurement'],
+                ['Formats', 'content'],
                 ['Studio', 'studio'],
                 ['Contact', 'contact'],
               ].map(([label, id]) => (
@@ -87,7 +87,7 @@ export function Footer() {
             </a>
             <p className="mt-2 text-[0.86rem] text-paper/68">Remote · worldwide</p>
             <p className="mt-4 text-[0.82rem] leading-relaxed text-paper/68">
-              Selective intake — we take on work where the positioning can actually change something.
+              Selective intake — we take on films where the idea is worth the shoot.
             </p>
           </div>
         </div>
@@ -95,7 +95,7 @@ export function Footer() {
         <div className="mt-16 select-none overflow-hidden border-t border-paper/10 pt-8">
           <p
             className="font-display leading-[0.78] tracking-tightest text-paper/[0.92]"
-            style={{ fontSize: 'clamp(2.4rem, 13vw, 11rem)' }}
+            style={{ fontSize: 'clamp(3rem, 23.5vw, 26rem)' }}
             aria-hidden
           >
             VBR<span className="text-lime">A</span>ND
@@ -108,7 +108,7 @@ export function Footer() {
             Concept portfolio — demonstration projects and illustrative data. No client results claimed.
           </p>
           <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onClick={() => scrollToId('top')}
             className="label flex min-h-[44px] items-center gap-2 py-2.5 text-paper/68 transition-colors hover:text-paper"
           >
             Back to top

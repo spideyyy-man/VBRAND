@@ -1,31 +1,16 @@
 import { useCallback, useEffect, useState, lazy, Suspense } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Nav } from './sections/Nav'
+import { Cursor } from './sections/Cursor'
 import { Intro } from './sections/Intro'
 import { Hero } from './sections/Hero'
 import { Problem } from './sections/Problem'
-import { Transformation } from './sections/Transformation'
 import { Position } from './sections/Position'
-import { Anatomy } from './sections/Anatomy'
-import { Perception } from './sections/Perception'
-import { Personal } from './sections/Personal'
-import { Signature } from './sections/Signature'
 import { Services } from './sections/Services'
-import { Difference } from './sections/Difference'
-import { Audience } from './sections/Audience'
-import { Blueprint } from './sections/Blueprint'
-import { Execution } from './sections/Execution'
 import { ArtDirection } from './sections/ArtDirection'
 import { ContentFormats } from './sections/ContentFormats'
-import { Digital } from './sections/Digital'
-import { Social } from './sections/Social'
-import { Distribution } from './sections/Distribution'
-import { Engagement } from './sections/Engagement'
-import { Growth } from './sections/Growth'
-import { Ecosystem } from './sections/Ecosystem'
-import { ChapterBreak } from './sections/ChapterBreak'
 import { Work } from './sections/Work'
-import { BeforeAfter } from './sections/BeforeAfter'
+import { Process } from './sections/Process'
 import { Studio } from './sections/Studio'
 import { Contact } from './sections/Contact'
 import { Footer } from './sections/Footer'
@@ -44,6 +29,7 @@ const INTRO_KEY = 'vbrnd:intro'
 
 /* Storage can be blocked (private mode, sandboxed iframe) — never let it throw. */
 const readIntroFlag = () => {
+  if (new URLSearchParams(window.location.search).has('intro')) return false
   try {
     return sessionStorage.getItem(INTRO_KEY) === '1'
   } catch {
@@ -171,33 +157,18 @@ export default function App() {
           <Experience />
         </Suspense>
       )}
+      <Cursor />
       <Nav booted={booted} />
 
       <main className="relative z-10">
         <Hero booted={booted} />
         <Problem />
-        <Transformation />
         <Position />
-        <Anatomy />
-        <Perception />
-        <Personal />
-        <Signature />
         <Services />
-        <Difference />
-        <Audience />
-        <Blueprint />
-        <Execution />
         <ArtDirection />
         <ContentFormats />
-        <Digital />
-        <Social />
-        <Distribution />
-        <Engagement />
-        <Growth />
-        <Ecosystem />
-        <ChapterBreak />
         <Work onOpen={openProject} />
-        <BeforeAfter />
+        <Process />
         <Studio />
         <Contact />
         <Footer />

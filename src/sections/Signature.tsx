@@ -26,7 +26,7 @@ export function Signature() {
             ].map((c) => (
               <div key={c.tag} className="relative aspect-[4/3] p-5" style={{ background: c.bg, color: c.fg }}>
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[0.68rem] uppercase tracking-[0.18em] opacity-60">{c.tag}</span>
+                  <span className="font-mono text-[0.70rem] uppercase tracking-[0.18em] opacity-60">{c.tag}</span>
                   <span className="h-1.5 w-1.5 rounded-full" style={{ background: c.accent }} />
                 </div>
                 <p className="mt-6 font-display text-[clamp(1rem,2.1vw,1.5rem)] leading-none tracking-tightest">
@@ -37,7 +37,7 @@ export function Signature() {
               </div>
             ))}
           </div>
-          <p className="mt-4 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/58">
+          <p className="mt-4 font-mono text-[0.70rem] uppercase tracking-[0.14em] text-paper/58">
             Four surfaces, no logo. Demonstration composition.
           </p>
         </div>

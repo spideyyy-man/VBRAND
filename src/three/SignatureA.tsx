@@ -56,6 +56,9 @@ export function SignatureA() {
     if (!g) return
     const t = state.clock.elapsedTime
     const f = W.f
+    // the mark is kept for the studio and the close, not the opening
+    g.visible = f > 1.6
+    if (!g.visible) return
 
     // Expand into a monumental structure while the camera flies the counter,
     // then settle back to object scale for the closing frame.

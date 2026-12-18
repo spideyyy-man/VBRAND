@@ -29,7 +29,7 @@ export function Ecosystem() {
             {STAGES.map((s, i) => (
               <li key={s.n} className="relative bg-obsidian p-4 md:p-5">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[0.68rem] tracking-[0.14em] text-lime">{s.n}</span>
+                  <span className="font-mono text-[0.70rem] tracking-[0.14em] text-lime">{s.n}</span>
                   {i < STAGES.length - 1 && (
                     <span aria-hidden className="hidden font-mono text-[0.70rem] text-paper/25 md:inline">
                       →
@@ -45,14 +45,14 @@ export function Ecosystem() {
                   {s.name}
                 </h3>
                 <p className="mt-2 text-[0.84rem] leading-relaxed text-paper/58">{s.job}</p>
-                <p className="mt-4 border-t border-paper/10 pt-2 font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.1em] text-paper/62">
+                <p className="mt-4 border-t border-paper/10 pt-2 font-mono text-[0.70rem] uppercase leading-relaxed tracking-[0.1em] text-paper/62">
                   {s.out}
                 </p>
               </li>
             ))}
           </ol>
 
-          <p className="mt-5 flex flex-wrap items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/62">
+          <p className="mt-5 flex flex-wrap items-center gap-2 font-mono text-[0.70rem] uppercase tracking-[0.12em] text-paper/62">
             <span aria-hidden className="text-lime">↺</span>
             Stage five changes stage one — the loop is the system
           </p>

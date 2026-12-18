@@ -12,26 +12,26 @@
 export const CONTACT_EMAIL = 'studio@vbrand.design'
 
 export const POSITION = {
-  claim: 'Distinct or invisible.',
-  lede: 'Most brands are remembered for one thing at best. We build the one thing — then make every surface, sentence and second of it agree.',
-  body: 'VBRAND is a brand and creative studio. We work with founders, executives and marketing teams whose reputation has outgrown how they are seen, and who need the outside to catch up with the inside.',
+  claim: 'Watched or skipped.',
+  lede: 'Most video is scrolled past in under two seconds. We start from the one idea worth watching — then make every frame, cut and second of it serve that idea.',
+  body: 'VBRAND is a video production studio. We write, shoot and finish brand films, commercials and social video for founders and marketing teams who need footage that carries the brand, not just fills a slot.',
 }
 
 export const PRINCIPLES = [
   {
     n: '01',
-    title: 'Position before production',
-    body: 'Content without a position is just noise. We refuse to make a deck, a shoot or a website until we can say who it is for and why they should believe it.',
+    title: 'Idea before camera',
+    body: 'We do not book a crew until we can say in one sentence what the film is for and who should feel it.',
   },
   {
     n: '02',
-    title: 'One system, every surface',
-    body: 'A brand is not a logo. It is the same decision made again at every scale — from a business card to a paid social frame to the first five seconds of a homepage.',
+    title: 'Framed for every screen',
+    body: 'Shot from day one for 16:9, 9:16 and 1:1, so the cutdowns are planned, not cropped out of the hero film afterwards.',
   },
   {
     n: '03',
-    title: 'Measured, not asserted',
-    body: 'We publish how we measure and what we cannot claim. If a number cannot be sourced, it does not go on the page.',
+    title: 'Finished, not just edited',
+    body: 'Grade, sound mix and titles held to one standard. The last ten per cent is what makes footage feel expensive.',
   },
 ]
 
@@ -52,195 +52,195 @@ export type Service = {
 
 export const SERVICES: Service[] = [
   {
-    id: 'personal-branding',
+    id: 'brand-film',
     n: '01',
-    name: 'Personal Branding',
-    thesis: 'Be recognised for what you are actually good at.',
-    what: 'We build the public version of a person: the claim, the proof, the words and the images that make someone findable and credible in their own market.',
+    name: 'Brand Films',
+    thesis: 'Two minutes that explain why you exist.',
+    what: 'The film that carries the brand: written from the position, cast and shot to a single idea, cut so it works on a homepage, a pitch screen and a keynote stage.',
     who: [
-      'Founders running more than one venture who do not know which one to lead with.',
-      'Executives whose internal authority has outgrown their external signal.',
-      'Consultants whose offer sounds the same as the five people next to them.',
+      'Companies whose story only lands when the founder tells it in person.',
+      'Brands relaunching, rebranding or moving up a price tier.',
+      'Teams with a strategy deck and no film that makes anyone feel it.',
     ],
     delivers: [
-      'Positioning statement and authority territory',
-      'Narrative: bio, speaker copy, boilerplate',
-      'Portrait and presence direction',
-      'LinkedIn profile and content architecture',
-      'Personal site or one-page presence',
+      'Creative concept and script',
+      'Casting, locations and pre-production',
+      'Shoot days with a full crew',
+      'Edit, grade, sound mix and music licensing',
+      'Hero cut plus 30s, 15s and 6s versions',
     ],
     process: [
-      { step: 'Extract', detail: 'Two sessions: what you have done, what you want to be known for, what you will not do.' },
-      { step: 'Position', detail: 'One claim, three proofs, a territory you can defend for years.' },
-      { step: 'Package', detail: 'Words, images and presence built so the first impression matches the record.' },
+      { step: 'Idea', detail: 'One sentence the film has to make true, agreed before anyone writes a shot list.' },
+      { step: 'Shoot', detail: 'Pre-production done properly, so the shoot days are spent getting the frames.' },
+      { step: 'Finish', detail: 'Cut, graded and mixed, then versioned for every place it will run.' },
     ],
   },
   {
-    id: 'brand-strategy',
+    id: 'commercials',
     n: '02',
-    name: 'Brand Strategy',
-    thesis: 'Decide what you stand for before you say it louder.',
-    what: 'Research, positioning and an argument strong enough to say no to the wrong work. The document that makes every later decision cheaper.',
-    who: [
-      'Companies with good products and a vague story.',
-      'Teams re-entering a market or moving up a price tier.',
-      'Leadership that cannot agree on what the brand is for.',
-    ],
-    delivers: [
-      'Audience, competitor and category audit',
-      'Positioning: claim, proof and distinction',
-      'Messaging hierarchy and tone of voice',
-      'Naming and architecture, where needed',
-      'Brand platform document the team can run',
-    ],
-    process: [
-      { step: 'Evidence', detail: 'Audit of assets, category and the questions your buyers actually ask.' },
-      { step: 'Decision', detail: 'One position, argued, with the trade-offs written down.' },
-      { step: 'System', detail: 'Hierarchy and voice rules that survive contact with a marketing team.' },
-    ],
-  },
-  {
-    id: 'creative-direction',
-    n: '03',
-    name: 'Creative Direction',
-    thesis: 'One standard, applied to everything.',
-    what: 'The art direction that holds a brand together across photography, typography, layout and motion — set once, documented, and enforced.',
-    who: [
-      'Brands whose output looks like it came from five different companies.',
-      'Teams briefing photographers, studios and freelancers without a reference.',
-      'Companies about to spend on media and needing the assets to earn it.',
-    ],
-    delivers: [
-      'Art direction and reference system',
-      'Type, colour, grid and image rules',
-      'Shoot and campaign direction',
-      'Motion and interaction principles',
-      'Asset library and usage guide',
-    ],
-    process: [
-      { step: 'Set', detail: 'Three directions argued against the position, not against taste.' },
-      { step: 'Prove', detail: 'We build the real thing — a spread, a set of ads, a page — not a mood board.' },
-      { step: 'Document', detail: 'Rules short enough that a busy team actually follows them.' },
-    ],
-  },
-  {
-    id: 'content-production',
-    n: '04',
-    name: 'Content Production',
-    thesis: 'A studio that can ship weekly.',
-    what: 'Photography, film, editorial and design produced to a system, on a cadence — so the feed, the site and the sales deck stay fed with work worth publishing.',
-    who: [
-      'Teams with a strategy and nothing in the folder.',
-      'Brands producing content themselves and unhappy with the standard.',
-      'Launches that need forty assets, not one hero image.',
-    ],
-    delivers: [
-      'Photography and film production',
-      'Editorial and long-form writing',
-      'Campaign and social asset sets',
-      'Repurposing system for one shoot into many cuts',
-      'Production calendar and asset handling',
-    ],
-    process: [
-      { step: 'Plan', detail: 'One shoot list written against the content calendar, not the other way round.' },
-      { step: 'Shoot', detail: 'Production direction on set, so the frames arrive usable.' },
-      { step: 'Ship', detail: 'Delivered in the formats each channel needs, named and versioned.' },
-    ],
-  },
-  {
-    id: 'social-media',
-    n: '05',
-    name: 'Social Media Management',
-    thesis: 'Show up consistently, not occasionally.',
-    what: 'Strategy, publishing and community for the channels that matter, with a content system behind it so consistency does not depend on someone remembering.',
-    who: [
-      'Accounts that post in bursts and then go quiet for a month.',
-      'Executives who need a presence without becoming a content creator.',
-      'Teams with reach but no clear next step for the people who arrive.',
-    ],
-    delivers: [
-      'Channel roles and content pillars',
-      'Monthly calendar and publishing cadence',
-      'Short-form video and carousel production',
-      'Community and comment management',
-      'Monthly reporting against defined metrics',
-    ],
-    process: [
-      { step: 'Focus', detail: 'Two channels done properly beat five done badly.' },
-      { step: 'System', detail: 'Pillars, formats and a repeatable production loop.' },
-      { step: 'Review', detail: 'Monthly: what was published, what moved, what changes.' },
-    ],
-  },
-  {
-    id: 'digital-presence',
-    n: '06',
-    name: 'Digital Presence',
-    thesis: 'Make the first click feel like you.',
-    what: 'The website and digital surfaces where the brand is actually judged — designed, written and built so the experience matches the claim.',
-    who: [
-      'Sites that undersell a strong business.',
-      'Companies whose brand stops at the homepage.',
-      'Launches that need a place to send the traffic.',
-    ],
-    delivers: [
-      'Site architecture and page design',
-      'Copy and interface writing',
-      'Front-end build, responsive and accessible',
-      'Performance and SEO foundations',
-      'Handover documentation',
-    ],
-    process: [
-      { step: 'Structure', detail: 'What each page has to prove, before any layout exists.' },
-      { step: 'Design', detail: 'Composed in the browser at real sizes, with real content.' },
-      { step: 'Build', detail: 'Accessible, fast, and handed over so it can be maintained.' },
-    ],
-  },
-  {
-    id: 'campaigns',
-    n: '07',
-    name: 'Campaign Development',
-    thesis: 'One idea, built to travel.',
-    what: 'A campaign concept with the assets and the distribution plan to reach the people it was made for — and a reason to be remembered after it ends.',
+    name: 'Commercials & Campaigns',
+    thesis: 'One idea, built to survive thirty seconds.',
+    what: 'Broadcast, online and paid-social spots built around a campaign idea — with the cut-downs, aspect ratios and supers each placement actually needs.',
     who: [
       'Launches that need attention from people who are not already looking.',
-      'Brands entering a new market with no recognition there.',
-      'Companies whose paid media is technically running and creatively flat.',
+      'Paid media that is technically running and creatively forgettable.',
+      'Brands moving from performance-only into a campaign that builds memory.',
     ],
     delivers: [
-      'Campaign idea and route',
-      'Channel plan and asset list',
-      'Key visuals, film and social cuts',
-      'Landing experience',
-      'Measurement plan agreed before launch',
+      'Campaign route and scripts',
+      'Production: crew, cast, art department',
+      'Hero spot and cut-down suite',
+      'Paid-social versions in 9:16, 4:5 and 1:1',
+      'Delivery to broadcast and platform specs',
     ],
     process: [
-      { step: 'Argument', detail: 'The one thing the campaign has to make true in the mind of the audience.' },
-      { step: 'Execution', detail: 'Built for the smallest placement first, then scaled up.' },
-      { step: 'Measure', detail: 'Baselines and definitions agreed before anything ships.' },
+      { step: 'Route', detail: 'The idea first, argued against the brief — not three treatments chosen by taste.' },
+      { step: 'Build', detail: 'Shot for the smallest placement first, so the 6-second cut still works.' },
+      { step: 'Deliver', detail: 'Versioned, captioned and named for every channel before launch day.' },
     ],
   },
   {
-    id: 'growth',
-    n: '08',
-    name: 'Growth Strategy',
-    thesis: 'Build memory for the 95% who are not buying yet.',
-    what: 'A growth plan that treats brand and demand as one system: what to build now for recognition, and what to turn on when people are in-market.',
+    id: 'social',
+    n: '03',
+    name: 'Social & Short-form',
+    thesis: 'Earn the next three seconds, every three seconds.',
+    what: 'Vertical-first video made for how feeds are actually watched: hook in the first frame, captioned for sound-off, and produced in batches so the cadence holds.',
     who: [
-      'Teams being pushed to justify everything on last-click performance.',
-      'Businesses buying attention without building recognition.',
-      'Companies that need a defensible plan for the next four quarters.',
+      'Accounts that post in bursts and then go quiet for a month.',
+      'Brands repurposing landscape footage that was never framed for 9:16.',
+      'Teams needing twenty usable clips a month, not one polished film.',
     ],
     delivers: [
-      'Market and mental-availability review',
-      'Brand and demand budget logic',
-      'Channel roles and message testing',
-      'Measurement framework and baselines',
-      'Quarterly roadmap with decision points',
+      'Format system and hook library',
+      'Batch shoot days',
+      'Vertical edits with burned-in captions',
+      'Creator and UGC-style production',
+      'Monthly performance read-out',
     ],
     process: [
-      { step: 'Baseline', detail: 'What is measured today, and what cannot be measured yet.' },
-      { step: 'Split', detail: 'A defensible division between building memory and capturing demand.' },
-      { step: 'Iterate', detail: 'Quarterly, against the framework — not monthly against noise.' },
+      { step: 'Format', detail: 'Three or four repeatable formats, so every shoot day feeds a month.' },
+      { step: 'Batch', detail: 'One day on set, many cuts — framed for 9:16 from the start.' },
+      { step: 'Read', detail: 'Retention curves, not likes, decide what the next batch looks like.' },
+    ],
+  },
+  {
+    id: 'documentary',
+    n: '04',
+    name: 'Founder & Documentary',
+    thesis: 'Real people, filmed so they sound like themselves.',
+    what: 'Interview-led and observational films — founder stories, customer stories, behind-the-work pieces — directed so the subject is credible rather than rehearsed.',
+    who: [
+      'Founders whose authority does not come across on camera yet.',
+      'Companies with strong customer outcomes and no way to show them.',
+      'Teams that want proof on film rather than claims on a slide.',
+    ],
+    delivers: [
+      'Story research and interview plan',
+      'Directed interviews and b-roll',
+      'Observational shoot days',
+      'Long cut plus short social chapters',
+      'Subtitles and transcripts',
+    ],
+    process: [
+      { step: 'Listen', detail: 'Pre-interviews first, so the filmed conversation goes somewhere.' },
+      { step: 'Film', detail: 'Small crew, natural light where possible, nobody reading a script.' },
+      { step: 'Shape', detail: 'The story found in the edit, then cut down for every channel.' },
+    ],
+  },
+  {
+    id: 'product',
+    n: '05',
+    name: 'Product & Explainer Film',
+    thesis: 'Show the thing working, faster than a demo call.',
+    what: 'Product films, launch films and explainers — live action, screen capture and motion combined so a buyer understands the product in under ninety seconds.',
+    who: [
+      'Software and hardware products that are hard to picture from a feature list.',
+      'Sales teams repeating the same demo forty times a month.',
+      'Launches that need one film for the site, the store and the deck.',
+    ],
+    delivers: [
+      'Script and storyboard',
+      'Product cinematography or UI capture',
+      'Motion graphics and UI animation',
+      'Voiceover and sound design',
+      'Site, store and sales-deck versions',
+    ],
+    process: [
+      { step: 'Question', detail: 'The buyer’s first question, answered in the first ten seconds.' },
+      { step: 'Board', detail: 'Every shot drawn before production, so nothing is discovered in the edit.' },
+      { step: 'Ship', detail: 'Encoded for the web, captioned, and cut for each placement.' },
+    ],
+  },
+  {
+    id: 'motion',
+    n: '06',
+    name: 'Motion Design & Animation',
+    thesis: 'When the camera cannot film it, design it.',
+    what: '2D and 3D animation, title design and motion systems — the brand’s visual language made to move consistently across films, ads and interfaces.',
+    who: [
+      'Ideas that are abstract, internal or not yet built.',
+      'Brands whose films all end with a different logo animation.',
+      'Teams that need a motion toolkit, not a one-off animation.',
+    ],
+    delivers: [
+      'Style frames and animatic',
+      '2D and 3D animation',
+      'Title, lower-third and end-card system',
+      'Logo animation',
+      'Motion toolkit and templates',
+    ],
+    process: [
+      { step: 'Frame', detail: 'Style frames signed off before a single keyframe is set.' },
+      { step: 'Animate', detail: 'Animatic for timing, then full animation in passes.' },
+      { step: 'System', detail: 'Packaged as templates the next editor can use correctly.' },
+    ],
+  },
+  {
+    id: 'post',
+    n: '07',
+    name: 'Post-production & Colour',
+    thesis: 'The last ten per cent decides whether it looks expensive.',
+    what: 'Editing, colour grading, sound design, mix and finishing — for our own shoots or footage you already have.',
+    who: [
+      'Brands sitting on hours of footage nobody has cut.',
+      'In-house teams who shoot well but need finishing to a higher standard.',
+      'Productions needing a grade and mix that match across a campaign.',
+    ],
+    delivers: [
+      'Offline and online edit',
+      'Colour grade and look development',
+      'Sound design and final mix',
+      'Subtitles, captions and versioning',
+      'Archive-ready masters',
+    ],
+    process: [
+      { step: 'Assemble', detail: 'Everything logged and synced before the first creative decision.' },
+      { step: 'Cut', detail: 'Structure first, then rhythm, then polish — reviewed at each stage.' },
+      { step: 'Finish', detail: 'Graded, mixed and mastered to the delivery spec.' },
+    ],
+  },
+  {
+    id: 'retainer',
+    n: '08',
+    name: 'Always-on Video Studio',
+    thesis: 'A crew on call, so video stops being a project.',
+    what: 'A monthly retainer covering planning, shoot days and post — one standing team producing to a calendar instead of re-briefing an agency every quarter.',
+    who: [
+      'Brands that need video every week, not every launch.',
+      'Marketing teams tired of starting each brief from zero.',
+      'Companies building a library that compounds rather than a pile of one-offs.',
+    ],
+    delivers: [
+      'Monthly content plan',
+      'Recurring shoot days',
+      'Edits across brand, social and product',
+      'Asset library and versioning',
+      'Quarterly review against agreed metrics',
+    ],
+    process: [
+      { step: 'Plan', detail: 'One shoot list written against the calendar, not the other way round.' },
+      { step: 'Produce', detail: 'Same crew every month, so the standard holds without re-briefing.' },
+      { step: 'Review', detail: 'Quarterly: what was published, what was watched, what changes.' },
     ],
   },
 ]
@@ -339,7 +339,7 @@ export const MEASURES = [
 ]
 
 /* ------------------------------------------------------------------ */
-/* Work — four concept directions, honestly labelled                    */
+/* Work — six concept directions, honestly labelled                     */
 /* ------------------------------------------------------------------ */
 
 export type Project = {
@@ -354,6 +354,8 @@ export type Project = {
   direction: string
   deliverables: string[]
   palette: { bg: string; fg: string; accent: string; muted: string }
+  /** sample: placeholder figures until a real client signs off on publishing theirs */
+  results: { leads: string; window: string; channels: string[] }
   visualNotes: string[]
   layout: 'packaging' | 'architectural' | 'editorial' | 'interface'
   images: { src: string; alt: string; credit: string }[]
@@ -378,6 +380,7 @@ export const PROJECTS: Project[] = [
       'Warm off-white stock, a dense grotesque for facts and a thin serif for origin names. Colour is used only to code roast level, so the shelf reads as a system at three metres.',
     deliverables: ['Naming architecture', 'Packaging system, 14 SKUs', 'Type and colour specification', 'E-commerce art direction', 'Launch photography', 'Retail shelf plan'],
     palette: { bg: '#1F1B16', fg: '#E8DCC8', accent: '#B4552D', muted: '#8A7A66' },
+    results: { leads: '312', window: 'first 60 days', channels: ['Instagram Reels', 'TikTok', 'YouTube Shorts', 'Shopify product page'] },
     visualNotes: ['Range sheet, fourteen SKUs', 'One grid, three roast levels', 'Single stock, one ink'],
     layout: 'packaging',
     images: [
@@ -402,6 +405,7 @@ export const PROJECTS: Project[] = [
       'Technical drawing language carried into the browser: hairline rules, measured captions, generous negative space, and a single accent used only where a plan changes direction.',
     deliverables: ['Positioning and narrative', 'Identity and drawing-set templates', 'Portfolio site design', 'Project photography direction', 'Tender and pitch documents'],
     palette: { bg: '#101010', fg: '#F5F3EF', accent: '#7A8B7F', muted: '#8C8C86' },
+    results: { leads: '41', window: 'first quarter', channels: ['LinkedIn', 'Practice website', 'Dezeen', 'Tender decks'] },
     visualNotes: ['Drawing set as identity', 'Hairline rules, measured captions', 'Constraint before photograph'],
     layout: 'architectural',
     images: [
@@ -426,6 +430,7 @@ export const PROJECTS: Project[] = [
       'Black, warm white and one saturated signal colour. Type behaves like a title card: centred, brief, gone. Motion is used only where it mirrors a cut.',
     deliverables: ['Positioning', 'Identity and title system', 'Showreel direction', 'Case-study templates', 'Site design and build'],
     palette: { bg: '#0B0B0C', fg: '#F5F3EF', accent: '#C6FF3D', muted: '#8A8A86' },
+    results: { leads: '68', window: 'first 90 days', channels: ['Vimeo', 'LinkedIn', 'Instagram', 'Agency showreel'] },
     visualNotes: ['Title-card typography', 'Before / after at full size', 'One signal colour only'],
     layout: 'editorial',
     images: [
@@ -450,10 +455,61 @@ export const PROJECTS: Project[] = [
       'Dark interface, one accent reserved for live state, monospace only where a real value appears. The restraint is the argument: this product does not need to shout.',
     deliverables: ['Positioning and messaging', 'Identity and interface language', 'Marketing site design', 'Product screenshot system', 'Sales deck and one-pager'],
     palette: { bg: '#0E1116', fg: '#EDEFF2', accent: '#4C7DFF', muted: '#8D96A6' },
+    results: { leads: '190', window: 'launch month', channels: ['LinkedIn', 'YouTube', 'Product site', 'Sales deck'] },
     visualNotes: ['Interface as hero image', 'Accent reserved for live state', 'Monospace only for real values'],
     layout: 'interface',
     images: [
       { src: '/img/device-desk.webp', alt: 'Laptop open on a dark desk', credit: 'Photo via Unsplash' },
+    ],
+  },
+  {
+    id: 'first-take',
+    name: 'FIRST TAKE',
+    thesis: 'Selling a rental house on the one thing it actually rents: certainty.',
+    sector: 'Film equipment · Rental',
+    year: '2026',
+    kind: 'Concept direction',
+    objective:
+      'A camera rental house with a better-kept fleet than anyone in the city, marketed with a price list. Crews chose on day rate, then blamed the kit when a lens front-focused on set.',
+    approach: [
+      { label: 'Position', body: 'Not the cheapest body on the shelf — the one that works on the first take. Every lens is checked on a chart before it leaves, and the film says so.' },
+      { label: 'Film', body: 'A sixty-second spot with no talent: just glass, a slate and the prep bay. The check-out ritual becomes the story, because it is the product.' },
+      { label: 'Cutdowns', body: 'Fifteen-second macro loops for social, a six-second bumper for pre-roll, and a still per lens for the catalogue — all from one tabletop day.' },
+    ],
+    direction:
+      'Macro glass, black limbo and a single cyan backlight. Every shot is locked off; the only movement is a focus pull, so the eye goes where the sale is.',
+    deliverables: ['Positioning line', '60s brand spot', '15s and 6s cutdowns', 'Lens catalogue stills', 'Prep-bay sound design'],
+    palette: { bg: '#07090C', fg: '#E9EEF2', accent: '#3FB6E8', muted: '#7D8893' },
+    results: { leads: '524', window: 'first 30 days', channels: ['Instagram Reels', 'TikTok', 'YouTube'] },
+    visualNotes: ['One tabletop day', 'Locked-off macro, focus pull only', 'Slate as the title card'],
+    layout: 'editorial',
+    images: [
+      { src: '/img/first-take.webp', alt: 'Hands holding a clapperboard in front of a backlit cinema camera', credit: 'Still via Mixkit' },
+    ],
+  },
+  {
+    id: 'groundwork',
+    name: 'GROUNDWORK',
+    thesis: 'A farming cooperative, told by the land rather than the logo.',
+    sector: 'Documentary · Agriculture',
+    year: '2026',
+    kind: 'Concept direction',
+    objective:
+      'Forty small farms selling under one cooperative label that shoppers had never heard of. Their story was real and slow; their marketing was a stock photo of wheat.',
+    approach: [
+      { label: 'Position', body: 'Not “local” — accountable. Every product can be traced to a valley, and the film shows the valley.' },
+      { label: 'Shoot', body: 'One season, four visits, a two-person crew and a drone. The landscape carries the open; the farmers speak only once the viewer knows where they are.' },
+      { label: 'Release', body: 'A twelve-minute documentary for festivals and the website, three ninety-second portraits for social, and a QR on pack that opens the farm’s own minute.' },
+    ],
+    direction:
+      'Wide, high and patient. Natural light only, long aerial holds, and a road through every frame — the route from field to shelf, never stated, always there.',
+    deliverables: ['Documentary, 12 min', 'Three 90s farmer portraits', 'On-pack QR films', 'Festival cut and trailer', 'Stills library'],
+    palette: { bg: '#141A12', fg: '#EEF0E4', accent: '#A9C94A', muted: '#8A947C' },
+    results: { leads: '96', window: 'first season', channels: ['YouTube', 'Instagram', 'Facebook', 'Local press'] },
+    visualNotes: ['One season, four visits', 'Aerial holds, natural light', 'A road through every frame'],
+    layout: 'architectural',
+    images: [
+      { src: '/img/groundwork.webp', alt: 'Aerial view of green hills with a road winding through a valley', credit: 'Still via Mixkit' },
     ],
   },
 ]
@@ -463,18 +519,18 @@ export const PROJECTS: Project[] = [
 /* ------------------------------------------------------------------ */
 
 export const ENGAGEMENTS = [
-  { name: 'Sprint', length: '2–4 weeks', body: 'One question answered: a position, a name, a direction. Fixed scope, fixed fee.' },
-  { name: 'Build', length: '6–12 weeks', body: 'A complete system — strategy through identity and the digital surface — delivered with documentation.' },
-  { name: 'Partner', length: 'Monthly', body: 'Ongoing direction and production on a retainer, so the work keeps shipping after launch.' },
+  { name: 'Single film', length: '3–6 weeks', body: 'One idea, one shoot, one finished film with its cutdowns. Fixed scope, fixed fee.' },
+  { name: 'Campaign', length: '6–12 weeks', body: 'A hero film plus the social, paid and cinema versions, planned and shot as one production.' },
+  { name: 'Always-on', length: 'Monthly', body: 'A standing crew and edit suite on retainer, so the channel keeps getting new footage.' },
 ]
 
 export const STUDIO = {
-  lede: 'A small studio, deliberately. The person who argues the position is the person who directs the shoot and reviews the build.',
-  body: 'We take on a handful of engagements at a time. No account layer, no handover to a junior team, no subcontracted strategy. If we cannot staff the work properly, we say so and give you a date instead.',
+  lede: 'A small studio, deliberately. The person who writes the idea is the person who directs the shoot and sits in the edit.',
+  body: 'We take on a handful of engagements at a time. No account layer, no handover to a junior team, no subcontracted edit. If we cannot staff the work properly, we say so and give you a date instead.',
   not: [
-    'We do not run open-ended discovery with no deliverable.',
-    'We do not present three options and let you pick.',
-    'We do not put a logo on someone else’s case study.',
+    'We do not shoot before the idea fits in one sentence.',
+    'We do not fix in post what should be fixed on set.',
+    'We do not put our logo on someone else’s footage.',
   ],
 }
 
@@ -482,11 +538,11 @@ export const STUDIO = {
 export const BUDGETS = ['Under $10k', '$10k – $25k', '$25k – $60k', '$60k – $120k', '$120k+', 'Not sure yet']
 
 export const PROJECT_GOALS = [
-  'Reposition an existing brand',
-  'Launch something new',
-  'Fix an inconsistent identity',
-  'Build personal or executive presence',
-  'Produce content consistently',
-  'Grow reach and recognition',
+  'A brand film',
+  'A commercial or campaign',
+  'Social and short-form video',
+  'A founder or customer story',
+  'A product or explainer film',
+  'Ongoing video production',
   'Something else',
 ]

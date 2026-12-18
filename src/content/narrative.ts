@@ -1,7 +1,7 @@
 /**
  * The long-form narrative.
  *
- * Five chapters, twenty-five scenes, no visible numbering anywhere in the UI.
+ * Ten scenes, no visible numbering anywhere in the UI.
  * Everything here is either a fact about how branding works, a definition, or
  * an explicitly-labelled illustrative example. No invented clients, results or
  * team members (see docs/research.md for the sourcing rules).
@@ -15,12 +15,12 @@ export const OPENING = {
   },
   problem: {
     label: 'The premise',
-    claim: 'Being present isn’t the same as being recognised.',
-    body: 'A category is not a quiet room. Buyers meet hundreds of messages a week and keep almost none of them. The ones that survive are attached to something they can already picture.',
+    claim: 'Nobody owes your film a second look.',
+    body: 'A feed is not a cinema. People decide almost instantly whether to keep watching, often with the sound off. The films that survive give them a reason in the first frame.',
     beats: [
-      { k: 'Volume', v: 'More messages than any audience can hold.' },
-      { k: 'Sameness', v: 'Most of them use the same words and the same frames.' },
-      { k: 'Result', v: 'Recognition collapses to price, habit or luck.' },
+      { k: 'The scroll', v: 'Every frame competes with the next post, not the last ad.' },
+      { k: 'The mute', v: 'Much of it plays silent, so the picture has to carry the idea.' },
+      { k: 'The sameness', v: 'Drone reveals and slow-motion smiles all start to look alike.' },
     ],
   },
   transformation: {
@@ -211,19 +211,19 @@ export const EXECUTION = {
 /* ------------------------------------------------------------------ */
 
 export const ART_DIRECTION = {
-  label: 'Art direction',
-  claim: 'Light, framing and restraint do more than styling.',
-  body: 'A direction is a set of decisions that can be repeated by other people: how the light falls, how much air is allowed, what never enters the frame.',
+  label: 'Craft',
+  claim: 'Light, framing and restraint do more than budget.',
+  body: 'A look is a set of decisions a crew can repeat on any shoot day: where the light comes from, how much air the frame holds, when the camera is allowed to move.',
   rules: [
-    { k: 'Light', v: 'One source, low and warm. Shadow is where the type lives.' },
-    { k: 'Framing', v: 'Subject off-centre, held by a rule, never floating.' },
-    { k: 'Restraint', v: 'One idea per frame. If two compete, the frame loses.' },
-    { k: 'Surface', v: 'Real material — paper, concrete, glass — before gradient.' },
+    { k: 'Light', v: 'One motivated source. Shadow is where the mood lives.' },
+    { k: 'Framing', v: 'Subject off-centre, held by the frame, never floating.' },
+    { k: 'Movement', v: 'The camera moves only when the story does.' },
+    { k: 'Sound', v: 'Plan the mix before the shoot. Half the picture is what you hear.' },
   ],
 }
 
 export const CONTENT = {
-  label: 'Content production',
+  label: 'One shoot, every format',
   claim: 'One shoot should feed a quarter, not a post.',
   body: 'We plan production against the calendar and the channel, not against a single hero image. The output list is agreed before anyone stands on set.',
   source: 'One held idea',
@@ -231,10 +231,10 @@ export const CONTENT = {
     { name: 'Hero film', spec: '16:9 · 60–90s' },
     { name: 'Vertical cut', spec: '9:16 · 15–30s' },
     { name: 'Carousel', spec: '4:5 · 6 frames' },
-    { name: 'Editorial', spec: '1200 words + images' },
+    { name: 'Cinema / CTV', spec: '16:9 · 15s & 30s' },
     { name: 'Stills set', spec: '12 frames · 3 crops' },
     { name: 'Paid variants', spec: '6 hooks · 2 lengths' },
-    { name: 'Sales deck', spec: '10 slides' },
+    { name: 'Behind the scenes', spec: '9:16 · 30–45s' },
     { name: 'Motion idents', spec: '3 loops · 2s' },
   ],
 }
@@ -342,31 +342,31 @@ export const BEFORE_AFTER = {
 export const STUDIO_PHILOSOPHY = {
   label: 'The studio',
   claim: 'Small studio. Short chain.',
-  body: 'The person who argues the position is the person who directs the shoot and reviews the build. No account layer, no handover to a junior team, no subcontracted strategy.',
+  body: 'The person who pitches the idea directs the shoot and sits in the edit. No account layer, no handover to a junior crew, no post house you never meet.',
 }
 
 export const PROCESS_STEPS = [
-  { n: '01', name: 'Discovery', body: 'What is true now: assets, category, audience evidence, constraints.', out: 'Findings' },
-  { n: '02', name: 'Strategy', body: 'One position, argued, with the trade-offs written down.', out: 'Position paper' },
-  { n: '03', name: 'Direction', body: 'Three routes, built as real artefacts rather than mood boards.', out: 'Chosen direction' },
-  { n: '04', name: 'Creation', body: 'Identity, content and the digital surface produced to one system.', out: 'Delivered system' },
-  { n: '05', name: 'Delivery', body: 'Files, documentation and handover a team can actually run.', out: 'Handover' },
-  { n: '06', name: 'Optimisation', body: 'Measurement against definitions agreed before launch.', out: 'Quarterly review' },
+  { n: '01', name: 'Brief', body: 'What the film is for, who must feel it, and where it will play.', out: 'One-line idea' },
+  { n: '02', name: 'Treatment', body: 'Script, look and references, written so the crew can repeat it.', out: 'Treatment' },
+  { n: '03', name: 'Pre-production', body: 'Casting, locations, shot list and a schedule built for every format.', out: 'Call sheet' },
+  { n: '04', name: 'Shoot', body: 'A small crew, motivated light and coverage for 16:9, 9:16 and 1:1.', out: 'Rushes' },
+  { n: '05', name: 'Post', body: 'Edit, grade, sound design and mix, titles and motion.', out: 'Master film' },
+  { n: '06', name: 'Delivery', body: 'Cutdowns, captions and specs for every channel it runs on.', out: 'Delivery pack' },
 ]
 
 export const COLLABORATION = {
   label: 'Working together',
   claim: 'A clear beginning beats a long courtship.',
-  body: 'Most projects start with a paid two-week Discovery. It produces something useful whether or not we continue, and it tells both sides whether the fit is real.',
+  body: 'Most projects start with a paid treatment. It produces a script and a look you keep whether or not we shoot it, and it tells both sides whether the fit is real.',
   terms: [
-    { k: 'Engagement', v: 'Sprint (2–4 weeks), Build (6–12 weeks), Partner (monthly).' },
+    { k: 'Engagement', v: 'Single film (3–6 weeks), campaign (6–12 weeks), always-on (monthly).' },
     { k: 'Who we work with', v: 'Founders, executives and marketing teams, usually 10–500 people.' },
-    { k: 'What we need', v: 'A decision-maker in the room and access to real material.' },
-    { k: 'What you get', v: 'Working files, documentation and the reasoning, not just outputs.' },
+    { k: 'What we need', v: 'A decision-maker on set and access to the real product and people.' },
+    { k: 'What you get', v: 'Masters, cutdowns and project files, not just an upload link.' },
   ],
 }
 
 export const CLOSING = {
-  claim: ['Your brand is already telling a story.', 'Make it worth remembering.'],
-  body: 'Tell us what has to change. We reply within two working days, with a point of view — not a brochure.',
+  claim: ['Your brand is already telling a story.', 'Make it worth watching.'],
+  body: 'Tell us what has to change. We reply within two working days, with a first idea for the film — not a rate card.',
 }

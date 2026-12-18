@@ -21,7 +21,7 @@ export function ChapterBreak() {
         </span>
       </div>
       <div className="absolute inset-x-0 bottom-6 flex justify-center">
-        <span className="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-ink/50">
+        <span className="font-mono text-[0.70rem] uppercase tracking-[0.22em] text-ink/50">
           Selected work
         </span>
       </div>

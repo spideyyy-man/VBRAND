@@ -27,7 +27,7 @@ export function Personal() {
               alt="Editorial portrait of a founder, lit from one side against a dark background"
               loading="lazy"
               decoding="async"
-              className="h-[440px] w-full object-cover object-[50%_25%] md:h-[620px]"
+              className="h-[440px] w-full object-cover object-[50%_46%] md:h-[620px]"
             />
             <div
               className="pointer-events-none absolute inset-0"
@@ -40,12 +40,12 @@ export function Personal() {
               <p className="max-w-[26ch] font-display text-[clamp(1.2rem,2.4vw,1.9rem)] leading-[1.1] tracking-tightest text-paper">
                 “I was being introduced by the company I left.”
               </p>
-              <p className="mt-3 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-paper/60">
+              <p className="mt-3 font-mono text-[0.70rem] uppercase tracking-[0.16em] text-paper/60">
                 The problem personal branding actually solves
               </p>
             </figcaption>
           </div>
-          <p className="mt-2.5 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/60">
+          <p className="mt-2.5 font-mono text-[0.70rem] uppercase tracking-[0.14em] text-paper/60">
             Photography: Unsplash License · not a client portrait
           </p>
         </figure>
@@ -55,7 +55,7 @@ export function Personal() {
           <div className="border-t border-paper/15">
             {PERSONAL.pillars.map((p) => (
               <div key={p.n} className="grid grid-cols-[auto_1fr] gap-x-4 border-b border-paper/15 py-5 first:pt-5">
-                <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-lime">{p.n}</span>
+                <span className="font-mono text-[0.70rem] uppercase tracking-[0.14em] text-lime">{p.n}</span>
                 <div>
                   <h3 className="font-display text-[1.12rem] tracking-editorial text-paper">{p.name}</h3>
                   <p className="mt-1.5 max-w-[34ch] text-[0.86rem] leading-relaxed text-paper/62">{p.body}</p>

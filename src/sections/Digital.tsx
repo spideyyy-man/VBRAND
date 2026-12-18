@@ -24,7 +24,7 @@ export function Digital() {
                   <span key={i} className="block h-2 w-2 rounded-full" style={{ background: c }} />
                 ))}
               </div>
-              <span className="mx-auto rounded bg-[#0f0f0f] px-3 py-1 font-mono text-[0.68rem] tracking-[0.08em] text-paper/62">
+              <span className="mx-auto rounded bg-[#0f0f0f] px-3 py-1 font-mono text-[0.70rem] tracking-[0.08em] text-paper/62">
                 northbound.coffee
               </span>
             </div>
@@ -32,7 +32,7 @@ export function Digital() {
             <div className="bg-[#0f0f0f] p-5 md:p-8">
               <div className="flex items-baseline justify-between">
                 <span className="font-display text-[0.84rem] tracking-[0.22em] text-lime">NORTHBOUND</span>
-                <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/58">
+                <span className="font-mono text-[0.70rem] uppercase tracking-[0.14em] text-paper/58">
                   Shop · Origins · Subscribe
                 </span>
               </div>
@@ -50,17 +50,17 @@ export function Digital() {
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                <span className="rounded-full bg-lime px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-obsidian">
+                <span className="rounded-full bg-lime px-4 py-2 font-mono text-[0.70rem] uppercase tracking-[0.14em] text-obsidian">
                   {q === 2 ? 'Start the flight' : 'Shop the range'}
                 </span>
-                <span className="rounded-full border border-paper/25 px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/70">
+                <span className="rounded-full border border-paper/25 px-4 py-2 font-mono text-[0.70rem] uppercase tracking-[0.14em] text-paper/70">
                   How we roast
                 </span>
               </div>
 
               <div className="mt-8 grid grid-cols-3 gap-3 border-t border-paper/10 pt-4">
                 {['Altitude 1,950m', 'Washed process', 'Roasted Tuesday'].map((m) => (
-                  <span key={m} className="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-paper/58">
+                  <span key={m} className="font-mono text-[0.70rem] uppercase tracking-[0.1em] text-paper/58">
                     {m}
                   </span>
                 ))}
@@ -68,7 +68,7 @@ export function Digital() {
             </div>
           </div>
 
-          <p className="mt-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/58">
+          <p className="mt-3 font-mono text-[0.70rem] uppercase tracking-[0.14em] text-paper/58">
             Interface composition for the NORTHBOUND concept study.
           </p>
         </div>
@@ -98,7 +98,7 @@ export function Digital() {
 
           <ul className="mt-7 space-y-2">
             {DIGITAL.principles.map((p) => (
-              <li key={p} className="flex items-baseline gap-2.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/64">
+              <li key={p} className="flex items-baseline gap-2.5 font-mono text-[0.70rem] uppercase tracking-[0.12em] text-paper/64">
                 <span aria-hidden className="text-lime">+</span>
                 {p}
               </li>

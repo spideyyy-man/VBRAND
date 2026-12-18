@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { SignatureMark } from '../brand/SignatureMark'
-import { onScroll, scrollToId } from '../lib/scroll'
+import { lenis, onScroll, scrollToId } from '../lib/scroll'
+import { setSound } from '../lib/sound'
 
 const LINKS = [
   { label: 'Work', id: 'work' },
@@ -11,6 +12,7 @@ const LINKS = [
 
 export function Nav({ booted }: { booted: boolean }) {
   const [open, setOpen] = useState(false)
+  const [sound, setSoundOn] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [pastHero, setPastHero] = useState(false)
   const [nearEnd, setNearEnd] = useState(false)
@@ -50,19 +52,37 @@ export function Nav({ booted }: { booted: boolean }) {
     return () => io.disconnect()
   }, [])
 
-  /* hide on scroll down, reveal on scroll up */
+  /* out of the way: shown only at the top of the page, when the pointer reaches the top edge, or when focus is inside it */
   useEffect(() => {
-    let lastY = window.scrollY
+    const el = shell.current
+    if (!el) return
+    let atTop = window.scrollY < 80
+    let near = false
+    let shown = true
+    const apply = () => {
+      const want = atTop || near || el.contains(document.activeElement)
+      if (want === shown) return
+      shown = want
+      gsap.to(el, { yPercent: want ? 0 : -110, duration: 0.45, ease: 'power2.out', overwrite: 'auto' })
+    }
     const unsub = onScroll((s) => {
-      const el = shell.current
-      if (!el) return
-      const down = s.y > lastY + 4
-      const up = s.y < lastY - 4
-      if (down && s.y > 320) gsap.to(el, { yPercent: -110, duration: 0.5, ease: 'power2.out' })
-      else if (up) gsap.to(el, { yPercent: 0, duration: 0.5, ease: 'power2.out' })
-      if (Math.abs(s.y - lastY) > 3) lastY = s.y
+      atTop = s.y < 80
+      apply()
     })
-    return unsub
+    const onMove = (e: PointerEvent) => {
+      const next = e.clientY < (near ? 96 : 28)
+      if (next !== near) {
+        near = next
+        apply()
+      }
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    el.addEventListener('focusin', apply)
+    el.addEventListener('focusout', () => requestAnimationFrame(apply))
+    return () => {
+      unsub()
+      window.removeEventListener('pointermove', onMove)
+    }
   }, [])
 
   useEffect(() => {
@@ -92,6 +112,8 @@ export function Nav({ booted }: { booted: boolean }) {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
+    if (open) lenis?.stop()
+    else lenis?.start()
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false)
     }
@@ -125,7 +147,7 @@ export function Nav({ booted }: { booted: boolean }) {
             href="#top"
             onClick={(e) => {
               e.preventDefault()
-              window.scrollTo({ top: 0, behavior: 'smooth' })
+              scrollToId('top')
             }}
             className="group flex min-h-[44px] items-center gap-3"
             aria-current={active === 'top' ? 'true' : undefined}
@@ -152,6 +174,29 @@ export function Nav({ booted }: { booted: boolean }) {
           </div>
 
           <div className="flex items-center gap-3">
+            <button
+              onClick={() => {
+                setSound(!sound)
+                setSoundOn(!sound)
+              }}
+              aria-pressed={sound}
+              aria-label="Ambient sound"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 font-mono text-[0.70rem] uppercase tracking-[0.16em] text-paper/74 transition-colors hover:text-paper"
+            >
+              <span aria-hidden className="flex h-3 items-end gap-[2px]">
+                {[0, 1, 2, 3].map((i) => (
+                  <span
+                    key={i}
+                    className="block w-[2px] bg-current"
+                    style={{
+                      height: sound ? undefined : '2px',
+                      animation: sound ? `soundBar 1s ${i * 0.15}s ease-in-out infinite alternate` : undefined,
+                    }}
+                  />
+                ))}
+              </span>
+              <span className="hidden lg:inline">Sound {sound ? 'on' : 'off'}</span>
+            </button>
             <button onClick={() => go('contact')} className="btn btn-primary hidden min-h-[44px] px-4 py-2 sm:inline-flex">
               Start a project
             </button>
@@ -183,7 +228,7 @@ export function Nav({ booted }: { booted: boolean }) {
       <button
         ref={pill}
         onClick={() => go('contact')}
-        className="fixed bottom-5 right-5 z-40 hidden items-center gap-2 rounded-full border border-lime/40 bg-obsidian/90 px-5 py-3 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-lime shadow-[0_14px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-md transition-colors hover:bg-lime hover:text-obsidian sm:inline-flex"
+        className="fixed bottom-5 right-5 z-40 hidden items-center gap-2 rounded-full border border-lime/40 bg-obsidian/90 px-5 py-3 font-mono text-[0.70rem] uppercase tracking-[0.16em] text-lime shadow-[0_14px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-md transition-colors hover:bg-lime hover:text-obsidian sm:inline-flex"
         style={{ visibility: 'hidden', opacity: 0 }}
       >
         Start a project

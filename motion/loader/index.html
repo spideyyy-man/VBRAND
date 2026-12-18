@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Space Grotesk";
+        src: url("assets/fonts/space-grotesk.woff2") format("woff2");
+        font-weight: 300 700;
+      }
+      :root {
+        --ground: #050505;
+        --ink: #f5f3ef;
+        --lime: #c6ff3d;
+        --font-display: "Space Grotesk", sans-serif;
+        --font-mono: "IBM Plex Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; background: var(--ground); font-family: var(--font-display); color: var(--ink); }
+      #stage { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .mono { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+      /* viewfinder */
+      .corner { position: absolute; width: 64px; height: 64px; border-color: rgba(245,243,239,0.55); border-style: solid; border-width: 0; }
+      #c-tl { left: 120px; top: 110px; border-left-width: 3px; border-top-width: 3px; }
+      #c-tr { left: 1736px; top: 110px; border-right-width: 3px; border-top-width: 3px; }
+      #c-bl { left: 120px; top: 906px; border-left-width: 3px; border-bottom-width: 3px; }
+      #c-br { left: 1736px; top: 906px; border-right-width: 3px; border-bottom-width: 3px; }
+      #rec { left: 210px; top: 128px; display: flex; align-items: center; gap: 14px; color: rgba(245,243,239,0.8); }
+      #rec i { width: 14px; height: 14px; border-radius: 50%; background: #ff4d3d; display: block; }
+      #tc { left: 1430px; top: 128px; width: 290px; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+      #take { left: 210px; top: 922px; color: rgba(245,243,239,0.5); }
+      #fmt { left: 1430px; top: 922px; width: 290px; text-align: right; color: rgba(245,243,239,0.5); }
+
+      /* the edit */
+      .lane { position: absolute; left: 420px; width: 1140px; height: 60px; border-radius: 6px; background: rgba(245,243,239,0.07); transform-origin: left center; }
+      .lab { position: absolute; left: 362px; width: 44px; color: rgba(245,243,239,0.6); }
+      .cl { position: absolute; height: 48px; border-radius: 5px; border: 2px solid rgba(245,243,239,0.4); background: #242424; overflow: hidden; }
+      .cl::before { content: ""; position: absolute; inset: 7px 9px auto 9px; height: 2px; background: rgba(245,243,239,0.45); }
+      .cl::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 16px;
+        background: repeating-linear-gradient(90deg, rgba(245,243,239,0.12) 0 22px, transparent 22px 28px); }
+      .cl.acc { border-color: var(--lime); background: rgba(198,255,61,0.28); }
+      .cl .fl { position: absolute; inset: 0; background: var(--lime); opacity: 0; }
+      .wv { position: absolute; width: 9px; border-radius: 5px; background: rgba(198,255,61,0.9); }
+
+      /* tools that dock above the timeline */
+      #wheel { left: 420px; top: 356px; width: 64px; height: 64px; border-radius: 50%;
+        background: conic-gradient(#ff4d3d, #ffd23d, #c6ff3d, #3de0c6, #3a9ae0, #a63de0, #ff4d3d); }
+      #wheel::after { content: ""; position: absolute; inset: 22px; border-radius: 50%; background: var(--ground); }
+      #curve { left: 510px; top: 356px; width: 150px; height: 64px; }
+      #keys { left: 690px; top: 372px; display: flex; gap: 26px; }
+      #keys i { display: block; width: 20px; height: 20px; transform: rotate(45deg); border: 2px solid var(--lime); }
+      #keys i:nth-child(2n) { background: var(--lime); }
+      #crop { left: 900px; top: 356px; width: 96px; height: 64px; }
+      #fx { left: 1030px; top: 368px; padding: 8px 16px; border: 2px solid rgba(245,243,239,0.4); border-radius: 999px; color: var(--ink); }
+
+      #head { left: 420px; top: 340px; width: 3px; height: 330px; background: var(--lime); }
+      #head::before { content: ""; position: absolute; left: -10px; top: -4px; width: 23px; height: 18px; background: var(--lime); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+      #seam { left: 360px; top: 539px; width: 1200px; height: 3px; background: var(--lime); transform-origin: center; }
+      #flash { inset: 0; background: var(--lime); opacity: 0; }
+
+      /* the wordmark: six clips, one letter each */
+      #word { left: 0; top: 0; width: 1920px; height: 1080px; }
+      .slot { position: absolute; top: 410px; width: 180px; height: 260px; }
+      .slot .box { position: absolute; inset: 0; border-radius: 8px; border: 2px solid rgba(198,255,61,0.75); background: #1a1a1a; transform-origin: center bottom; opacity: 0; }
+      .slot .mask { position: absolute; inset: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+      .slot .ch { display: block; font-size: 252px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
+      #sub { left: 0; width: 1920px; top: 716px; display: flex; justify-content: center; gap: 18px; color: rgba(245,243,239,0.7); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.4" data-width="1920" data-height="1080" data-motion-blur="on">
+      <div id="stage" class="clip" data-start="0" data-duration="4.4" data-track-index="0" data-layout-allow-overlap data-layout-allow-overflow>
+        <!-- viewfinder -->
+        <span id="c-tl" class="corner"></span>
+        <span id="c-tr" class="corner"></span>
+        <span id="c-bl" class="corner"></span>
+        <span id="c-br" class="corner"></span>
+        <p id="rec" class="abs mono"><i></i>Rec</p>
+        <p id="tc" class="abs mono">00:00:00:00</p>
+        <p id="take" class="abs mono">Assembly / v.final</p>
+        <p id="fmt" class="abs mono">16:9 · 24 fps</p>
+
+        <!-- tools -->
+        <span id="wheel" class="abs tool"></span>
+        <svg id="curve" class="abs tool" viewBox="0 0 150 64"><path d="M4 60 C 70 60, 80 4, 146 4" fill="none" stroke="#c6ff3d" stroke-width="3"/><circle cx="4" cy="60" r="5" fill="#f5f3ef"/><circle cx="146" cy="4" r="5" fill="#f5f3ef"/></svg>
+        <span id="keys" class="abs tool"><i></i><i></i><i></i><i></i><i></i></span>
+        <svg id="crop" class="abs tool" viewBox="0 0 96 64"><path d="M2 18V2h18M76 2h18v16M94 46v16H76M20 62H2V46" fill="none" stroke="#f5f3ef" stroke-width="3"/><rect x="30" y="14" width="36" height="36" fill="none" stroke="#c6ff3d" stroke-width="2" stroke-dasharray="5 4"/></svg>
+        <span id="fx" class="abs mono tool">fx · grade</span>
+
+        <!-- lanes -->
+        <p class="abs mono lab" style="top: 466px">V2</p>
+        <p class="abs mono lab" style="top: 534px">V1</p>
+        <p class="abs mono lab" style="top: 602px">A1</p>
+        <span class="lane" style="top: 452px"></span>
+        <span class="lane" style="top: 520px"></span>
+        <span class="lane" style="top: 588px"></span>
+        <div id="clips"></div>
+        <div id="wave"></div>
+        <span id="head" class="abs"></span>
+        <span id="seam" class="abs"></span>
+
+        <!-- wordmark -->
+        <div id="word" class="abs">
+          <div class="slot" style="left: 380px"><span class="box"></span><span class="mask"><span class="ch">V</span></span></div>
+          <div class="slot" style="left: 576px"><span class="box"></span><span class="mask"><span class="ch">B</span></span></div>
+          <div class="slot" style="left: 772px"><span class="box"></span><span class="mask"><span class="ch">R</span></span></div>
+          <div class="slot" style="left: 968px"><span class="box"></span><span class="mask"><span class="ch" style="color: #c6ff3d">A</span></span></div>
+          <div class="slot" style="left: 1164px"><span class="box"></span><span class="mask"><span class="ch">N</span></span></div>
+          <div class="slot" style="left: 1360px"><span class="box"></span><span class="mask"><span class="ch">D</span></span></div>
+          <p id="sub" class="abs mono"><span class="w">Video</span><span class="w">production</span><span class="w">studio</span></p>
+        </div>
+        <span id="flash" class="abs"></span>
+      </div>
+    </div>
+    <script>
+      // [lane, left %, width %, accent]: the rough cut that lands on the timeline
+      const CLIPS = [
+        [0, 2, 17, 0], [0, 22, 11, 1], [0, 36, 24, 0], [0, 64, 19, 0], [0, 86, 13, 0],
+        [1, 0, 14, 0], [1, 16, 27, 0], [1, 46, 9, 1], [1, 58, 30, 0], [1, 91, 9, 0],
+      ];
+      // seeded, so every render scatters the same way
+      const rnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+      const clipsEl = document.getElementById("clips");
+      CLIPS.forEach(([lane, l, w, acc], i) => {
+        const c = document.createElement("span");
+        c.className = "cl" + (acc ? " acc" : "");
+        c.style.cssText = `left:${420 + l * 11.4 + 3}px;top:${458 + lane * 68}px;width:${w * 11.4 - 6}px`;
+        c.innerHTML = '<span class="fl"></span>';
+        c.dataset.x = 420 + (l + w / 2) * 11.4;
+        clipsEl.appendChild(c);
+      });
+      const waveEl = document.getElementById("wave");
+      for (let i = 0; i < 70; i++) {
+        const h = 10 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.43)) * 40;
+        const b = document.createElement("span");
+        b.className = "wv";
+        b.style.cssText = `left:${426 + i * 16.2}px;top:${618 - h / 2}px;height:${h}px`;
+        waveEl.appendChild(b);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const clips = gsap.utils.toArray(".cl");
+      const bars = gsap.utils.toArray(".wv");
+      const tools = gsap.utils.toArray(".tool");
+
+      // 0 – 0.6: the viewfinder opens
+      tl.fromTo(".corner", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out", stagger: 0.04 }, 0.05)
+        .fromTo("#rec, #tc, #take, #fmt", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: 0.05 }, 0.2)
+        .fromTo("#rec i", { opacity: 1 }, { opacity: 0.25, duration: 0.25, ease: "steps(1)", yoyo: true, repeat: 7 }, 0.3)
+        .fromTo(".lane", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "expo.out", stagger: 0.06 }, 0.3)
+        .fromTo(".lab", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out", stagger: 0.05 }, 0.35);
+
+      // 0.45 – 1.4: the parts fly in from the bin and snap onto the edit
+      tl.fromTo(clips,
+        { x: (i) => (rnd(i, 1) - 0.5) * 1700, y: (i) => (rnd(i, 2) - 0.5) * 1100, rotation: (i) => (rnd(i, 3) - 0.5) * 70, opacity: 0 },
+        { x: 0, y: 0, rotation: 0, opacity: 1, duration: 0.6, ease: "expo.out", stagger: { each: 0.04, from: "random" } }, 0.45)
+        .fromTo(tools,
+          { x: (i) => (rnd(i + 20, 1) - 0.5) * 1600, y: (i) => -500 - rnd(i + 20, 2) * 300, rotation: (i) => (rnd(i + 20, 3) - 0.5) * 120, opacity: 0 },
+          { x: 0, y: 0, rotation: 0, opacity: 1, duration: 0.6, ease: "expo.out", stagger: 0.06 }, 0.6)
+        .fromTo(bars, { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power3.out", stagger: 0.006 }, 0.75)
+        .fromTo("#wheel", { rotation: 0 }, { rotation: 300, duration: 1.4, ease: "none" }, 0.6);
+
+      // 1.35 – 2.05: the playhead runs the cut; each clip flashes as it is crossed
+      const HEAD0 = 1.35, HEADD = 0.7;
+      tl.fromTo("#head", { opacity: 0 }, { opacity: 1, duration: 0.1 }, HEAD0 - 0.1)
+        .fromTo("#head", { x: 0 }, { x: 1140, duration: HEADD, ease: "power2.inOut" }, HEAD0);
+      clips.forEach((c) => {
+        const f = (+c.dataset.x - 420) / 1140;
+        // power2.inOut inverse, so the flash lands as the head crosses
+        const u = f < 0.5 ? Math.sqrt(f / 2) : 1 - Math.sqrt((1 - f) / 2);
+        const at = HEAD0 + u * HEADD;
+        tl.fromTo(c.querySelector(".fl"), { opacity: 0.9 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, at);
+      });
+
+      // 2.05 – 2.4: the cut — everything collapses onto one splice line
+      const CUT = 2.05;
+      tl.to(clips, { y: (i) => 540 - (458 + CLIPS[i][0] * 68 + 24), scaleY: 0.04, opacity: 0, duration: 0.32, ease: "power3.in", stagger: { each: 0.01, from: "edges" } }, CUT)
+        .to(bars, { scaleY: 0, y: -78, opacity: 0, duration: 0.3, ease: "power3.in" }, CUT)
+        .to(tools, { y: 170, scale: 0.2, opacity: 0, duration: 0.3, ease: "power3.in", stagger: 0.02 }, CUT)
+        .to(".lane", { y: (i) => [64, -4, -72][i], scaleY: 0.05, opacity: 0, duration: 0.3, ease: "power3.in" }, CUT + 0.04)
+        .to(".lab, #head, #take, #fmt", { opacity: 0, duration: 0.18 }, CUT)
+        .fromTo("#seam", { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.3, ease: "power3.in" }, CUT + 0.05);
+
+      // 2.38: a two-frame flash marks the splice, the line breaks into six clips
+      const SPLIT = 2.38;
+      tl.fromTo("#flash", { opacity: 0.22 }, { opacity: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, SPLIT)
+        .to("#seam", { opacity: 0, duration: 0.05 }, SPLIT)
+        .fromTo(".slot .box", { scaleY: 0.012, scaleX: 1.09, opacity: 0 }, { scaleY: 1, scaleX: 1, opacity: 1, duration: 0.42, ease: "expo.out", stagger: { each: 0.035, from: "center" } }, SPLIT)
+        // the clips become letters: each box drops to an underline as its letter rises
+        .to(".slot .box", { scaleY: 0.016, duration: 0.5, ease: "expo.inOut", stagger: 0.045 }, SPLIT + 0.52)
+        .fromTo(".slot .ch", { yPercent: 105 }, { yPercent: 0, duration: 0.7, ease: "expo.out", stagger: 0.045 }, SPLIT + 0.62)
+        .to(".slot .box", { backgroundColor: "rgba(198,255,61,0.9)", borderColor: "rgba(198,255,61,0)", duration: 0.3 }, SPLIT + 0.7);
+
+      // 3.2: the viewfinder closes on the mark, the line underneath blurs in word by word
+      tl.to("#c-tl", { x: 220, y: 230, duration: 0.6, ease: "expo.inOut" }, 3.0)
+        .to("#c-tr", { x: -220, y: 230, duration: 0.6, ease: "expo.inOut" }, 3.0)
+        .to("#c-bl", { x: 220, y: -116, duration: 0.6, ease: "expo.inOut" }, 3.0)
+        .to("#c-br", { x: -220, y: -116, duration: 0.6, ease: "expo.inOut" }, 3.0)
+        .to("#rec", { opacity: 0, duration: 0.2 }, 3.0)
+        .to("#c-tl, #c-tr, #c-bl, #c-br", { borderColor: "rgba(198,255,61,0.8)", duration: 0.4 }, 3.2)
+        .fromTo("#sub .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out", stagger: 0.07 }, 3.3)
+        .to("#tc", { opacity: 0.5, duration: 0.3 }, 3.4);
+
+      // the timecode runs with the edit at 24 fps, then stops on the mark
+      const tc = document.getElementById("tc");
+      const clock = { f: 0 };
+      tl.fromTo(clock, { f: 0 }, {
+        f: 24 * 7, duration: 3.4, ease: "power1.in",
+        onUpdate: () => {
+          const f = Math.floor(clock.f);
+          tc.textContent = `00:00:${String(Math.floor(f / 24)).padStart(2, "0")}:${String(f % 24).padStart(2, "0")}`;
+        },
+      }, 0);
+
+      tl.set({}, {}, 4.4);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

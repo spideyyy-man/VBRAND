@@ -60,7 +60,8 @@ export function Scene({
 
       <div className="relative z-10 shell">
         <header className="grid grid-cols-12 gap-x-6 gap-y-6">
-          <div className={aside ? 'col-span-12 lg:col-span-7' : 'col-span-12'}>
+          {/* text holds the left of the frame; the 3D owns the right */}
+          <div className="col-span-12 lg:col-span-7">
             <p data-reveal className={`label mb-5 ${light ? 'text-ink/70' : ''}`}>
               {label}
             </p>
@@ -73,23 +74,35 @@ export function Scene({
                 {title}
               </h2>
             )}
+            {intro && (
+              <p
+                data-reveal
+                className={`mt-8 max-w-[44ch] text-[0.95rem] leading-relaxed md:mt-10 ${light ? 'text-ink/65' : 'text-paper/72'}`}
+              >
+                {intro}
+              </p>
+            )}
           </div>
-          {(intro || aside) && (
-            <div className={`col-span-12 self-end ${aside ? 'lg:col-span-4 lg:col-start-9' : 'lg:col-span-5 lg:col-start-8'}`}>
-              {intro && (
-                <p
-                  data-reveal
-                  className={`max-w-[44ch] text-[0.90rem] leading-relaxed ${light ? 'text-ink/65' : 'text-paper/62'}`}
-                >
-                  {intro}
-                </p>
-              )}
-              {aside}
-            </div>
-          )}
+          {aside && <div className="col-span-12 self-end lg:col-span-4 lg:col-start-9">{aside}</div>}
         </header>
 
-        {children && <div className="mt-12 md:mt-16">{children}</div>}
+        {children && (
+          <div className="relative mt-14 md:mt-24">
+            {/* body copy reads on a near-solid veil; the 3D stays open above it */}
+            {!light && scrim && (
+              <div
+                aria-hidden
+                className={`pointer-events-none absolute -top-10 left-1/2 z-0 w-screen -translate-x-1/2 ${
+                  size === 'tall' ? '-bottom-[18vh] md:-bottom-[26vh]' : '-bottom-[13vh] md:-bottom-[18vh]'
+                }`}
+                style={{
+                  background: 'linear-gradient(180deg, rgba(16,16,16,0) 0, rgba(16,16,16,0.9) 160px)',
+                }}
+              />
+            )}
+            <div className="relative z-10">{children}</div>
+          </div>
+        )}
       </div>
     </section>
   )

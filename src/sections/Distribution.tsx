@@ -23,7 +23,7 @@ export function Distribution() {
             <div className="grid grid-cols-2 gap-2">
               {DISTRIBUTION.routes.map((r) => (
                 <div key={r.name} className="rounded-sm border border-paper/12 p-2.5 text-center">
-                  <span className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/64">{r.name}</span>
+                  <span className="font-mono text-[0.70rem] uppercase tracking-[0.12em] text-paper/64">{r.name}</span>
                 </div>
               ))}
             </div>
@@ -36,7 +36,7 @@ export function Distribution() {
               <div key={r.name} className="bg-obsidian p-5 md:p-6">
                 <div className="flex items-baseline justify-between">
                   <h3 className="font-display text-[1.1rem] tracking-editorial text-paper">{r.name}</h3>
-                  <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/58">
+                  <span className="font-mono text-[0.70rem] uppercase tracking-[0.14em] text-paper/58">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                 </div>

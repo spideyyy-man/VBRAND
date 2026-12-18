@@ -35,7 +35,7 @@ export function Perception() {
                 type="button"
                 aria-pressed={on === o.id}
                 onClick={() => setOn(o.id)}
-                className={`inline-flex min-h-[44px] items-center rounded-full px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime ${
+                className={`inline-flex min-h-[44px] items-center rounded-full px-4 py-2 font-mono text-[0.70rem] uppercase tracking-[0.16em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime ${
                   on === o.id ? 'bg-paper text-obsidian' : 'text-paper/60 hover:text-paper'
                 }`}
               >
@@ -101,7 +101,7 @@ export function Perception() {
 
             <div className="mt-8 flex items-center gap-3">
               <span
-                className="rounded-full px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.16em]"
+                className="rounded-full px-4 py-2 font-mono text-[0.70rem] uppercase tracking-[0.16em]"
                 style={{
                   background: on ? 'var(--lime)' : '#ff4d6d',
                   color: '#101010',
@@ -111,7 +111,7 @@ export function Perception() {
                 Shop the range
               </span>
               <span
-                className="font-mono text-[0.68rem] uppercase tracking-[0.14em]"
+                className="font-mono text-[0.70rem] uppercase tracking-[0.14em]"
                 style={{ color: on ? 'rgba(245,243,239,0.45)' : '#7cf7ff' }}
               >
                 {on ? 'Lot 04 · Ethiopia' : 'ETHIOPIA!!'}
@@ -129,13 +129,13 @@ export function Perception() {
               >
                 <span
                   aria-hidden
-                  className="font-mono text-[0.68rem]"
+                  className="font-mono text-[0.70rem]"
                   style={{ color: on ? 'var(--lime)' : '#ff4d6d' }}
                 >
                   {on ? '+' : '×'}
                 </span>
                 {t}
-                <span className="ml-auto font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/58">
+                <span className="ml-auto font-mono text-[0.70rem] uppercase tracking-[0.12em] text-paper/58">
                   {String(i + 1).padStart(2, '0')}
                 </span>
               </li>

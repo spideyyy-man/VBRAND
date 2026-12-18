@@ -8,7 +8,7 @@ import type { Project } from '../../content/site'
  * Everything is built from type, rules and geometry — no stock imagery.
  */
 
-const mono = 'font-mono text-[0.55rem] uppercase tracking-[0.18em]'
+const mono = 'font-mono text-[0.62rem] uppercase tracking-[0.16em]'
 
 /* ---------------------------------------------------------------- */
 /* NORTHBOUND — a range sheet: 14 SKUs built from one grid           */

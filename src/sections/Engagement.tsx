@@ -39,10 +39,10 @@ export function Engagement() {
                     aria-describedby="funnel-note"
                   >
                     <div className="flex items-baseline justify-between gap-3">
-                      <span className={`font-mono text-[0.68rem] uppercase tracking-[0.14em] transition-colors ${hover === i ? 'text-lime' : 'text-paper/68'}`}>
+                      <span className={`font-mono text-[0.70rem] uppercase tracking-[0.14em] transition-colors ${hover === i ? 'text-lime' : 'text-paper/68'}`}>
                         {s.name}
                       </span>
-                      <span className="font-mono text-[0.68rem] tracking-[0.1em] text-paper/62">{s.share}%</span>
+                      <span className="font-mono text-[0.70rem] tracking-[0.1em] text-paper/62">{s.share}%</span>
                     </div>
                     <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-paper/[0.06]">
                       <div

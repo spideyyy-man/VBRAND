@@ -56,7 +56,7 @@ export function Transformation() {
           <ol className="border-t border-paper/12">
             {OPENING.transformation.steps.map((s, i) => (
               <li key={s.to} className="border-b border-paper/12 py-4">
-                <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-paper/62">
+                <p className="font-mono text-[0.70rem] uppercase tracking-[0.16em] text-paper/62">
                   {s.from}
                 </p>
                 <p className="mt-1 flex items-center gap-2 font-display text-[0.98rem] tracking-editorial text-paper">
@@ -64,7 +64,7 @@ export function Transformation() {
                   {s.to}
                 </p>
                 {i === 2 && (
-                  <p className="mt-3 font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.14em] text-paper/62">
+                  <p className="mt-3 font-mono text-[0.70rem] uppercase leading-relaxed tracking-[0.14em] text-paper/62">
                     each step is cheaper than the last
                   </p>
                 )}

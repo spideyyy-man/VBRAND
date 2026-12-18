@@ -21,7 +21,7 @@ function PackComposition({ after }: { after: boolean }) {
         >
           {after ? 'NORTHBOUND' : 'Northbound Coffee Co.'}
         </span>
-        <span className="font-mono text-[0.68rem] uppercase tracking-[0.12em] opacity-50">
+        <span className="font-mono text-[0.70rem] uppercase tracking-[0.12em] opacity-50">
           {after ? 'Ethiopia · 1,950m' : 'ETHIOPIA!! NEW!!'}
         </span>
       </div>
@@ -68,7 +68,7 @@ function PackComposition({ after }: { after: boolean }) {
 
       <div className="mt-6 flex items-center gap-2">
         <span
-          className="font-mono text-[0.68rem] uppercase tracking-[0.12em]"
+          className="font-mono text-[0.70rem] uppercase tracking-[0.12em]"
           style={{
             background: after ? accent : '#7a3b8f',
             color: '#fff',
@@ -122,7 +122,7 @@ export function BeforeAfter() {
             </div>
 
             <div className="flex items-center gap-3 border-t border-ink/15 bg-paper px-4 py-3">
-              <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink/68">Before</span>
+              <span className="font-mono text-[0.70rem] uppercase tracking-[0.14em] text-ink/68">Before</span>
               <input
                 type="range"
                 min={0}
@@ -132,10 +132,10 @@ export function BeforeAfter() {
                 aria-label="Compare the before and after packaging composition"
                 className="h-11 flex-1 cursor-ew-resize appearance-none bg-transparent accent-[#1F1B16] [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-ink/20 [&::-webkit-slider-thumb]:mt-[-7px] [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-ink"
               />
-              <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink/68">After</span>
+              <span className="font-mono text-[0.70rem] uppercase tracking-[0.14em] text-ink/68">After</span>
             </div>
           </div>
-          <p className="mt-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink/65">
+          <p className="mt-3 font-mono text-[0.70rem] uppercase tracking-[0.14em] text-ink/65">
             {BEFORE_AFTER.note}
           </p>
         </div>
@@ -147,17 +147,17 @@ export function BeforeAfter() {
 
           <div className="mt-8 grid gap-px overflow-hidden rounded-sm bg-ink/15 sm:grid-cols-2">
             <div className="bg-paper p-5">
-              <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink/65">Before</p>
+              <p className="font-mono text-[0.70rem] uppercase tracking-[0.14em] text-ink/65">Before</p>
               <p className="mt-2 text-[0.86rem] leading-relaxed text-ink/70">{p.before}</p>
             </div>
             <div className="bg-paper p-5">
-              <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink/65">After</p>
+              <p className="font-mono text-[0.70rem] uppercase tracking-[0.14em] text-ink/65">After</p>
               <p className="mt-2 text-[0.86rem] leading-relaxed text-ink/70">{p.after}</p>
             </div>
           </div>
 
           <div className="mt-8 border-t border-ink/15 pt-5">
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink/65">
+            <p className="font-mono text-[0.70rem] uppercase tracking-[0.14em] text-ink/65">
               What actually changed
             </p>
             <ul className="mt-3 space-y-2">

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { PROJECTS } from '../content/site'
+import { Film } from './Film'
 
 export function Work({ onOpen }: { onOpen: (id: string) => void }) {
   const [active, setActive] = useState(0)
@@ -20,18 +21,16 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
               Selected work
             </p>
             <h2 id="work-title" data-reveal="mask" className="display-md max-w-[20ch] text-obsidian">
-              Four problems,
-              <br />{' '}
-              four positions.
+              Our Works
             </h2>
           </div>
           <p data-reveal className="max-w-[42ch] text-[0.84rem] leading-relaxed text-ink/65">
             <span className="font-mono uppercase tracking-[0.16em] text-ink/80">
               Concept portfolio.
             </span>{' '}
-            Original speculative directions, written and designed here to show how the work is
-            argued. No client, no brief, no verified result — and no other studio&rsquo;s work
-            presented as ours.
+            Speculative treatments written here to show how we think on film. Footage is licensed
+            stock standing in for the shoot, and lead figures are samples, not verified results —
+            no other studio&rsquo;s work is presented as ours.
           </p>
         </div>
 
@@ -41,14 +40,12 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
             <figure className="lg:sticky lg:top-24">
               <div className="relative aspect-[16/11] w-full overflow-hidden border border-ink/12 sm:aspect-[4/5]">
                 {lead && (
-                  <img
-                    key={lead.src}
-                    src={lead.src}
+                  <Film
+                    key={project.id}
+                    src={`/video/${project.id}.mp4`}
+                    poster={lead.src}
                     alt={lead.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                    style={{ filter: 'saturate(0.92)' }}
+                    className="h-full w-full"
                   />
                 )}
                 <div
@@ -64,7 +61,7 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
                 >
                   <div className="flex items-center gap-3">
                     <span aria-hidden className="block h-[2px] w-6" style={{ backgroundColor: project.palette.accent }} />
-                    <span className="font-mono text-[0.68rem] uppercase tracking-[0.2em] opacity-75">
+                    <span className="font-mono text-[0.70rem] uppercase tracking-[0.2em] opacity-75">
                       {project.kind}
                     </span>
                   </div>
@@ -79,8 +76,8 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
                     <span key={c} className="block h-3 w-3 rounded-full border border-ink/20" style={{ backgroundColor: c }} />
                   ))}
                 </div>
-                <span className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ink/68">
-                  Photo · Unsplash License
+                <span className="font-mono text-[0.70rem] uppercase tracking-[0.16em] text-ink/68">
+                  Footage · Mixkit License
                 </span>
               </div>
             </figure>
@@ -92,6 +89,7 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
               {PROJECTS.map((p, i) => (
                 <li key={p.id} className="border-b border-ink/15">
                   <a
+                    data-cursor="View"
                     href={`#work/${p.id}`}
                     onClick={(e) => {
                       e.preventDefault()
@@ -99,26 +97,26 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
                     }}
                     onMouseEnter={() => setActive(i)}
                     onFocus={() => setActive(i)}
-                    className="group flex items-start gap-4 py-6 sm:gap-6"
+                    className="group flex items-start gap-4 py-4 sm:gap-5"
                   >
-                    <span className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ink/65">
+                    <span className="mt-1 font-mono text-[0.70rem] uppercase tracking-[0.16em] text-ink/65">
                       {String(i + 1).padStart(2, '0')}
                     </span>
 
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <span className="font-display text-[clamp(1.4rem,3vw,2.1rem)] leading-none tracking-tightest text-obsidian transition-opacity duration-300 group-hover:opacity-60">
+                        <span className="font-display text-[clamp(1.2rem,2.2vw,1.6rem)] leading-none tracking-tightest text-obsidian transition-opacity duration-300 group-hover:opacity-60">
                           {p.name}
                         </span>
-                        <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink/65">
+                        <span className="font-mono text-[0.70rem] uppercase tracking-[0.14em] text-ink/65">
                           {p.sector}
                         </span>
                       </span>
-                      <span className="mt-2 block max-w-[44ch] text-[0.90rem] leading-relaxed text-ink/70">
+                      <span className="mt-1.5 block max-w-[44ch] text-[0.86rem] leading-relaxed text-ink/70">
                         {p.thesis}
                       </span>
-                      <span className="mt-3 inline-flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ink/70 transition-colors group-hover:text-obsidian">
-                        Read the concept
+                      <span className="mt-2 inline-flex items-center gap-2 font-mono text-[0.70rem] uppercase tracking-[0.16em] text-ink/70 transition-colors group-hover:text-obsidian">
+                        {p.results.leads} leads · {p.results.channels.slice(0, 2).join(', ')}
                         <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                       </span>
                     </span>
@@ -134,9 +132,8 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
             </ul>
 
             <p className="mt-8 max-w-[46ch] text-[0.84rem] leading-relaxed text-ink/70">
-              Each study shows the objective, the position taken, the system that followed and what
-              was produced. Photography is licensed stock used to stand in for a shoot that would be
-              commissioned on a real engagement.
+              Open any film to see the leads it brought and where it ran. Footage is licensed stock
+              (Mixkit, Unsplash) standing in for a commissioned shoot; lead figures are samples.
             </p>
           </div>
         </div>

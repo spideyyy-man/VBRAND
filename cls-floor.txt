@@ -1,0 +1,22 @@
+﻿/ #0 cw=1431 n=3 1959 0.0002 198x114@621,393>210x114@615,393,162x17@1218,104>171x17@1208,104,100x14@59,161>108x14@60,161,13x13@1134,801>13x13@1139,801,6x6@1218,109>6x6@1208,109 | 2235 0.0106 1319x114@60,331>1319x114@60,331,1319x114@60,445>1319x114@60,445,1319x114@60,558>1319x114@60,558 | 2350 0.0003 648x50@732,783>643x50@728,783,210x114@615,393>210x114@611,393,171x17@1208,104>171x17@1199,104
+/index.html #0 cw=1431 n=3 1163 0.0003 643x50@728,783>648x50@732,783,48x48@691,393>48x48@696,393,100x14@59,161>108x14@60,161,180x1@625,465>180x1@630,465 | 1457 0.0106 1319x114@60,331>1319x114@60,331,1319x114@60,445>1319x114@60,445,1319x114@60,558>1319x114@60,558 | 1516 0.0003 648x50@732,783>643x50@728,783,210x114@615,393>210x114@611,393,171x17@1208,104>171x17@1199,104
+node : node:fs:2425
+At line:1 char:164
++ ... rActionPreference='Continue'; node scripts/cls-floor.mjs 2>&1 | Out-F ...
++                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:fs:2425:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    return binding.writeFileUtf8(
+                   ^
+
+Error: EBUSY: resource busy or locked, open 'D:\spideyy\ui ux\VBRND\cls-floor.txt'
+    at Object.writeFileSync (node:fs:2425:20)
+    at file:///D:/spideyy/ui%20ux/VBRND/scripts/cls-floor.mjs:28:4 {
+  errno: -4082,
+  code: 'EBUSY',
+  syscall: 'open',
+  path: 'D:\\spideyy\\ui ux\\VBRND\\cls-floor.txt'
+}
+
+Node.js v22.18.0

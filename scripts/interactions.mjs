@@ -28,13 +28,13 @@ async function main() {
   log('deepLinkTitle', await page.locator('#case-title').innerText().catch(() => 'none'))
 
   /* 2. prev / next navigation rewrites the hash */
-  await page.locator('nav[aria-label="Other concept studies"] button').nth(1).click()
+  await page.locator('nav[aria-label="Other work"] button').nth(1).click()
   await page.waitForTimeout(500)
   log('nextProject', {
     title: await page.locator('#case-title').innerText(),
     hash: await page.evaluate(() => location.hash),
   })
-  await page.locator('nav[aria-label="Other concept studies"] button').nth(0).click()
+  await page.locator('nav[aria-label="Other work"] button').nth(0).click()
   await page.waitForTimeout(400)
   log('prevProject', await page.locator('#case-title').innerText())
 
@@ -58,20 +58,20 @@ async function main() {
   /* 5. service CTA pre-fills the enquiry form */
   await page.evaluate(() => document.querySelector('#services').scrollIntoView())
   await page.waitForTimeout(700)
-  await page.getByRole('tab', { name: /Brand Strategy/ }).click()
+  await page.getByRole('tab', { name: /Brand Films/ }).click()
   await page.waitForTimeout(500)
-  await page.getByRole('button', { name: /Start with Brand Strategy/i }).click()
+  await page.getByRole('button', { name: /Start with Brand Films/i }).click()
   await page.waitForTimeout(1500)
   log('servicePrefill', await page.inputValue('#field-service').catch(() => 'field missing'))
 
   /* keyboard: arrows move between service tabs */
   await page.evaluate(() => document.querySelector('#services').scrollIntoView())
   await page.waitForTimeout(500)
-  await page.getByRole('tab', { name: /Brand Strategy/ }).focus()
+  await page.getByRole('tab', { name: /Brand Films/ }).focus()
   await page.keyboard.press('ArrowDown')
   await page.waitForTimeout(300)
   const focusedTab = await page.evaluate(() => document.activeElement?.textContent ?? '')
-  log('tabKeyboard', /Creative Direction/.test(focusedTab) ? 'moved to next tab' : focusedTab.slice(0, 30))
+  log('tabKeyboard', /Commercials/.test(focusedTab) ? 'moved to next tab' : focusedTab.slice(0, 30))
 
   /* 6. client validation on the new form */
   await page.getByRole('button', { name: /compose email|send enquiry/i }).click()
@@ -79,8 +79,8 @@ async function main() {
   log('validationErrors', await page.locator('[role="alert"]').count())
   await page.fill('#field-name', 'Alex Mercer')
   await page.fill('#field-email', 'alex@brand.com')
-  await page.selectOption('#field-service', 'Brand Strategy')
-  await page.selectOption('#field-objectives', 'Reposition an existing brand')
+  await page.selectOption('#field-service', 'Brand Films')
+  await page.selectOption('#field-objectives', 'A brand film')
   await page.fill('#field-message', 'We are relaasting the roaster and need a position first.')
   await page.getByRole('button', { name: /compose email|send enquiry/i }).click()
   await page.waitForTimeout(800)

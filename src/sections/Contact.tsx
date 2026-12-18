@@ -184,21 +184,21 @@ export function Contact() {
             <p data-reveal className="label mb-6">
               Start something different
             </p>
-            <h2 id="contact-title" className="display">
+            <h2 id="contact-title" className="display-closing">
               <span data-reveal="mask" className="block">
-                Your brand is already{' '}
+                You get{' '}
               </span>
               <span data-reveal="mask" className="block" style={{ ['--d' as string]: '90ms' }}>
-                telling a story.{' '}
+                three seconds.{' '}
               </span>
-              <span data-reveal="mask" className="block text-paper/68" style={{ ['--d' as string]: '180ms' }}>
-                Make it worth remembering.
+              <span data-reveal="mask" className="block text-paper/82" style={{ ['--d' as string]: '180ms' }}>
+                Make them count.
               </span>
             </h2>
 
             <p data-reveal className="lede mt-8">
-              Tell us what exists, who it is for, and what is not working. We reply within two working
-              days with a point of view — not a deck.
+              Tell us what the film is for, who has to watch it, and where it will play. We reply within
+              two working days with a first idea — not a rate card.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -373,7 +373,7 @@ export function Contact() {
 
                   <div className="sm:col-span-2">
                     <label htmlFor="field-objectives" className="label mb-2 block text-paper/68">
-                      What are you trying to change?
+                      What do you need made?
                     </label>
                     <select
                       id="field-objectives"
@@ -429,7 +429,7 @@ export function Contact() {
                     className={`${fieldCls} resize-none`}
                     value={v.message}
                     onChange={set('message')}
-                    placeholder="Where the brand is now, and where it should be."
+                    placeholder="The audience, the deadline, and any film you wish you had made."
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={errors.message ? 'err-message' : 'msg-help'}
                     maxLength={2000}

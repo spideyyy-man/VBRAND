@@ -1,351 +1,313 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SERVICES } from '../content/site'
 import { PRICING } from '../content/pricing'
 import { requestInquiry } from '../lib/inquiry'
+import { PICKS } from '../three/picks'
+import { lenis } from '../lib/scroll'
+import { LensCut } from './LensCut'
+import { SCENES, ServiceScene } from './ServiceScenes'
+import { Typed } from './Typed'
 
-/* Every service gets a visual. Photography where the work is visible in it,
-   a built composition where a photograph would be decorative. */
-const IMAGERY: Record<string, { src: string; alt: string }> = {
-  'personal-branding': { src: '/img/portrait-exec.webp', alt: 'Studio portrait of a man in a dark shirt' },
-  'brand-strategy': { src: '/img/team.webp', alt: 'Two people reviewing printed work at a table' },
-  'creative-direction': { src: '/img/magazine.webp', alt: 'An open magazine spread on a table' },
-  'content-production': { src: '/img/film-set.webp', alt: 'Film crew working on a soundstage under lighting rigs' },
-  'social-media': { src: '/img/stage-silhouette.webp', alt: 'Silhouettes of an audience facing a lit stage' },
-  'digital-presence': { src: '/img/device-desk.webp', alt: 'Laptop open on a dark desk' },
-  campaigns: { src: '/img/billboard.webp', alt: 'A passer-by walking beneath a large street poster' },
-}
-
-/* The problem each service answers, and what the client ends up with. */
-const SPEC: Record<string, { problem: string; outcome: string }> = {
-  'personal-branding': {
-    problem: 'The company is known; the person behind it is not.',
-    outcome: 'A claim, the proof behind it, and a presence that survives a busy quarter.',
+/* What the client ends up with, per service. */
+const SPEC: Record<string, { outcome: string }> = {
+  'brand-film': {
+    outcome: 'One film that tells it for you — on the site, in the pitch, on stage.',
   },
-  'brand-strategy': {
-    problem: 'Good product, vague story, and a team that cannot agree what the brand is for.',
-    outcome: 'One position, argued and written down — so later decisions get cheaper.',
+  commercials: {
+    outcome: 'A spot with one idea, cut to work from 60 seconds down to 6.',
   },
-  'creative-direction': {
-    problem: 'Output from five different companies, briefed by whoever is free.',
-    outcome: 'A direction a second person can apply without asking.',
+  social: {
+    outcome: 'A format system and a monthly batch that holds attention past the hook.',
   },
-  'content-production': {
-    problem: 'A strategy with nothing in the folder, and a launch needing forty assets.',
-    outcome: 'A library that feeds the calendar, not one hero image.',
+  documentary: {
+    outcome: 'Credible stories, told by the people who lived them.',
   },
-  'social-media': {
-    problem: 'Posts in bursts, silence for a month, no next step for the audience.',
-    outcome: 'A cadence and a system that does not depend on someone remembering.',
+  product: {
+    outcome: 'A film that answers the buyer’s first question in ten seconds.',
   },
-  'digital-presence': {
-    problem: 'A site that undersells a strong business, and a claim it cannot prove.',
-    outcome: 'A surface where the first screen answers the buyer’s first question.',
+  motion: {
+    outcome: 'A motion system the next editor can apply without asking.',
   },
-  campaigns: {
-    problem: 'Paid media technically running, creatively flat, nothing remembered.',
-    outcome: 'One idea built to travel, with the measurement agreed before launch.',
+  post: {
+    outcome: 'Edited, graded and mixed to a standard that reads as expensive.',
   },
-  growth: {
-    problem: 'Everything justified on last-click, nothing building recognition.',
-    outcome: 'A defensible split between building memory and capturing demand.',
+  retainer: {
+    outcome: 'A standing crew producing to a calendar — video as a habit, not an event.',
   },
 }
 
 /**
- * Eight services, one at a time.
+ * Eight services, one at a time — told like the premise and the position.
  *
- * Eight identical stacked sections would be the thing this rebuild is trying to
- * kill, so the index is a list and the spec lives in one panel that changes as
- * you move — a real tablist, keyboard operable.
+ * We come in through the same lens cut, then the section pins: heading on
+ * top, the eight crafts on the left lighting up in turn as you scroll, and on
+ * the right one stage that wipes from one motion piece to the next with what each craft
+ * answers. The list is still a real tablist: picking a craft scrolls to it.
  */
+const N = SERVICES.length
+/* one colour per band, taken from the dusk grade the site already uses: tungsten, dusk rose, blue hour */
+const HUES = ['#ff9a52', '#d0637f', '#5b84d6']
+const LEAD = 0.1
+
 export function Services() {
-  const [activeId, setActiveId] = useState(SERVICES[0].id)
+  const track = useRef<HTMLDivElement>(null)
+  const pin = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
-  const active = SERVICES.find((s) => s.id === activeId) ?? SERVICES[0]
-  const image = IMAGERY[active.id]
+  const slot = useRef<HTMLDivElement>(null)
+  const [idx, setIdx] = useState(0)
+  const [hot, setHot] = useState<number | null>(null)
+  const active = SERVICES[idx]
+
+  useEffect(() => {
+    const tr = track.current
+    const pn = pin.current
+    if (!tr || !pn) return
+    let raf = 0, cur = -1
+    const tick = () => {
+      const r = tr.getBoundingClientRect()
+      const vh = innerHeight
+      if (r.bottom > -vh && r.top < vh * 2) {
+        // the first tenth of the pin belongs to the iris opening, so craft 01 gets a full stretch after it
+        const t = Math.min(0.9999, Math.max(0, (-r.top / Math.max(1, r.height - vh) - LEAD) / (1 - LEAD)))
+        const k = Math.floor(t * N)
+        if (k !== cur) {
+          cur = k
+          setIdx(k)
+          // the lime crown on the 3D register follows the craft on screen
+          PICKS.services = k
+        }
+        pn.style.setProperty('--bp', (t * N - k).toFixed(3))
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [])
+
+  /* the full-bleed motion is framed by the grid slot it replaced, so it stays level with the list */
+  useEffect(() => {
+    const sl = slot.current
+    const pn = pin.current
+    if (!sl || !pn) return
+    const fit = () => {
+      const a = sl.getBoundingClientRect()
+      const b = pn.getBoundingClientRect()
+      pn.style.setProperty('--sl', `${a.left}px`)
+      pn.style.setProperty('--st', `${a.top - b.top}px`)
+      pn.style.setProperty('--sh', `${a.height}px`)
+    }
+    const ro = new ResizeObserver(fit)
+    ro.observe(sl)
+    fit()
+    return () => ro.disconnect()
+  }, [])
+
+  /* picking a craft scrolls to the middle of its stretch of the pin */
+  const goTo = (k: number) => {
+    const tr = track.current
+    if (!tr) return
+    const y = tr.getBoundingClientRect().top + scrollY + (LEAD + ((k + 0.5) / N) * (1 - LEAD)) * (tr.offsetHeight - innerHeight)
+    if (lenis) lenis.scrollTo(y, { duration: 1.1 })
+    else window.scrollTo({ top: y, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    const i = SERVICES.findIndex((s) => s.id === activeId)
+    // step from the tab that has focus, which can differ from the one scrolled to
+    const tabs = Array.from(listRef.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? [])
+    const from = tabs.indexOf(document.activeElement as HTMLButtonElement)
+    const i = from >= 0 ? from : idx
     let next = i
-    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % SERVICES.length
-    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + SERVICES.length) % SERVICES.length
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % N
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + N) % N
     else if (e.key === 'Home') next = 0
-    else if (e.key === 'End') next = SERVICES.length - 1
+    else if (e.key === 'End') next = N - 1
     else return
     e.preventDefault()
-    setActiveId(SERVICES[next].id)
-    const btns = listRef.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
-    btns?.[next]?.focus()
+    goTo(next)
+    tabs[next]?.focus()
   }
 
   return (
-    <section
-      data-act="services"
-      id="services"
-      aria-labelledby="services-title"
-      className="relative border-t border-paper/10 py-[10vh] md:py-[14vh]"
-    >
-      <div className="shell">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p data-reveal className="label mb-6">
-              Services
-            </p>
-            <h2 id="services-title" data-reveal="mask" className="display-md max-w-[24ch]">
-              Eight ways to become the obvious choice.
-            </h2>
-          </div>
-          <p data-reveal className="max-w-[34ch] text-[0.88rem] leading-relaxed text-paper/62">
-            Most projects use two or three of these, not all eight. Select one to see what it actually
-            involves.
-          </p>
-        </div>
+    // pulled up a screen so it lies over the end of the position: the lens shuts there, opens here
+    <section data-act="services" data-pinned aria-labelledby="services-title" className="relative z-10 -mt-[100svh]">
+      {/* nav jumps land once the iris is open; also what the nav watches for "you are here" */}
+      <span id="services" aria-hidden className="pointer-events-none absolute bottom-0 left-0 top-[50svh] w-px" />
+      <LensCut track={track} pin={pin} prev=".pframe-pin" />
 
-        <div className="mt-14 grid grid-cols-12 gap-x-6 gap-y-10 lg:gap-x-10">
-          {/* index */}
-          <div className="col-span-12 lg:col-span-5">
-            <div
-              ref={listRef}
-              role="tablist"
-              aria-orientation="vertical"
-              aria-label="Services"
-              onKeyDown={onKeyDown}
-              className="border-t border-paper/12"
-            >
-              {SERVICES.map((s) => {
-                const on = s.id === activeId
-                return (
-                  <button
-                    key={s.id}
-                    role="tab"
-                    id={`tab-${s.id}`}
-                    aria-selected={on}
-                    aria-controls={`panel-${s.id}`}
-                    tabIndex={on ? 0 : -1}
-                    onClick={() => setActiveId(s.id)}
-                    className={`group flex w-full items-baseline gap-4 border-b border-paper/12 py-4 text-left transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime ${
-                      on ? 'text-paper' : 'text-paper/62 hover:text-paper/90'
-                    }`}
-                  >
-                    <span className={`label shrink-0 transition-colors ${on ? 'text-lime' : 'text-paper/64'}`}>{s.n}</span>
-                    <span className="font-display text-[clamp(1.05rem,1.7vw,1.45rem)] tracking-editorial">{s.name}</span>
-                    <span
-                      aria-hidden
-                      className={`ml-auto block h-px shrink-0 bg-lime transition-all duration-500 ${on ? 'w-8 opacity-100' : 'w-0 opacity-0'}`}
-                    />
-                  </button>
-                )
-              })}
-            </div>
-          </div>
+      <div ref={track} className="relative h-[520svh]">
+        <div ref={pin} data-i={idx} className="svc-pin shell sticky top-0 isolate flex h-[100svh] flex-col pb-[5vh] pt-[7vh] opacity-0">
+          <div aria-hidden className="pin-scrim pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2" />
 
-          {/* spec */}
-          <div className="col-span-12 lg:col-span-7 lg:pl-4">
-            <div
-              role="tabpanel"
-              id={`panel-${active.id}`}
-              aria-labelledby={`tab-${active.id}`}
-              tabIndex={0}
-              className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime"
-            >
-              <p className="font-display text-[clamp(1.4rem,3vw,2.2rem)] leading-[1.15] tracking-editorial text-paper">
-                {active.thesis}
-              </p>
-
-              {image ? (
-                <figure data-reveal className="mt-8 overflow-hidden rounded-sm border border-paper/10">
-                  <img
-                    src={image.src}
-                    alt={image.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-[230px] w-full object-cover md:h-[300px]"
-                  />
-                </figure>
-              ) : (
-                /* growth: the loop, built rather than photographed */
-                <div data-reveal className="mt-8 overflow-hidden rounded-sm border border-paper/10 bg-[#0e0e0e] p-5">
-                  <p className="label mb-4 text-paper/68">The loop</p>
-                  <div className="flex flex-wrap items-center gap-2">
-                    {['Position', 'System', 'Content', 'Distribution', 'Measurement'].map((n, i, a) => (
-                      <span key={n} className="flex items-center gap-2">
-                        <span className="rounded-full border border-paper/25 px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/75">
-                          {n}
-                        </span>
-                        <span aria-hidden className="text-[0.68rem] text-lime">{i === a.length - 1 ? '↺' : '→'}</span>
-                      </span>
-                    ))}
-                  </div>
-                  <p className="mt-4 text-[0.84rem] leading-relaxed text-paper/65">
-                    Recognition makes the next acquisition cheaper. Capture converts the people already looking.
-                  </p>
-                </div>
-              )}
-
-              <div className="mt-7 grid gap-5 sm:grid-cols-2">
-                <div className="border-l border-paper/20 pl-4">
-                  <p className="label mb-1.5 text-paper/68">The problem</p>
-                  <p className="text-[0.86rem] leading-relaxed text-paper/72">{SPEC[active.id]?.problem}</p>
-                </div>
-                <div className="border-l border-lime pl-4">
-                  <p className="label mb-1.5 text-lime">What you end up with</p>
-                  <p className="text-[0.86rem] leading-relaxed text-paper/72">{SPEC[active.id]?.outcome}</p>
-                </div>
-              </div>
-
-              <p className="mt-7 max-w-[52ch] text-[0.95rem] leading-relaxed text-paper/78">{active.what}</p>
-
-              <div className="mt-10 grid gap-8 sm:grid-cols-2">
-                <div>
-                  <h3 className="label mb-4 text-paper/68">Who it is for</h3>
-                  <ul className="space-y-3">
-                    {active.who.map((w) => (
-                      <li key={w} className="flex gap-3 text-[0.86rem] leading-relaxed text-paper/70">
-                        <span aria-hidden className="mt-[7px] block h-[3px] w-[3px] shrink-0 rounded-full bg-lime" />
-                        {w}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="label mb-4 text-paper/68">What you get</h3>
-                  <ul className="space-y-2">
-                    {active.delivers.map((d) => (
-                      <li key={d} className="border-b border-paper/10 pb-2 text-[0.86rem] leading-relaxed text-paper/70">
-                        {d}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="mt-10">
-                <h3 className="label mb-4 text-paper/68">How it runs</h3>
-                <ol className="grid gap-px overflow-hidden rounded-sm bg-paper/10 sm:grid-cols-3">
-                  {active.process.map((p, i) => (
-                    <li key={p.step} className="bg-obsidian p-5">
-                      <span className="label text-lime">{String(i + 1).padStart(2, '0')}</span>
-                      <p className="mt-2 font-display text-[0.98rem] tracking-editorial text-paper">{p.step}</p>
-                      <p className="mt-1.5 text-[0.86rem] leading-relaxed text-paper/58">{p.detail}</p>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => requestInquiry({ service: active.name })}
-                className="mt-8 inline-flex items-center gap-3 rounded-full border border-paper/25 px-5 py-3 font-mono text-[0.70rem] uppercase tracking-[0.16em] text-paper transition-colors duration-300 hover:border-lime hover:text-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime"
+          {/* no card: one motion piece per craft is the page itself, wiped in and scrubbed by the scroll */}
+          <div className="svc-stage pointer-events-none absolute inset-y-0 left-1/2 -z-[5] w-screen -translate-x-1/2 overflow-hidden">
+            {/* each craft lights the room in its own shot's colour */}
+            {SERVICES.map((s, i) => (
+              <div key={s.id} aria-hidden data-s={i === idx ? 'on' : ''} className="svc-bg" style={{ backgroundImage: `url(${SCENES[s.id].poster})` }} />
+            ))}
+            {SERVICES.map((s, i) => (
+              <div
+                key={s.id}
+                role="img"
+                aria-label={SCENES[s.id].label}
+                aria-hidden={i !== idx}
+                data-s={i === idx ? 'on' : i < idx ? 'past' : ''}
+                className="svc-scene"
               >
-                Start with {active.name}
-                <span aria-hidden>→</span>
-              </button>
+                <ServiceScene id={s.id} on={i === idx} />
+              </div>
+            ))}
+            <span aria-hidden className="svc-prog" />
+          </div>
+
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+            <div>
+              <p className="label mb-2 text-paper/80">Services</p>
+              <h2 id="services-title" className="display-sm max-w-[24ch]">
+                Eight crafts. One small crew.
+              </h2>
             </div>
           </div>
-        </div>
 
+          {/* words on the left (the craft on screen big, the other seven quiet); the shot owns everything to the right */}
+          <div className="mt-[3vh] grid min-h-0 w-full flex-1 grid-cols-12 gap-y-3 lg:gap-x-10">
+            <div className="order-2 col-span-12 flex min-h-0 min-w-0 flex-col lg:order-none lg:col-span-4 lg:justify-center">
+              <div
+                ref={listRef}
+                role="tablist"
+                aria-orientation="vertical"
+                aria-label="Services"
+                onKeyDown={onKeyDown}
+                className="hidden flex-col lg:flex"
+              >
+                {SERVICES.map((s, i) => {
+                  const on = i === idx
+                  return (
+                    <button
+                      key={s.id}
+                      role="tab"
+                      id={`tab-${s.id}`}
+                      aria-selected={on}
+                      aria-controls="services-panel"
+                      tabIndex={on ? 0 : -1}
+                      onClick={() => goTo(i)}
+                      data-s={on ? 'on' : i < idx ? 'past' : ''}
+                      className="svc-tab relative flex w-full items-center gap-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
+                    >
+                      <span className="svc-n label shrink-0">{s.n}</span>
+                      <span className="svc-name font-display tracking-editorial">{s.name}</span>
+                      <span aria-hidden className="svc-bar" />
+                    </button>
+                  )
+                })}
+              </div>
+
+              {/* phones: a reel of eight, the craft on screen named */}
+              <div className="lg:hidden">
+                <div aria-hidden className="flex gap-1">
+                  {SERVICES.map((s, i) => (
+                    <span key={s.id} data-s={i === idx ? 'on' : i < idx ? 'past' : ''} className="svc-seg h-1 flex-1 rounded-full" />
+                  ))}
+                </div>
+                <p className="mt-2 flex items-baseline justify-between">
+                  <span className="font-display text-[1.05rem] tracking-editorial text-paper">{active.name}</span>
+                  <span className="label tabular-nums text-paper/60">
+                    {active.n} / {String(N).padStart(2, '0')}
+                  </span>
+                </p>
+              </div>
+
+              {/* the words: what this craft answers */}
+              <div role="tabpanel" id="services-panel" aria-labelledby={`tab-${active.id}`} key={active.id} className="svc-panel flex flex-col items-start gap-[2vh] pt-[4vh]">
+                <p className="font-display text-[clamp(1.05rem,1.45vw,1.35rem)] leading-[1.25] tracking-editorial text-paper">{active.thesis}</p>
+                <p className="max-w-[40ch] border-l border-paper/30 pl-3 text-[0.86rem] leading-relaxed text-paper/74">{SPEC[active.id]?.outcome}</p>
+                <button
+                  type="button"
+                  onClick={() => requestInquiry({ service: active.name })}
+                  className="inline-flex min-h-11 items-center gap-3 rounded-full border border-paper/25 px-5 py-2.5 text-left font-mono text-[0.70rem] uppercase tracking-[0.16em] text-paper transition-colors duration-300 hover:border-paper hover:bg-paper hover:text-obsidian focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
+                >
+                  Start with {active.name}
+                  <span aria-hidden>→</span>
+                </button>
+              </div>
+            </div>
+
+            {/* keeps the stage's place in the grid; the motion itself plays full-bleed behind the page */}
+            <div ref={slot} aria-hidden className="order-1 col-span-12 min-h-[28vh] lg:order-none lg:col-span-8 lg:min-h-0" />
+          </div>
+        </div>
+      </div>
+
+      <div className="shell pb-[10vh] md:pb-[14vh]">
         {/* What it costs — market benchmarks, then our own bands */}
-        <div className="mt-24 border-t border-paper/10 pt-10">
+        {/* Opaque full-bleed band: the services stage holds until the section ends, so tables need a solid ground. */}
+        <div
+          className="relative z-10 mt-24 border-t border-paper/10 bg-[#101010] pb-10 pt-10"
+          style={{ boxShadow: '0 0 0 100vmax #101010', clipPath: 'inset(0 -100vmax)' }}
+        >
           <div className="grid grid-cols-12 gap-x-6 gap-y-6">
             <div className="col-span-12 lg:col-span-6">
-              <h3 className="display-sm max-w-[18ch]">What it costs.</h3>
+              <h3 className="display-sm max-w-[18ch]">
+                <Typed text="What it costs." speed={85} />
+              </h3>
             </div>
             <div className="col-span-12 lg:col-span-5 lg:col-start-8">
               <p className="max-w-[42ch] text-[0.86rem] leading-relaxed text-paper/62">{PRICING.note}</p>
             </div>
           </div>
 
-          <p className="mt-6 border-l border-lime/50 pl-4 font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.1em] text-paper/62">
-            {PRICING.placeholder}
+          <p className="mt-6 border-l border-paper/25 pl-4 font-mono text-[0.70rem] uppercase leading-relaxed tracking-[0.1em] text-paper/62">
+            <Typed text={PRICING.placeholder} speed={18} delay={900} />
           </p>
 
-          <div className="mt-8 grid gap-px overflow-hidden rounded-sm bg-paper/10 md:grid-cols-3">
-            {PRICING.bands.map((b) => (
-              <div
-                key={b.name}
-                className={`flex flex-col justify-between p-6 md:p-7 ${
-                  b.featured ? 'bg-[#151515]' : 'bg-obsidian'
-                }`}
-              >
-                <div>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <p className="font-display text-[1.2rem] tracking-editorial text-paper">{b.name}</p>
-                    <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-lime">{b.length}</p>
+          {/* the room takes the colour of the band you're looking at; that band comes forward, the others fall back */}
+          <div className="price-wrap mt-12" data-hot={hot ?? ''} onMouseLeave={() => setHot(null)}>
+            <div aria-hidden className="price-aura">
+              {PRICING.bands.map((b, bi) => (
+                <span key={b.name} style={{ ['--hue' as string]: HUES[bi % HUES.length], ['--x' as string]: `${(bi * 2 + 1) * (100 / 6)}%` }} data-on={hot === bi ? '1' : ''} />
+              ))}
+            </div>
+            <div className="relative grid gap-12 md:grid-cols-3 md:gap-10">
+              {PRICING.bands.map((b, bi) => (
+                <article
+                  key={b.name}
+                  data-reveal
+                  data-on={hot === bi ? '1' : ''}
+                  onMouseEnter={() => setHot(bi)}
+                  className="price-card flex flex-col"
+                  style={{ ['--hue' as string]: HUES[bi % HUES.length] }}
+                >
+                  <div className="price-rule" />
+                  <div className="mt-5 flex items-baseline justify-between gap-3">
+                    <h4 className="font-display text-[1.35rem] tracking-editorial text-paper">{b.name}</h4>
+                    <p className="price-len font-mono text-[0.70rem] uppercase tracking-[0.16em]">{b.length}</p>
                   </div>
-                  <p className="mt-4 font-display text-[clamp(1.6rem,3vw,2.2rem)] leading-none tracking-tightest text-paper">
-                    {b.from}
-                    <span className="ml-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/62">
-                      {b.from.includes('/') ? '' : 'from'}
+                  <p className="mt-6 flex items-baseline gap-3">
+                    <span className="price-num font-display leading-none text-paper">
+                      <Typed text={b.from} speed={90} delay={300 + bi * 350} />
                     </span>
+                    {!b.from.includes('/') && <span className="font-mono text-[0.70rem] uppercase tracking-[0.16em] text-paper/55">from</span>}
                   </p>
-                  <p className="mt-4 text-[0.84rem] leading-relaxed text-paper/60">{b.body}</p>
-
-                  <dl className="mt-4 space-y-2 border-t border-paper/10 pt-3">
+                  <p className="mt-6 max-w-[34ch] text-[0.95rem] leading-relaxed text-paper/74">{b.body}</p>
+                  <dl className="mt-7 space-y-4">
                     <div>
-                      <dt className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/62">Ideal for</dt>
-                      <dd className="mt-0.5 text-[0.84rem] leading-relaxed text-paper/72">{b.ideal}</dd>
+                      <dt className="label text-paper/55">Ideal for</dt>
+                      <dd className="mt-1 text-[0.9rem] leading-relaxed text-paper/82">{b.ideal}</dd>
                     </div>
                     <div>
-                      <dt className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-lime">You end up with</dt>
-                      <dd className="mt-0.5 text-[0.84rem] leading-relaxed text-paper/72">{b.outcome}</dd>
+                      <dt className="label price-len">You end up with</dt>
+                      <dd className="mt-1 text-[0.9rem] leading-relaxed text-paper/82">{b.outcome}</dd>
                     </div>
                   </dl>
-                </div>
-                <ul className="mt-6 space-y-1.5 border-t border-paper/10 pt-4">
-                  {b.includes.map((i) => (
-                    <li key={i} className="flex items-baseline gap-2 text-[0.84rem] leading-relaxed text-paper/62">
-                      <span aria-hidden className="text-lime">+</span>
-                      {i}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-14 border-t border-paper/10 pt-8">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <p className="label text-paper/62">Not our prices — the market we sit in</p>
-              <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/62">
-                Third-party benchmarks · cited
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-6 grid grid-cols-12 gap-x-6 gap-y-6">
-            <div className="col-span-12 lg:col-span-5">
-              <p className="label mb-4 text-paper/62">Published market ranges</p>
-              <ul className="border-t border-paper/12">
-                {PRICING.market.map((m) => (
-                  <li key={m.label} className="flex items-baseline justify-between gap-4 border-b border-paper/12 py-3">
-                    <span className="text-[0.82rem] text-paper/65">{m.label}</span>
-                    <span className="flex items-baseline gap-3">
-                      <span className="font-mono text-[0.68rem] tracking-[0.06em] text-paper/85">{m.range}</span>
-                      <a
-                        href={m.href}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        className="inline-flex min-h-[44px] items-center px-1 font-mono text-[0.68rem] uppercase leading-none tracking-[0.1em] text-paper/62 underline decoration-paper/25 underline-offset-2 hover:text-lime"
-                      >
-                        {m.source}
-                      </a>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-              <p className="label mb-4 text-paper/62">What moves the number</p>
-              <dl className="border-t border-paper/12">
-                {PRICING.drivers.map(([k, v]) => (
-                  <div key={k} className="grid grid-cols-3 gap-4 border-b border-paper/12 py-3">
-                    <dt className="text-[0.86rem] text-paper/85">{k}</dt>
-                    <dd className="col-span-2 text-[0.84rem] leading-relaxed text-paper/58">{v}</dd>
-                  </div>
-                ))}
-              </dl>
+                  <ul className="mt-7 space-y-2">
+                    {b.includes.map((i) => (
+                      <li key={i} className="flex items-baseline gap-3 text-[0.88rem] leading-relaxed text-paper/68">
+                        <span aria-hidden className="price-dot" />
+                        {i}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
             </div>
           </div>
         </div>

@@ -58,7 +58,7 @@ export function Audience() {
               )
             })}
           </div>
-          <p className="mt-4 font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.12em] text-paper/62">
+          <p className="mt-4 font-mono text-[0.70rem] uppercase leading-relaxed tracking-[0.12em] text-paper/62">
             {AUDIENCE.note}
           </p>
         </div>
@@ -70,7 +70,7 @@ export function Audience() {
               <p className="mt-2 max-w-[52ch] font-display text-[clamp(1.05rem,1.7vw,1.35rem)] leading-snug tracking-editorial text-paper">
                 {p.situation}
               </p>
-              <p className="mt-3 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/62">
+              <p className="mt-3 font-mono text-[0.70rem] uppercase tracking-[0.12em] text-paper/62">
                 Trigger · {p.trigger}
               </p>
             </div>

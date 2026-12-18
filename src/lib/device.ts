@@ -38,21 +38,21 @@ export function getTier(): Tier {
 
 export const PERF = {
   low: {
-    dpr: [1, 1.35] as [number, number],
+    dpr: [1, 1.5] as [number, number],
     dust: 520,
     dustLime: 26,
     networkNodes: 24,
     screens: 5,
-    envResolution: 48,
+    envResolution: 128,
     fogFar: 120,
   },
   high: {
-    dpr: [1, 1.9] as [number, number],
+    dpr: [1, 2] as [number, number],
     dust: 1500,
     dustLime: 60,
     networkNodes: 44,
     screens: 7,
-    envResolution: 96,
+    envResolution: 256,
     fogFar: 150,
   },
 } as const

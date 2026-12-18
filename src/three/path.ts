@@ -22,7 +22,8 @@ type Key = {
 }
 
 /**
- * One continuous camera journey — 26 keys, one per scene, in DOM order.
+ * The full 26-key route the world was authored against. Stages keep their
+ * framing relative to these keys; KEEP picks the scenes the page still has.
  *
  * The route is a tour rather than a corridor: it moves through the opening,
  * loops back through the identity and strategy cluster, works outward through
@@ -30,9 +31,9 @@ type Key = {
  * (work, before/after) sit inside the light DOM sections where the canvas is
  * faded out, which is where the camera relocates back to the studio side.
  */
-export const CAM_KEYS: Key[] = [
-  /* 0  the mark                 */ { pos: [3.4, 0.9, 21.5], tgt: [-2.8, 0.2, 0], fov: 34 },
-  /* 1  through the counter      */ { pos: [0, -4.4, -10], tgt: [0, 0.2, -30], fov: 56 },
+const ALL_KEYS: Key[] = [
+  /* 0  the camera, facing you   */ { pos: [0, 0, 34], tgt: [0, 0, 0], fov: 30 },
+  /* 1  at the glass             */ { pos: [0, 0, 5.4], tgt: [0, 0, -30], fov: 52 }, // just ahead of the front element (z 4.5)
   /* 2  the crowded category     */ { pos: [7, 2.2, -16], tgt: [-2, 1.4, -26], fov: 46 },
   /* 3  the turn                 */ { pos: [0, 2.0, -26], tgt: [0, 1.6, -38], fov: 44 },
   /* 4  position — monoliths     */ { pos: [10, 4.5, -30], tgt: [-1, 3.0, -38], fov: 50 },
@@ -55,9 +56,15 @@ export const CAM_KEYS: Key[] = [
   /* 21 ecosystem                */ { pos: [0, 3.0, -150], tgt: [0, 2.2, -140], fov: 40 },
   /* 22 work (canvas hidden)     */ { pos: [16, 3.5, -22], tgt: [0, 1, 2], fov: 44 },
   /* 23 before/after (hidden)    */ { pos: [16, 3.5, -20], tgt: [0, 1, 2], fov: 44 },
-  /* 24 studio                   */ { pos: [13, 3.0, -14], tgt: [0, 1, 2], fov: 44 },
+  /* 24 studio                   */ { pos: [13, 3.0, -14], tgt: [4.3, 1, 5.5], fov: 44 }, // mark sits right of the copy
   /* 25 closing frame            */ { pos: [0, 0.7, 16], tgt: [0, 0.3, 0], fov: 40 },
 ]
+
+/** Original key per DOM act, in DOM order: hero, enter, premise, position, services, craft, formats, work, studio, closing. */
+const KEEP = [0, 1, 2, 4, 9, 14, 15, 22, 24, 25]
+
+/** One continuous camera journey — one key per scene still on the page. */
+export const CAM_KEYS: Key[] = KEEP.map((i) => ALL_KEYS[i])
 
 const V = (a: [number, number, number]) => new THREE.Vector3(a[0], a[1], a[2])
 

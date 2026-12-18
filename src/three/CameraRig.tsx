@@ -28,8 +28,9 @@ export function CameraRig() {
      * keeps the camera from lagging behind the content on a quick scroll and
      * from feeling twitchy on a gentle one.
      */
-    const speed = Math.min(3.2, Math.abs(S.vel) * 46)
-    const k = W.reduce ? 1 : 1 - Math.exp(-delta * (2.7 + speed))
+    // Lenis already eases the scroll; this only rounds off the travel, so it stays tight to the copy.
+    const speed = Math.min(4, Math.abs(S.vel) * 46)
+    const k = W.reduce ? 1 : 1 - Math.exp(-delta * (7 + speed))
     fRef.current += (goal - fRef.current) * k
     const f = THREE.MathUtils.clamp(fRef.current, 0, fMax)
     W.f = f
@@ -41,7 +42,9 @@ export function CameraRig() {
     if (!W.reduce) {
       // Gentle pointer parallax, strongest on the opening frame.
       const near = 1 - THREE.MathUtils.smoothstep(f, 0, 1.6)
-      const amt = 0.42 * near + 0.12
+      // held steady on the lens axis through the dive
+      const lens = THREE.MathUtils.smoothstep(f, 0.45, 0.95) * (1 - THREE.MathUtils.smoothstep(f, 1.15, 1.5))
+      const amt = (0.42 * near + 0.12) * (1 - lens)
       pos.x += W.px * amt
       pos.y += -W.py * amt * 0.7
     }

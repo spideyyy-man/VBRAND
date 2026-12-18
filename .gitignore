@@ -6,3 +6,6 @@ dist/
 .DS_Store
 shots/
 .dev.log
+
+# 4K/8K source masters (large, not shipped)
+media-masters/

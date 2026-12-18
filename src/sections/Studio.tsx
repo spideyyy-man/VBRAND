@@ -1,4 +1,4 @@
-import { COLLABORATION, PROCESS_STEPS, STUDIO_PHILOSOPHY } from '../content/narrative'
+import { COLLABORATION, STUDIO_PHILOSOPHY } from '../content/narrative'
 import { ENGAGEMENTS, STUDIO } from '../content/site'
 
 export function Studio() {
@@ -26,7 +26,8 @@ export function Studio() {
             </p>
           </div>
 
-          <div className="col-span-12 lg:col-span-5 lg:col-start-8">
+          {/* stacked under the claim so the mark owns the right of the frame */}
+          <div className="col-span-12 max-w-[60ch] lg:col-span-6 lg:col-start-1">
             <p data-reveal className="text-[0.92rem] leading-relaxed text-paper/72">
               {STUDIO.body}
             </p>
@@ -43,45 +44,11 @@ export function Studio() {
               </ul>
             </div>
 
-            <p className="mt-6 border-t border-paper/10 pt-4 font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.12em] text-paper/58">
+            <p className="mt-6 border-t border-paper/10 pt-4 font-mono text-[0.70rem] uppercase leading-relaxed tracking-[0.12em] text-paper/58">
               No team page, no office photographs, no founding myth. Collaborators are named in the
               proposal, not on a website.
             </p>
           </div>
-        </div>
-
-        {/* the process — six stages, each with an artefact */}
-        <div className="mt-20">
-          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-paper/10 pb-4">
-            <p data-reveal className="label">
-              How the work runs
-            </p>
-            <p data-reveal className="label text-paper/64">
-              Every stage ends in something you own
-            </p>
-          </div>
-
-          <ol className="grid gap-px overflow-hidden rounded-sm bg-paper/10 sm:grid-cols-2 xl:grid-cols-3">
-            {PROCESS_STEPS.map((s, i) => (
-              <li
-                key={s.n}
-                data-reveal
-                className="group bg-obsidian p-6 transition-colors duration-500 hover:bg-[#151515]"
-                style={{ ['--d' as string]: `${i * 55}ms` }}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="label text-lime">{s.n}</span>
-                  <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/58">
-                    {s.out}
-                  </span>
-                </div>
-                <h3 className="mt-4 font-display text-[1.15rem] uppercase tracking-[0.02em] text-paper">
-                  {s.name}
-                </h3>
-                <p className="mt-2 text-[0.84rem] leading-relaxed text-paper/58">{s.body}</p>
-              </li>
-            ))}
-          </ol>
         </div>
 
         {/* collaboration */}
@@ -111,7 +78,7 @@ export function Studio() {
                 <div key={e.name} className="bg-obsidian px-4 py-5">
                   <div className="flex items-baseline justify-between gap-2">
                     <p className="font-display text-[1.05rem] tracking-editorial text-paper">{e.name}</p>
-                    <p className="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-lime">{e.length}</p>
+                    <p className="font-mono text-[0.70rem] uppercase tracking-[0.1em] text-lime">{e.length}</p>
                   </div>
                   <p className="mt-2 text-[0.84rem] leading-relaxed text-paper/68">{e.body}</p>
                 </div>

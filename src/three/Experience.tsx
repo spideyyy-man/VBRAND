@@ -6,16 +6,7 @@ import { CameraRig } from './CameraRig'
 import { Atmosphere } from './Atmosphere'
 import { SignatureA } from './SignatureA'
 import { Dust } from './Dust'
-import {
-  ContentScreens,
-  DigitalPanels,
-  GalleryWall,
-  Pillars,
-  PortraitFrames,
-  StrategyNetwork,
-  StudioSlabs,
-} from './Scenery'
-import { ChaosField, EcosystemWeb, IdentityStack, SocialWall } from './Zones'
+import { World } from './world'
 import { W } from './path'
 import { actBlend, onScroll } from '../lib/scroll'
 import { PERF, getTier } from '../lib/device'
@@ -23,10 +14,14 @@ import { usePrefersReducedMotion } from '../lib/usePrefersReducedMotion'
 
 /** How visible the WebGL world is, per act. Keeps the GPU idle in light sections. */
 function canvasOpacity(f: number) {
-  if (f < 21.45) return 1
-  if (f < 21.9) return 1 - (f - 21.45) / 0.45
-  if (f < 23.5) return 0
-  if (f < 23.9) return (f - 23.5) / 0.4
+  // the opening frame is pure type on black; the world fades up as the headline breaks apart
+  if (f < 0.22) return 0
+  if (f < 0.6) return (f - 0.22) / 0.38
+  // formats (6) → work (7, light) → studio (8)
+  if (f < 6.45) return 1
+  if (f < 6.9) return 1 - (f - 6.45) / 0.45
+  if (f < 7.5) return 0
+  if (f < 7.9) return (f - 7.5) / 0.4
   return 1
 }
 
@@ -146,7 +141,8 @@ export function Experience() {
             {/* rims the mark when the camera looks back at it from the studio side */}
             <pointLight position={[0, 2.5, -9]} intensity={40} distance={34} color="#C6FF3D" />
 
-            <Environment resolution={counts.envResolution} frames={1} background={false}>
+            {/* Poly Haven studio_small_09 (CC0) under the lightformers, for real-world reflections; 8K master in media-masters/ */}
+            <Environment files="/hdri/studio_small_09_1k.hdr" environmentIntensity={0.85} resolution={counts.envResolution} frames={1} background={false}>
               <Lightformer form="rect" intensity={3.4} scale={[16, 16, 1]} position={[0, 9, -8]} color="#ffffff" />
               <Lightformer form="rect" intensity={1.6} scale={[7, 22, 1]} position={[-11, 0, 5]} color="#dfe6ff" />
               <Lightformer form="rect" intensity={1.3} scale={[7, 22, 1]} position={[11, -1, 3]} color="#ffffff" />
@@ -156,17 +152,7 @@ export function Experience() {
             <Atmosphere />
             <SignatureA />
             <Dust />
-            <ChaosField />
-            <IdentityStack />
-            <Pillars />
-            <PortraitFrames />
-            <StrategyNetwork />
-            <ContentScreens />
-            <DigitalPanels />
-            <GalleryWall />
-            <SocialWall />
-            <EcosystemWeb />
-            <StudioSlabs />
+            <World />
           </Suspense>
         </Canvas>
       </GLBoundary>

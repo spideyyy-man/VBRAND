@@ -1,3 +1,8 @@
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
 /**
  * A single source of truth for scroll position.
  *
@@ -17,6 +22,12 @@ export type ScrollState = {
 }
 
 export const S: ScrollState = { y: 0, max: 1, p: 0, vh: 800, vel: 0 }
+
+/**
+ * Smooth scroll. The DOM and the camera read the same eased scroll value each frame,
+ * which is what keeps the copy and the 3D moving as one. Null under reduced motion.
+ */
+export let lenis: Lenis | null = null
 
 type Anchor = { id: string; top: number }
 
@@ -55,22 +66,32 @@ function read() {
   observers.forEach((fn) => fn({ ...S }))
 }
 
+/*
+ * Hold, then travel. The camera holds on a scene while its copy is being read and
+ * only moves while the boundary to the next section crosses the screen: travel
+ * starts when that boundary is LEAVE of the way down the viewport and lands when it
+ * reaches ARRIVE — so the next scene is framed exactly as its heading arrives.
+ * (A linear map across the whole section had the camera half-way to the next
+ * scene, and the current stage faded out, while its copy was still mid-screen.)
+ */
+const LEAVE = 0.8
+const ARRIVE = 0.15
+
 /**
  * Which act are we between, and how far through the transition?
  * Act indices follow the `[data-act]` elements in document order.
  */
 export function actBlend(): { i: number; t: number } {
   if (anchors.length < 2) return { i: 0, t: 0 }
-  const y = S.y + S.vh * 0.12
-  if (y <= anchors[0].top) return { i: 0, t: 0 }
-
+  const y = S.y
   for (let i = 0; i < anchors.length - 1; i++) {
     const a = anchors[i].top
     const b = anchors[i + 1].top
-    if (y >= a && y < b) {
-      const t = b - a < 1 ? 1 : (y - a) / (b - a)
-      return { i, t: Math.min(1, Math.max(0, t)) }
-    }
+    const end = b - ARRIVE * S.vh
+    // short sections: travel may not start before the camera has arrived here
+    const start = Math.min(end - 1, Math.max(b - LEAVE * S.vh, a - ARRIVE * S.vh))
+    if (y < start) return { i, t: 0 }
+    if (y < end) return { i, t: (y - start) / (end - start) }
   }
   return { i: anchors.length - 2, t: 1 }
 }
@@ -97,6 +118,23 @@ export function initScroll() {
     resizeTimer = window.setTimeout(() => {
       measureAnchors()
     }, 120)
+  }
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    lenis = new Lenis({ autoRaf: false, lerp: 0.085 })
+    // read on Lenis's own tick so the camera never trails the copy by a frame
+    lenis.on('scroll', () => {
+      read()
+      ScrollTrigger.update()
+    })
+    const tick = (time: number) => lenis?.raf(time * 1000)
+    gsap.ticker.add(tick)
+    gsap.ticker.lagSmoothing(0)
+    cleanupFns.push(() => {
+      gsap.ticker.remove(tick)
+      lenis?.destroy()
+      lenis = null
+    })
   }
 
   window.addEventListener('scroll', onScrollEvent, { passive: true })
@@ -128,7 +166,8 @@ export function scrollToId(id: string, offset = 0) {
   const el = document.getElementById(id)
   if (!el) return
   const top = el.getBoundingClientRect().top + window.scrollY - offset
-  window.scrollTo({ top, behavior: 'smooth' })
+  if (lenis) lenis.scrollTo(top, { duration: 1.6 })
+  else window.scrollTo({ top, behavior: 'smooth' })
 }
 
 export const smoothstep = (t: number) => t * t * (3 - 2 * t)

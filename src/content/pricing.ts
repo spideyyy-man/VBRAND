@@ -1,16 +1,4 @@
-/**
- * Pricing.
- *
- * The market ranges are published third-party benchmarks, quoted with source and
- * date. They describe the market — they are not VBRAND results. VBRAND's own
- * engagement bands sit deliberately in the boutique / mid-market bracket.
- *
- * Sources read for this table (all live at time of writing):
- *  - DesignRush, "Branding Costs Breakdown", Jan 2025
- *  - Do It Designs, "Branding cost guide", Oct 2025
- *  - Searcia, "Visual Identity Pricing Guide"
- *  - Agency Visible, "Branding package cost" (boutique vs mid-market tiers)
- */
+/** Pricing: VBRAND's own bands, indicative and confirmed per project. */
 
 export type Band = {
   name: string
@@ -24,68 +12,36 @@ export type Band = {
 }
 
 export const PRICING = {
-  note: 'Engagement bands are ours and indicative. The market ranges below are published third-party benchmarks — cited, not our claims, and not what we charge.',
-  placeholder: 'Indicative bands, not a published rate card. Confirmed per engagement after the first call.',
-  market: [
-    {
-      label: 'Visual identity only',
-      range: '$5k – $25k',
-      source: 'DesignRush, Jan 2025',
-      href: 'https://www.designrush.com/agency/logo-branding/trends/how-much-does-branding-cost',
-    },
-    {
-      label: 'Strategy + identity',
-      range: '$30k – $75k',
-      source: 'Do It Designs, Oct 2025',
-      href: 'https://www.do-itdesigns.com/branding-investment-cost-guide.html',
-    },
-    {
-      label: 'Typical engagement',
-      range: '$10k – $50k',
-      source: 'Searcia pricing guide',
-      href: 'https://www.searcia.com/branding/visual-identity/pricing',
-    },
-    {
-      label: 'Ongoing retainer',
-      range: '$3k – $20k / mo',
-      source: 'Searcia, citing Clutch',
-      href: 'https://www.searcia.com/branding/visual-identity/pricing',
-    },
-  ] as const,
+  note: 'Three ways to work with us. Every project is scoped on a call first, so these are where projects start, not fixed quotes.',
+  placeholder: 'Indicative bands, not a published rate card. Confirmed per project after the first call.',
   bands: [
     {
-      name: 'Sprint',
-      length: '2–4 weeks',
-      from: '$9k',
-      ideal: 'A founder with one decision blocking everything else.',
-      outcome: 'A written position you can defend in a room.',
-      body: 'One question answered properly: a position, a name, or a direction. Fixed scope, fixed fee, one decision-maker.',
-      includes: ['Positioning or naming', 'One direction, built for real', 'Written rationale', 'Files you own'],
+      name: 'Cut',
+      length: '1–3 weeks',
+      from: '$6k',
+      ideal: 'A team with footage, or one short film to make well.',
+      outcome: 'One finished film, versioned for every placement.',
+      body: 'One film or one post-production job: a product film, a founder piece, or your existing footage cut and finished properly.',
+      includes: ['Script or edit plan', 'One shoot day or your footage', 'Edit, grade and mix', 'Cut-downs and captions'],
     },
     {
-      name: 'Build',
-      length: '6–12 weeks',
-      from: '$38k',
-      ideal: 'A team whose reputation has outgrown how it is seen.',
-      outcome: 'One system, documented, that a second person can run.',
-      body: 'A complete system — strategy through identity, content direction and the digital surface — delivered with documentation.',
-      includes: ['Discovery + strategy', 'Identity system', 'Art direction', 'Site design and build', 'Guidelines and handover'],
+      name: 'Production',
+      length: '4–8 weeks',
+      from: '$28k',
+      ideal: 'A brand film or campaign that has to carry a launch.',
+      outcome: 'A hero film and the suite of cuts the media plan needs.',
+      body: 'Concept through delivery: script, casting, crew, multiple shoot days, post and versioning for every channel.',
+      includes: ['Concept and script', 'Pre-production and casting', 'Multi-day shoot', 'Post, grade and mix', 'Cut-down suite in all ratios'],
       featured: true,
     },
     {
-      name: 'Partner',
+      name: 'Studio',
       length: 'Monthly',
-      from: '$6k / mo',
-      ideal: 'A brand already shipping, that needs to keep shipping.',
-      outcome: 'A cadence, not a launch — with the evidence to adjust it.',
-      body: 'Ongoing direction and production on a retainer, so the work keeps shipping after launch.',
-      includes: ['Strategic direction', 'Monthly production', 'Campaign support', 'Quarterly review'],
+      from: '$8k / mo',
+      ideal: 'A brand that needs video every week, not every launch.',
+      outcome: 'A standing crew and a library that compounds.',
+      body: 'Recurring shoot days and post on a retainer, planned against your content calendar.',
+      includes: ['Monthly plan', 'Recurring shoot days', 'Social and brand edits', 'Quarterly review'],
     },
   ] as Band[],
-  drivers: [
-    ['Scope', 'How many surfaces have to agree: site, packaging, campaign, product.'],
-    ['Research depth', 'Interviews and category evidence, or a fast read of what already exists.'],
-    ['Seniority', 'Who does the work. There is no junior tier here to hand it to.'],
-    ['Timeline', 'A four-week launch costs more than a twelve-week one.'],
-  ],
 }
