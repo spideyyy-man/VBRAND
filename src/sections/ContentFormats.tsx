@@ -127,7 +127,8 @@ export function ContentFormats() {
             el.style.width = `${w}px`
             el.style.height = `${h}px`
             el.style.transform = `translate3d(${x}px, ${y}px, 0) rotateY(${(Math.sin(fly * Math.PI) * (i - 2.5) * 9).toFixed(2)}deg)`
-            el.style.opacity = reduce ? '1' : String(split)
+            // the slices take over from the frame at the shutter; fading them in left a dark gap
+            el.style.opacity = reduce || t >= 0.5 ? '1' : '0'
             el.style.setProperty('--fly', fly.toFixed(4))
             el.style.setProperty('--bw', `${fw}px`)
             el.style.setProperty('--bh', `${fh}px`)

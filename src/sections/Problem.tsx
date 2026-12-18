@@ -12,18 +12,18 @@ import { S } from '../lib/scroll'
  * grey clip (the sameness). The closing line lands on what is left.
  */
 const SHOTS = [
-  { k: 'Drone reveal', t: '0:06', h: 205 },
-  { k: 'Slow-motion smile', t: '0:04', h: 22 },
-  { k: 'Lens flare', t: '0:03', h: 42 },
-  { k: 'Music swell', t: '0:08', h: 280 },
-  { k: 'Hands on keyboard', t: '0:05', h: 190 },
-  { k: 'Coffee pour', t: '0:04', h: 28 },
-  { k: 'Team high-five', t: '0:03', h: 330 },
-  { k: 'Sunrise timelapse', t: '0:07', h: 12 },
-  { k: 'Logo sting', t: '0:02', h: 78 },
-  { k: 'Talking head', t: '0:09', h: 160 },
-  { k: 'City hyperlapse', t: '0:06', h: 245 },
-  { k: 'Stock B-roll', t: '0:05', h: 120 },
+  { k: 'Hands on the rig', t: '0:06' },
+  { k: 'Gear close-up', t: '0:04' },
+  { k: 'Viewfinder shot', t: '0:03' },
+  { k: 'Coffee pour', t: '0:08' },
+  { k: 'Office at night', t: '0:05' },
+  { k: 'Product on velvet', t: '0:04' },
+  { k: 'Lifestyle portrait', t: '0:03' },
+  { k: 'Slow-motion smile', t: '0:07' },
+  { k: 'Macro texture', t: '0:02' },
+  { k: 'Golden-hour skyline', t: '0:09' },
+  { k: 'Behind the scenes', t: '0:06' },
+  { k: 'Monitor glow', t: '0:05' },
 ]
 const COLUMNS = [0, 1, 2].map((c) => SHOTS.map((s, i) => ({ ...s, i })).filter((s) => s.i % 3 === c))
 const SPEED = [1, 1.3, 0.82]
@@ -148,7 +148,7 @@ export function Problem() {
                       }} className="flex flex-col gap-3 will-change-transform">
                         {[...col, ...col].map((s, n) => (
                           <div key={n} className="feed-card" style={{ ['--i' as string]: s.i }}>
-                            <div className="feed-thumb" style={{ ['--h' as string]: s.h }}>
+                            <div className="feed-thumb" style={{ backgroundImage: `url(/img/feed/${String(s.i).padStart(2, '0')}.jpg)` }}>
                               <span className="feed-dur">{s.t}</span>
                               <span className="feed-sound">
                                 <Speaker />

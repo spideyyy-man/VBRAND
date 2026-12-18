@@ -29,6 +29,10 @@
     color-scheme: dark;
     scroll-behavior: smooth;
   }
+  /* Lenis drives scroll each frame; a native smooth scroll (scrollIntoView, find-in-page) fought it and never moved */
+  html.lenis {
+    scroll-behavior: auto;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -552,9 +556,7 @@
 .feed-card { display: flex; flex-direction: column; gap: 6px; }
 .feed-thumb {
   position: relative; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden;
-  background:
-    radial-gradient(60% 45% at 65% 30%, hsl(calc(var(--h) + 20) 90% 70% / .55), transparent 70%),
-    linear-gradient(150deg, hsl(var(--h) 65% 42%), hsl(calc(var(--h) + 50) 55% 14%));
+  background: #161616 center / cover no-repeat;
   transition: filter .9s ease calc(var(--i) * 45ms);
 }
 .feed-dur {

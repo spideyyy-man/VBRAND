@@ -105,7 +105,7 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
 
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <span className="font-display text-[clamp(1.2rem,2.2vw,1.6rem)] leading-none tracking-tightest text-obsidian transition-opacity duration-300 group-hover:opacity-60">
+                        <span className="font-display text-[clamp(1.2rem,2.2vw,1.6rem)] leading-none tracking-editorial text-obsidian transition-opacity duration-300 group-hover:opacity-60">
                           {p.name}
                         </span>
                         <span className="font-mono text-[0.70rem] uppercase tracking-[0.14em] text-ink/65">

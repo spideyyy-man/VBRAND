@@ -141,7 +141,8 @@ export function initScroll() {
     })
   }
 
-  window.addEventListener('scroll', onScrollEvent, { passive: true })
+  // Lenis already reads on its own tick; a native listener too ran every observer twice a frame
+  if (!lenis) window.addEventListener('scroll', onScrollEvent, { passive: true })
   window.addEventListener('resize', onResize)
   window.addEventListener('orientationchange', onResize)
 

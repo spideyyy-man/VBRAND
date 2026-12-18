@@ -63,7 +63,7 @@ export function Studio() {
             </p>
           </div>
 
-          <div className="col-span-12 lg:col-span-6 lg:col-start-7">
+          <div className="col-span-12 rounded-sm bg-obsidian/90 p-6 lg:col-span-6 lg:col-start-7">
             <dl className="border-t border-paper/12">
               {COLLABORATION.terms.map((t) => (
                 <div key={t.k} className="grid grid-cols-3 gap-4 border-b border-paper/12 py-3.5">
