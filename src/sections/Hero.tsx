@@ -1,4 +1,5 @@
 import { whileNear } from '../lib/whileNear'
+import { cue } from '../lib/sound'
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { S, scrollToId } from '../lib/scroll'
@@ -144,6 +145,7 @@ export function Hero({ booted }: { booted: boolean }) {
       my = e.clientY
     }
     let onReel = -1
+    let shut = false
     const tick = () => {
       const vh = innerHeight
       const y = S.y
@@ -214,6 +216,10 @@ export function Hero({ booted }: { booted: boolean }) {
         // the aperture: closes on the lens glass, reopens on the premise
         const open = reduce || q <= 0.8 || q >= 1.4 ? -1 : q < 1 ? 1 - smooth(0.8, 1, q) : smooth(1, 1.4, q)
         drawIris({ svg: irisSvg.current, iris: iris.current, blades: blades.current, ring: ring.current }, open, q * 1.8)
+        if (q >= 1 !== shut) {
+          shut = q >= 1
+          if (q > 0.8 && q < 1.4) cue('cut') // the blades meet
+        }
       } else {
         // a fast jump (nav link, fling) can skip the fade-out frames above
         if (dock.current) dock.current.style.visibility = 'hidden'

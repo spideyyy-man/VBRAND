@@ -256,7 +256,7 @@ export function Nav({ booted }: { booted: boolean }) {
                   style={{
                     transform: open ? 'translateY(0)' : 'translateY(18px)',
                     opacity: open ? 1 : 0,
-                    transition: 'transform .5s cubic-bezier(.22,1,.36,1), opacity .5s',
+                    transition: 'transform .5s var(--ease-out), opacity .5s',
                     transitionDelay: `${100 + i * 55}ms`,
                   }}
                 >

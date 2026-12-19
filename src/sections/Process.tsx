@@ -1,4 +1,5 @@
 import { box, holdsCentre, whileNear } from '../lib/whileNear'
+import { cue } from '../lib/sound'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { PROCESS_STEPS } from '../content/narrative'
 import { requestInquiry } from '../lib/inquiry'
@@ -165,7 +166,10 @@ export function Process() {
           el.style.opacity = String(Math.max(0, Math.min(1, d < 0 ? 1 + d * 2.2 : 1 - d * 0.42)) * intro * (1 - smooth(0, 0.18, c)))
         })
         const nk = Math.min(N - 1, Math.round(p))
-        if (nk !== ck) setK((ck = nk))
+        if (nk !== ck) {
+          if (ck >= 0) cue('tick')
+          setK((ck = nk))
+        }
         // the closing edit: six fast cuts, then the end card
         const nc = c <= 0 ? -1 : c < 0.42 ? Math.min(N - 1, Math.floor((c / 0.42) * N)) : N
         if (nc !== cc) setCut((cc = nc))

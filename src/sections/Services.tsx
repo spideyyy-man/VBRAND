@@ -1,4 +1,5 @@
 import { box, holdsCentre, whileNear } from '../lib/whileNear'
+import { cue } from '../lib/sound'
 import { useEffect, useRef, useState } from 'react'
 import { SERVICES } from '../content/site'
 import { PRICING } from '../content/pricing'
@@ -66,6 +67,10 @@ export function Services() {
     const pn = pin.current
     if (!tr || !pn) return
     let cur = -1, wasLive = false
+    // progress goes only on the three things that show it: set on the pin, every element inside restyled each frame
+    const scenes = pn.querySelectorAll<HTMLElement>('.svc-scene')
+    const tabs = pn.querySelectorAll<HTMLElement>('.svc-tab')
+    const prog = pn.querySelector<HTMLElement>('.svc-prog')
     const tick = () => {
       const r = box(tr)
       const vh = innerHeight
@@ -76,12 +81,16 @@ export function Services() {
         const t = Math.min(0.9999, Math.max(0, (-r.top / Math.max(1, r.height - vh) - LEAD) / (1 - LEAD)))
         const k = Math.floor(t * N)
         if (k !== cur) {
+          if (cur >= 0) cue('tick')
+          scenes[cur]?.style.removeProperty('--bp')
+          tabs[cur]?.style.removeProperty('--bp')
           cur = k
           setIdx(k)
           // the lime crown on the 3D register follows the craft on screen
           PICKS.services = k
         }
-        pn.style.setProperty('--bp', (t * N - k).toFixed(3))
+        const bp = (t * N - k).toFixed(3)
+        for (const el of [scenes[k], tabs[k], prog]) el?.style.setProperty('--bp', bp)
       }
     }
     return whileNear(tr, tick)
@@ -135,7 +144,7 @@ export function Services() {
     <section data-act="services" data-pinned aria-labelledby="services-title" className="relative z-10 -mt-[100svh]">
       {/* nav jumps land once the iris is open; also what the nav watches for "you are here" */}
       <span id="services" aria-hidden className="pointer-events-none absolute bottom-0 left-0 top-[50svh] w-px" />
-      <LensCut track={track} pin={pin} prev=".pframe-pin" />
+      <LensCut track={track} pin={pin} prev=".pframe-pin" cut="shutter" />
 
       <div ref={track} className="relative h-[360svh]">
         <div ref={pin} data-i={idx} className="svc-pin shell sticky top-0 isolate flex h-[100svh] flex-col pb-[5vh] pt-[7vh] opacity-0">

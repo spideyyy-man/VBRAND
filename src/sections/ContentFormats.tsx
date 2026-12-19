@@ -1,4 +1,5 @@
 import { box, holdsCentre, whileNear } from '../lib/whileNear'
+import { cue } from '../lib/sound'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { CONTENT } from '../content/narrative'
 import { Typed } from './Typed'
@@ -166,6 +167,7 @@ export function ContentFormats() {
         if (t >= 0.49 && !snapped) {
           snapped = true
           snap()
+          cue('cut')
         } else if (t < 0.45) snapped = false
 
         const s = reduce ? 3 : t < 0.1 ? -1 : t < 0.22 ? 0 : t < 0.5 ? 1 : t < 0.8 ? 2 : 3

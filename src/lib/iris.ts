@@ -40,3 +40,23 @@ export function drawIris({ svg, iris, blades, ring }: IrisParts, open: number, r
       .join(''),
   )
 }
+
+/**
+ * The other cut: a focal-plane shutter. Two curtains close from top and bottom, meet in a
+ * thin lit seam, and part again. Same parts and contract as drawIris, so a cut can swap.
+ */
+export function drawShutter({ svg, iris, blades, ring }: IrisParts, open: number) {
+  if (!svg || !iris || !blades || !ring) return
+  if (open < 0 || open > 0.985) {
+    svg.style.visibility = 'hidden'
+    return
+  }
+  svg.style.visibility = 'visible'
+  const w = innerWidth, vh = innerHeight
+  const h = ((1 - open) * vh) / 2 // each curtain's depth
+  const a = h.toFixed(1), b = (vh - h).toFixed(1)
+  iris.setAttribute('d', `M0 0H${w}V${a}H0Z M0 ${b}H${w}V${vh}H0Z`)
+  blades.setAttribute('d', `M0 ${a}H${w}M0 ${b}H${w}`)
+  ring.setAttribute('d', `M0 ${(vh / 2).toFixed(1)}H${w}`) // the seam lights as the curtains meet
+  ring.style.opacity = String(0.8 * (1 - open) ** 3)
+}

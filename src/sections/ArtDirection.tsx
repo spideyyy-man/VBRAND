@@ -1,4 +1,5 @@
 import { box, holdsCentre, whileNear } from '../lib/whileNear'
+import { cue } from '../lib/sound'
 import { Fragment, useEffect, useRef, useState, type PointerEvent as RPE } from 'react'
 import { ART_DIRECTION } from '../content/narrative'
 import { Typed } from './Typed'
@@ -166,7 +167,10 @@ export function ArtDirection() {
           if (want && v.paused) v.play().catch(() => {})
           else if (!want && !v.paused) v.pause()
         })
-        if (on !== last) setActive((last = on))
+        if (on !== last) {
+          if (on >= 0) cue('tick')
+          setActive((last = on))
+        }
         const e = t > 0.9
         if (e !== lastEnd) setEnd((lastEnd = e))
       } else videos.current.forEach((v) => v && !v.paused && v.pause())
