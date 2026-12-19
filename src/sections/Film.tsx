@@ -20,16 +20,19 @@ export function Film({ src, poster, alt, className = '' }: FilmProps) {
     const v = ref.current
     if (!v) return
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return v.pause()
-        if (!v.getAttribute('src')) v.src = src
-        if (!still) v.play().catch(() => {})
-      },
-      { rootMargin: '300px 0px' },
-    )
+    // loads a little ahead, but only rolls while it holds the centre (two films rolling at once halve the frame rate)
+    const load = new IntersectionObserver(([e]) => e.isIntersecting && !v.getAttribute('src') && (v.src = src), { rootMargin: '300px 0px' })
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return v.pause()
+      if (!v.getAttribute('src')) v.src = src
+      if (!still) v.play().catch(() => {})
+    }, { rootMargin: '-50% 0px -50% 0px' }) // rolls only while it holds the centre line, like the pinned sections' footage
+    load.observe(v)
     io.observe(v)
-    return () => io.disconnect()
+    return () => {
+      load.disconnect()
+      io.disconnect()
+    }
   }, [src])
   if (missing) {
     return (

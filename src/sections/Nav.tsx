@@ -189,7 +189,9 @@ export function Nav({ booted }: { booted: boolean }) {
                     key={i}
                     className="block w-[2px] bg-current"
                     style={{
-                      height: sound ? undefined : '2px',
+                      height: '12px',
+                      transformOrigin: '50% 100%',
+                      transform: sound ? undefined : 'scaleY(.17)',
                       animation: sound ? `soundBar 1s ${i * 0.15}s ease-in-out infinite alternate` : undefined,
                     }}
                   />
@@ -228,7 +230,7 @@ export function Nav({ booted }: { booted: boolean }) {
       <button
         ref={pill}
         onClick={() => go('contact')}
-        className="fixed bottom-5 right-5 z-40 hidden items-center gap-2 rounded-full border border-lime/40 bg-obsidian/90 px-5 py-3 font-mono text-[0.70rem] uppercase tracking-[0.16em] text-lime shadow-[0_14px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-md transition-colors hover:bg-lime hover:text-obsidian sm:inline-flex"
+        className="fixed bottom-5 right-5 z-40 hidden items-center gap-2 rounded-full border border-lime/40 bg-obsidian/90 px-5 py-3 font-mono text-[0.70rem] uppercase tracking-[0.16em] text-lime shadow-[0_14px_40px_-12px_rgba(0,0,0,0.6)] transition-colors hover:bg-lime hover:text-obsidian sm:inline-flex"
         style={{ visibility: 'hidden', opacity: 0 }}
       >
         Start a project

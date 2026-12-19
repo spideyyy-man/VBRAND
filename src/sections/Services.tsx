@@ -1,4 +1,4 @@
-import { box, whileNear } from '../lib/whileNear'
+import { box, holdsCentre, whileNear } from '../lib/whileNear'
 import { useEffect, useRef, useState } from 'react'
 import { SERVICES } from '../content/site'
 import { PRICING } from '../content/pricing'
@@ -57,16 +57,20 @@ export function Services() {
   const slot = useRef<HTMLDivElement>(null)
   const [idx, setIdx] = useState(0)
   const [hot, setHot] = useState<number | null>(null)
+  // footage rolls only while the pin is on screen: craft 01 used to play from page load, the last one long after leaving
+  const [live, setLive] = useState(false)
   const active = SERVICES[idx]
 
   useEffect(() => {
     const tr = track.current
     const pn = pin.current
     if (!tr || !pn) return
-    let cur = -1
+    let cur = -1, wasLive = false
     const tick = () => {
       const r = box(tr)
       const vh = innerHeight
+      const nowLive = holdsCentre(r)
+      if (nowLive !== wasLive) setLive((wasLive = nowLive))
       if (r.bottom > -vh && r.top < vh * 2) {
         // the first tenth of the pin belongs to the iris opening, so craft 01 gets a full stretch after it
         const t = Math.min(0.9999, Math.max(0, (-r.top / Math.max(1, r.height - vh) - LEAD) / (1 - LEAD)))
@@ -152,7 +156,7 @@ export function Services() {
                 data-s={i === idx ? 'on' : i < idx ? 'past' : ''}
                 className="svc-scene"
               >
-                <ServiceScene id={s.id} on={i === idx} />
+                <ServiceScene id={s.id} on={live && i === idx} />
               </div>
             ))}
             <span aria-hidden className="svc-prog" />

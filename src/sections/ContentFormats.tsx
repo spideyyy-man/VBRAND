@@ -1,4 +1,4 @@
-import { box, whileNear } from '../lib/whileNear'
+import { box, holdsCentre, whileNear } from '../lib/whileNear'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { CONTENT } from '../content/narrative'
 import { Typed } from './Typed'
@@ -56,6 +56,7 @@ export function ContentFormats() {
     let lastStep = -2
     let lastFill = -1
     let snapped = false
+    let shot = ''
 
     // the shutter: freeze whatever frame the take is on, so the slices are that exact moment
     const snap = () => {
@@ -66,7 +67,13 @@ export function ContentFormats() {
         c.width = 1280
         c.height = 720
         c.getContext('2d')!.drawImage(v, 0, 0, c.width, c.height)
-        pn.style.setProperty('--snap', `url(${c.toDataURL('image/jpeg', 0.82)})`)
+        // encoded off the main thread: a synchronous toDataURL stalled the shutter frame by up to a second
+        c.toBlob((b) => {
+          if (!b) return
+          if (shot) URL.revokeObjectURL(shot)
+          shot = URL.createObjectURL(b)
+          pn.style.setProperty('--snap', `url(${shot})`)
+        }, 'image/jpeg', 0.82)
       } catch {
         /* keep the poster */
       }
@@ -135,11 +142,18 @@ export function ContentFormats() {
             el.style.setProperty('--bx', `${-i * sw}px`)
           }
           cx += cw + gap
-          const v = posts.current[i]
-          if (v) {
-            if (fly > 0.6 && v.paused && !reduce) v.play().catch(() => {})
-            else if (fly <= 0.6 && !v.paused) v.pause()
-          }
+        })
+
+        // the landed posts play in turn, one at a time: five decoders at once dropped every other frame
+        const landed = posts.current.filter((v, i) => v && smooth(0.58 + i * 0.03, 0.72 + i * 0.03, t) > 0.6)
+        const turn = landed.length && !reduce && holdsCentre(r) ? landed[Math.floor(performance.now() / 2400) % landed.length] : null
+        posts.current.forEach((v, i) => {
+          if (!v) return
+          if (v === turn && v.paused) v.play().catch(() => {})
+          else if (v !== turn && !v.paused) v.pause()
+          const live = v === turn ? '1' : turn ? '0' : ''
+          const card = cards.current[i]
+          if (card && card.dataset.live !== live) card.dataset.live = live
         })
 
         // the take plays while it is rolling, freezes at the shutter
@@ -169,6 +183,7 @@ export function ContentFormats() {
     return () => {
       stop()
       io.disconnect()
+      if (shot) URL.revokeObjectURL(shot)
     }
   }, [])
 
@@ -231,7 +246,7 @@ export function ContentFormats() {
               <li key={p.a} ref={(el) => void (cards.current[i] = el)} className="qf-card">
                 <span aria-hidden className="qf-snap" />
                 {p.src.endsWith('.mp4') ? (
-                  <video ref={(el) => void (posts.current[i] = el)} src={p.src} muted loop playsInline preload="none" aria-hidden className="qf-post" />
+                  <video ref={(el) => void (posts.current[i] = el)} src={p.src} poster={p.src.replace('.mp4', '.jpg')} muted loop playsInline preload="none" aria-hidden className="qf-post" />
                 ) : (
                   <img src={p.src} alt="" loading="lazy" className="qf-post" />
                 )}

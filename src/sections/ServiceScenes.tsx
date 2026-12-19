@@ -62,7 +62,7 @@ export function ServiceScene({ id, on }: { id: string; on: boolean }) {
     vids.forEach((el) => {
       if (!run) return el.pause()
       if (!el.getAttribute('src')) el.src = s.src
-      el.currentTime = 0 // both copies of the post shot stay frame-locked
+      el.currentTime = 0
       el.play().catch(() => {})
     })
   }, [on, s.src])
@@ -72,7 +72,8 @@ export function ServiceScene({ id, on }: { id: string; on: boolean }) {
       <div className="sv-frame">
         <video poster={s.poster} muted loop playsInline preload="none" className="sv-video" />
         {/* post: the same frame, flat as shot, wiped away by the scroll */}
-        {id === 'post' && <video poster={s.poster} muted loop playsInline preload="none" className="sv-video sv-log" />}
+        {/* the flat log side is a grade over the same footage: a second decoder halved the frame rate */}
+        {id === 'post' && <i aria-hidden className="sv-log" />}
         {id === 'post' && <span className="sv-wipe"><i>Log</i><i>Graded</i></span>}
         <span className="sv-c sv-c--tl" />
         <span className="sv-c sv-c--tr" />

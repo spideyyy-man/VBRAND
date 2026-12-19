@@ -1,7 +1,6 @@
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 /**
  * A single source of truth for scroll position.
@@ -127,12 +126,9 @@ export function initScroll() {
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     lenis = new Lenis({ autoRaf: false, lerp: 0.085 })
     // read on Lenis's own tick so the camera never trails the copy by a frame
-    lenis.on('scroll', () => {
-      read()
-      ScrollTrigger.update()
-    })
+    lenis.on('scroll', read)
     const tick = (time: number) => lenis?.raf(time * 1000)
-    gsap.ticker.add(tick)
+    gsap.ticker.add(tick, false, true) // first in the frame: section loops write their styles after the scroll lands
     gsap.ticker.lagSmoothing(0)
     cleanupFns.push(() => {
       gsap.ticker.remove(tick)

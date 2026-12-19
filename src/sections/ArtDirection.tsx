@@ -1,4 +1,4 @@
-import { box, whileNear } from '../lib/whileNear'
+import { box, holdsCentre, whileNear } from '../lib/whileNear'
 import { Fragment, useEffect, useRef, useState, type PointerEvent as RPE } from 'react'
 import { ART_DIRECTION } from '../content/narrative'
 import { Typed } from './Typed'
@@ -153,15 +153,18 @@ export function ArtDirection() {
           if (s) {
             s.style.setProperty('--r', rel.toFixed(4))
             s.style.setProperty('--a', a.toFixed(4))
-            // depth of field: frames still down the corridor are soft
-            s.style.filter = rel < -0.05 && !reduce ? `blur(${Math.min(6, -rel * 5).toFixed(1)}px)` : ''
+            // depth: frames still down the corridor sit darker (a per-frame blur re-rasterised four playing videos)
+            s.style.setProperty('--dim', rel < -0.05 && !reduce ? Math.min(0.55, -rel * 0.45).toFixed(3) : '0')
           }
           if (Math.abs(rel) < 0.3) on = i
-          const v = videos.current[i]
-          if (v) {
-            if (a > 0.05 && v.paused && !reduce) v.play().catch(() => {})
-            else if (a <= 0.05 && !v.paused) v.pause()
-          }
+        })
+        // one frame rolls at a time, the one being walked to; the rest hold a still (two decoders at once halve the frame rate)
+        const roll = Math.round(cam)
+        videos.current.forEach((v, i) => {
+          if (!v) return
+          const want = i === roll && holdsCentre(r) && !reduce
+          if (want && v.paused) v.play().catch(() => {})
+          else if (!want && !v.paused) v.pause()
         })
         if (on !== last) setActive((last = on))
         const e = t > 0.9

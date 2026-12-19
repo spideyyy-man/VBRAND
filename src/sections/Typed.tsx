@@ -48,7 +48,7 @@ export function Typed({ text, speed = 55, delay = 0, className = '', play }: { t
       <span aria-hidden className="invisible">{text}</span>
       <span aria-hidden className="absolute inset-0">
         {text.slice(0, n)}
-        <span className="type-caret" data-done={n >= text.length ? '1' : ''} />
+        <span className="type-caret" data-done={n >= text.length ? '1' : n === 0 ? 'wait' : ''} />
       </span>
     </span>
   )

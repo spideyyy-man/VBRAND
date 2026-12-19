@@ -1,4 +1,4 @@
-import { box, whileNear } from '../lib/whileNear'
+import { box, holdsCentre, whileNear } from '../lib/whileNear'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { PROCESS_STEPS } from '../content/narrative'
 import { requestInquiry } from '../lib/inquiry'
@@ -171,7 +171,7 @@ export function Process() {
         if (nc !== cc) setCut((cc = nc))
         const ne = c > 0.62
         if (ne !== ce) setEnd((ce = ne))
-        const roll = Math.round(p) === 3 && c === 0 && r.top < vh && r.bottom > 0
+        const roll = Math.round(p) === 3 && c === 0 && holdsCentre(r)
         if (roll !== rolling) {
           rolling = roll
           const v = pn.querySelector('video')

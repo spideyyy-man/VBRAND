@@ -53,8 +53,9 @@
 .hw-track span { position: relative; flex: 1; height: 16px; border-radius: 2px; background: rgb(255 255 255 / .04); }
 .hw-track i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: color-mix(in srgb, var(--h) 55%, #222); border: 1px solid rgb(255 255 255 / .12); }
 .hw-track:nth-child(n+3) i { background: color-mix(in srgb, #5ee0c1 40%, #1b1b1b); }
-.hw-head { position: absolute; top: -4px; bottom: -4px; left: 30px; width: 2px; background: #ff3b30; animation: hwHead 6s linear infinite; }
-@keyframes hwHead { to { left: calc(100% - 2px); } }
+.hw-head { position: absolute; top: -4px; bottom: -4px; left: 30px; right: 0; animation: hwHead 6s linear infinite; }
+.hw-head::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: #ff3b30; }
+@keyframes hwHead { to { transform: translateX(calc(100% - 2px)); } } /* a moving left re-laid out the page every frame */
 .hw-pack { display: flex; align-items: flex-end; gap: 1.6vw; transform-style: preserve-3d; }
 .hw-screen { margin: 0; transform: translateZ(calc(var(--k) * 60px)) rotateY(calc((var(--k) - 1) * -10deg)); }
 .hw-screen img { display: block; object-fit: cover; border-radius: 6px; border: 6px solid #151515; box-shadow: 0 40px 70px -25px rgb(0 0 0 / .9); }
@@ -70,7 +71,7 @@
 .hw-title {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; white-space: nowrap;
   font-size: clamp(3.6rem, 10vw, 11rem); line-height: .9; letter-spacing: -.05em; color: #f5f3ef;
-  opacity: calc(1 - var(--intro)); scale: calc(1 + var(--intro) * .25); filter: blur(calc(var(--intro) * 10px));
+  opacity: calc(1 - var(--intro)); scale: calc(1 + var(--intro) * .25);
 }
 .hw-step { margin-top: 3vh; animation: hwStep .6s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes hwStep { from { opacity: 0; transform: translateY(16px); filter: blur(6px); } }

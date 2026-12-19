@@ -153,12 +153,35 @@ export function Experience() {
             <SignatureA />
             <Dust />
             <World />
+            <Warmup />
           </Suspense>
         </Canvas>
       </GLBoundary>
       </div>
     </div>
   )
+}
+
+/**
+ * The canvas is hidden over the opening frame, so its first render (every shader, the environment
+ * map, texture uploads) used to land on the first scroll: a near one-second stall. Compile in
+ * parallel and draw one frame while the page is still idle instead.
+ */
+function Warmup() {
+  const { gl, scene, camera, advance } = useThree()
+  useEffect(() => {
+    let off = false
+    gl.compileAsync(scene, camera)
+      .catch(() => {})
+      .then(() => {
+        if (off) return
+        const draw = () => !off && advance(performance.now())
+        if ('requestIdleCallback' in window) window.requestIdleCallback(draw, { timeout: 1200 })
+        else setTimeout(draw, 200)
+      })
+    return () => void (off = true)
+  }, [gl, scene, camera, advance])
+  return null
 }
 
 /** Drop resolution when the frame budget slips, restore it when it recovers. */

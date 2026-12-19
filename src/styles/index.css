@@ -409,6 +409,10 @@
   }
 }
 
+/* sections far off screen: their looping animations hold still instead of restyling every frame (App.tsx) */
+section[data-off] *, section[data-off] *::before, section[data-off] *::after,
+.premise[data-off] *, .premise[data-off] *::before, .premise[data-off] *::after { animation-play-state: paused !important; }
+
 /* Content stays visible if JS never runs; hidden only once the animator boots.
    This lives outside @layer so it outranks Tailwind's opacity/transform
    utilities: a nested [data-reveal] that also carries an opacity utility would
@@ -505,9 +509,10 @@
   }
 }
 
+/* looping bars scale instead of changing height: a height keyframe re-laid out the whole page every frame */
 @keyframes soundBar {
-  from { height: 2px; }
-  to { height: 12px; }
+  from { transform: scaleY(.17); }
+  to { transform: scaleY(1); }
 }
 
 /* cursor follower — see sections/Cursor.tsx. White + difference: it reads on dark film and the light work page alike */
@@ -569,7 +574,7 @@
 }
 .feed-sound .spk { width: 11px; height: 11px; }
 .feed-bars { display: flex; align-items: flex-end; gap: 1px; height: 9px; }
-.feed-bars i { width: 2px; height: 6px; background: #c6ff3d; animation: soundBar .5s ease-in-out infinite alternate; }
+.feed-bars i { width: 2px; height: 12px; transform-origin: 50% 100%; background: #c6ff3d; animation: soundBar .5s ease-in-out infinite alternate; }
 .feed-bars i:nth-child(2) { animation-delay: -.2s; }
 .feed-bars i:nth-child(3) { animation-delay: -.35s; }
 .feed-prog { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #f5f3ef; transform-origin: left; animation: feedProg 5s linear infinite; }
@@ -641,11 +646,11 @@
 .beat-icon { flex: none; width: 34px; height: 34px; color: #f5f3ef; transform-origin: right center; transform: scale(.62); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
 .beat[data-on='1'] .beat-icon { transform: none; }
 .beat-icon--scroll { position: relative; overflow: hidden; border: 1.5px solid currentColor; border-radius: 7px; width: 24px; height: 36px; }
-.beat-icon--scroll span { position: absolute; left: 3px; right: 3px; height: 8px; border-radius: 2px; background: currentColor; opacity: .7; animation: beatFeed 1.4s linear infinite; animation-play-state: paused; }
+.beat-icon--scroll span { position: absolute; left: 3px; right: 3px; height: 8px; border-radius: 2px; background: currentColor; opacity: .7; top: 100%; animation: beatFeed 1.4s linear infinite; animation-play-state: paused; }
 .beat-icon--scroll span:nth-child(2) { animation-delay: -.47s; }
 .beat-icon--scroll span:nth-child(3) { animation-delay: -.93s; }
 .beat[data-on='1'] .beat-icon--scroll span { animation-play-state: running; animation-duration: .45s; }
-@keyframes beatFeed { from { top: 100%; } to { top: -30%; } }
+@keyframes beatFeed { to { transform: translateY(-43px); } } /* the 33px window plus a card: was top 100% → -30%, a layout per frame */
 .beat-icon--same { display: flex; align-items: center; gap: 3px; width: auto; }
 .beat-icon--same span { width: 10px; height: 26px; border-radius: 2px; background: var(--c); transition: background .7s ease, filter .7s; }
 .beat[data-on='1'] .beat-icon--same span, .beat[data-on='done'] .beat-icon--same span { background: #555; }
@@ -661,6 +666,10 @@
 /* pinned scenes: keep the 3D off the text side, same weight as Scene's scrim */
 .pin-scrim { background: linear-gradient(90deg, rgba(16,16,16,.9) 0%, rgba(16,16,16,.7) 48%, rgba(16,16,16,.3) 80%, rgba(16,16,16,.12) 100%); }
 /* premise and services carry words / line-art on the right too: hold the 3D further back there */
+/* a fixed-size pin is its own layout boundary: a transition inside (a craft name growing, a beat opening) re-lays out the pin, not the whole page */
+.svc-pin, .pframe-pin, .art-pin, .qf-pin, .hw-pin, .premise { contain: size layout; }
+/* the lens cut scales these whole stages from script: kept on their own layers so a zoom composites instead of re-rasterising the stage every frame */
+.premise, .pframe-pin, .svc-pin { will-change: transform; }
 .svc-pin .pin-scrim { background: linear-gradient(90deg, rgba(16,16,16,.92) 0%, rgba(16,16,16,.84) 55%, rgba(16,16,16,.7) 100%); }
 #problem .pin-scrim { background: linear-gradient(90deg, rgba(16,16,16,.92) 0%, rgba(16,16,16,.9) 55%, rgba(16,16,16,.84) 100%); }
 
@@ -673,10 +682,12 @@
 }
 /* the footage: a real shot, flat as shot, then graded */
 .pf-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s ease; }
-.pf-shot--log { filter: saturate(.22) contrast(.58) brightness(1.18); }
-.pf-shot--graded { clip-path: inset(0 100% 0 0); filter: contrast(1.1) saturate(1.2); }
-.pframe-pin[data-p='1'] .pf-shot--log, .pframe-pin[data-p='2'] .pf-shot { opacity: 1; }
-.pframe-pin[data-p='2'] .pf-shot--graded { clip-path: inset(0 calc((1 - min(1, var(--bp) * 1.6)) * 100%) 0 0); }
+.pf-shot { filter: contrast(1.1) saturate(1.2); }
+.pframe-pin[data-p='1'] .pf-shot, .pframe-pin[data-p='2'] .pf-shot { opacity: 1; }
+/* the log pass: the flat look as a grade over the footage (a second decoder for it halved the frame rate) */
+.pf-logpass { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .9s ease; backdrop-filter: saturate(.2) contrast(.55) brightness(1.15); }
+.pframe-pin[data-p='1'] .pf-logpass, .pframe-pin[data-p='2'] .pf-logpass { opacity: 1; }
+.pframe-pin[data-p='2'] .pf-logpass { clip-path: inset(0 0 0 calc(min(1, var(--bp) * 1.6) * 100%)); } /* clip, not left: a scroll-driven left re-laid out the page each frame */
 
 /* 01: page one of the treatment, lying on the desk under a lamp */
 .pf-brief {
@@ -742,11 +753,11 @@
 }
 .pframe-pin[data-p='0'] .pf-tag--0, .pframe-pin[data-p='1'] .pf-tag--1, .pframe-pin[data-p='2'] .pf-tag--2 { opacity: 1; transform: none; }
 .pf-meters { margin-left: auto; display: flex; align-items: flex-end; gap: 3px; height: 28px; }
-.pf-meters i { width: 5px; height: 3px; border-radius: 1px; background: rgb(245 243 239 / .25); transition: background .4s; }
+.pf-meters i { width: 5px; height: 28px; transform: scaleY(.11); transform-origin: 50% 100%; border-radius: 1px; background: rgb(245 243 239 / .25); transition: background .4s; }
 .pframe-pin[data-p='2'] .pf-meters i { background: #c6ff3d; animation: pfMeter .7s ease-in-out infinite alternate; }
 .pframe-pin[data-p='2'] .pf-meters i:nth-child(2n) { animation-delay: -.25s; animation-duration: .55s; }
 .pframe-pin[data-p='2'] .pf-meters i:nth-child(3n) { animation-delay: -.4s; animation-duration: .85s; }
-@keyframes pfMeter { from { height: 6px; } to { height: 28px; } }
+@keyframes pfMeter { from { transform: scaleY(.21); } to { transform: scaleY(1); } }
 
 @media (prefers-reduced-motion: reduce) {
   .pframe-pin[data-p='2'] .pf-meters i { animation: none; }
@@ -764,8 +775,8 @@
 .svc-panel { animation: svcPanel .55s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes svcPanel { from { opacity: 0; transform: translateY(10px); } }
 /* the stretch of scroll each craft owns, filling under it */
-.svc-bar { position: absolute; left: 0; bottom: 4px; height: 1px; width: 0; background: rgb(245 243 239 / .7); }
-.svc-tab[data-s='on'] .svc-bar { width: calc(var(--bp) * 100%); }
+.svc-bar { position: absolute; left: 0; bottom: 4px; height: 1px; width: 100%; transform: scaleX(0); transform-origin: 0 50%; background: rgb(245 243 239 / .7); }
+.svc-tab[data-s='on'] .svc-bar { transform: scaleX(var(--bp)); } /* scale, not width: no layout per scroll frame */
 .svc-seg { background: rgb(245 243 239 / .16); transition: background .4s; }
 .svc-seg[data-s='past'] { background: rgb(198 255 61 / .45); }
 .svc-seg[data-s='on'] { background: #c6ff3d; }
@@ -791,7 +802,7 @@
 .svc-bg[data-s='on'] { opacity: .9; transform: scale(1); }
 .svc-stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 10 10 / .82) 0%, rgb(10 10 10 / .55) 34%, transparent 62%), radial-gradient(80% 90% at 64% 50%, transparent 40%, rgb(10 10 10 / .7)); }
 .svc-scene { z-index: 1; }
-.svc-prog { position: absolute; left: 0; bottom: 0; z-index: 3; height: 2px; width: calc(var(--bp) * 100%); background: rgb(245 243 239 / .45); }
+.svc-prog { position: absolute; left: 0; bottom: 0; z-index: 3; height: 2px; width: 100%; transform: scaleX(var(--bp)); transform-origin: 0 50%; background: rgb(245 243 239 / .45); }
 
 /* the shot: a 16:9 monitor with what the crew sees on it */
 .sv { width: 100%; max-height: 100%; aspect-ratio: 16 / 9; }
@@ -818,8 +829,10 @@
 .sv-cuts { justify-content: flex-start; }
 .sv-916 {
   position: absolute; top: 0; bottom: 0; left: 50%; aspect-ratio: 9 / 16; transform: translateX(-50%); z-index: 1;
-  border: 1.5px solid rgb(255 255 255 / .9); box-shadow: 0 0 0 100vmax rgb(0 0 0 / calc(var(--bp) * .6));
+  border: 1.5px solid rgb(255 255 255 / .9);
 }
+/* the dim outside the guide: a fixed shadow that only fades, so it composites instead of repainting each frame */
+.sv-916::before { content: ''; position: absolute; inset: 0; z-index: -1; box-shadow: 0 0 0 100vmax rgb(0 0 0 / .6); opacity: var(--bp); will-change: opacity; pointer-events: none; }
 .sv-916 i { position: absolute; left: 10px; bottom: 12px; font: 500 11px/1 ui-monospace, monospace; letter-spacing: .12em; font-style: normal; color: #fff; }
 .sv-lower {
   position: absolute; left: 7%; bottom: 13%; z-index: 2; padding-left: 14px; border-left: 3px solid #fff;
@@ -838,11 +851,11 @@
   background-repeat: no-repeat;
 }
 .sv-note { position: absolute; right: 44px; bottom: 22px; z-index: 2; font: 500 11px/1 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
-.sv-log { filter: saturate(.25) contrast(.6) brightness(1.2); clip-path: inset(0 0 0 calc(clamp(0, var(--bp) * 1.4, 1) * 100%)); }
-.sv-wipe { position: absolute; top: 0; bottom: 0; left: calc(clamp(0, var(--bp) * 1.4, 1) * 100%); z-index: 2; width: 1.5px; background: #fff; }
+.sv-log { position: absolute; inset: 0; clip-path: inset(0 0 0 calc(clamp(0, var(--bp) * 1.4, 1) * 100%)); z-index: 1; pointer-events: none; backdrop-filter: saturate(.25) contrast(.6) brightness(1.2); }
+.sv-wipe { position: absolute; inset: 0; z-index: 2; pointer-events: none; border-left: 1.5px solid #fff; transform: translateX(calc(clamp(0, var(--bp) * 1.4, 1) * 100%)); }
 .sv-wipe i { position: absolute; top: 50px; font: 500 11px/1 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; font-style: normal; color: #fff; white-space: nowrap; }
 .sv-wipe i:first-child { left: 10px; }
-.sv-wipe i:last-child { right: 10px; }
+.sv-wipe i:last-child { right: calc(100% + 10px); }
 .svc-scene:not([data-s='on']) * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
   .svc-scene { transition: none; transform: none; }
@@ -853,6 +866,7 @@
 .type-caret { display: inline-block; width: .07em; min-width: 2px; height: .95em; margin: 0 calc(-.15em - 2px) 0 .08em; vertical-align: -.08em; background: rgb(245 243 239 / .85); animation: svcBlink .9s steps(2) infinite; }
 /* animation must stop too, or its keyframed opacity overrides the fade */
 .type-caret[data-done='1'] { animation: none; opacity: 0; transition: opacity .3s 1.4s; }
+.type-caret[data-done='wait'] { animation: none; opacity: 0; } /* not typing yet: a dozen idle carets blinked across the page */
 @media (prefers-reduced-motion: reduce) { .type-caret { display: none; } }
 
 /* ---- pricing: three bands, each with its own light ---- */
@@ -907,6 +921,7 @@
 }
 .art-stop[data-side='r'] { flex-direction: row-reverse; }
 .art-stop[data-on='1'] .art-take { pointer-events: auto; }
+.art-take::after { content: ''; position: absolute; inset: 0; z-index: 6; background: #0c0c0c; opacity: var(--dim, 0); pointer-events: none; }
 
 /* the frame: hung at a slight angle like a corridor wall, squares up when you roll */
 .art-take {
@@ -989,7 +1004,7 @@
 /* once the camera is up, the room behind goes dark so the take is the only light */
 .qf-pin::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: var(--on); background: radial-gradient(ellipse 75% 70% at 50% 45%, rgb(14 14 14 / .82), rgb(14 14 14 / .97)); }
 .qf-pin[data-in='1'] .art-word { opacity: 1; transform: none; }
-.qf-intro { opacity: calc(1 - var(--intro)); transform: translateY(calc(var(--intro) * -6vh)) scale(calc(1 - var(--intro) * .06)); filter: blur(calc(var(--intro) * 8px)); }
+.qf-intro { opacity: calc(1 - var(--intro)); transform: translateY(calc(var(--intro) * -6vh)) scale(calc(1 - var(--intro) * .06)); }
 
 .qf-steps li {
   position: absolute; inset-inline: 0; opacity: 0; translate: 0 10px; transition: opacity .5s, translate .5s;
@@ -1027,6 +1042,8 @@
 .qf-card { position: absolute; left: 0; top: 0; opacity: 0; transform-style: preserve-3d; will-change: transform, width, height; }
 .qf-snap, .qf-post { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 3px; }
 .qf-snap { background: var(--snap) var(--bx) 0 / var(--bw) var(--bh) no-repeat; opacity: calc(1 - clamp(0, (var(--fly) - .45) * 3, 1)); z-index: 1; }
+.qf-card[data-live='0'] .qf-post { filter: brightness(.55) saturate(.6); }
+.qf-card .qf-post { transition: filter .6s ease; }
 .qf-post { object-fit: cover; opacity: clamp(0, (var(--fly) - .45) * 3, 1); box-shadow: 0 30px 60px -25px rgb(0 0 0 / .9); outline: 1px solid rgb(245 243 239 / .18); }
 .qf-t, .qf-n { position: absolute; left: 0; min-width: 100%; width: max-content; max-width: max(100%, 13ch); opacity: clamp(0, (var(--fly) - .85) * 7, 1); }
 .qf-t { white-space: nowrap; }

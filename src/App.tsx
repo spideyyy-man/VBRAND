@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState, lazy, Suspense } from 'react'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Nav } from './sections/Nav'
 import { Cursor } from './sections/Cursor'
 import { Intro } from './sections/Intro'
@@ -70,6 +69,15 @@ export default function App() {
 
   useEffect(() => initScroll(), [])
 
+  /* Looping CSS (feed bars, carets, playheads) kept restyling every frame from sections far off screen; freeze them there. */
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.toggleAttribute('data-off', !e.isIntersecting)),
+    )
+    document.querySelectorAll('section').forEach((s) => io.observe(s))
+    return () => io.disconnect()
+  }, [])
+
   useEffect(() => {
     if (!intro) setBooted(true)
   }, [intro])
@@ -96,12 +104,9 @@ export default function App() {
     }
   }, [])
 
-  /* Section offsets move once webfonts land — remeasure both systems. */
+  /* Section offsets move once webfonts land — remeasure. */
   useEffect(() => {
-    const refresh = () => {
-      measureAnchors()
-      ScrollTrigger.refresh()
-    }
+    const refresh = () => measureAnchors()
     document.fonts?.ready.then(refresh).catch(() => {})
     window.addEventListener('load', refresh)
     const t = window.setTimeout(refresh, 1400)

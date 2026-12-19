@@ -26,6 +26,9 @@ export function CaseStudy({
     lenis?.stop()
     closeRef.current?.focus()
     panelRef.current?.scrollTo({ top: 0 })
+    // the card's film is the only one that rolls; the page's films hold underneath and resume on close
+    const held = Array.from(document.querySelectorAll('video')).filter((v) => !v.paused && !panelRef.current?.contains(v))
+    held.forEach((v) => v.pause())
 
     const focusables = () =>
       Array.from(
@@ -58,6 +61,7 @@ export function CaseStudy({
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = prevOverflow
       lenis?.start()
+      held.forEach((v) => v.play().catch(() => {}))
       ;(returnFocus.current as HTMLElement | null)?.focus?.()
     }
   }, [project, onClose])

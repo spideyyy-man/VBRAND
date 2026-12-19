@@ -100,6 +100,9 @@ export function Problem() {
           const y = half ? (off * SPEED[i]) % half : 0
           c.style.transform = `translate3d(0, ${(-y).toFixed(1)}px, 0)`
         })
+        // its last screen sits under position's iris: the hidden feed's loops stop there (see section[data-off] in index.css)
+        const idle = r.bottom < vh
+        if (idle !== pn.hasAttribute('data-off')) pn.toggleAttribute('data-off', idle)
         const out = `${(speed / 110).toFixed(1)}`
         if (out !== lastOut && speedOut.current) speedOut.current.textContent = lastOut = out
       }

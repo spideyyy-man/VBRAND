@@ -1,4 +1,4 @@
-import { box, whileNear } from '../lib/whileNear'
+import { box, holdsCentre, whileNear } from '../lib/whileNear'
 import { useEffect, useRef, useState } from 'react'
 import { POSITION, PRINCIPLES } from '../content/site'
 import { LensCut } from './LensCut'
@@ -21,7 +21,8 @@ export function Position() {
     const tr = track.current
     const pn = pin.current
     if (!tr || !pn) return
-    let cur = -2, rolling = 0
+    let cur = -2
+    const v = pn.querySelector('video')
     const tick = () => {
       const r = box(tr)
       const vh = innerHeight
@@ -35,23 +36,11 @@ export function Position() {
         const bp = Math.min(1, Math.max(0, (t - Math.max(0, b) * 0.33) / 0.33))
         pn.style.setProperty('--bp', bp.toFixed(3))
         // the footage only rolls once the brief is written, and only while the pin is on screen
-        // pass 2 rolls the flat copy; the graded copy only decodes in pass 3, where it is seen
-        const roll = r.top < vh && r.bottom > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches ? Math.max(0, b) : 0
-        if (roll !== rolling) {
-          rolling = roll
-          const [log, graded] = Array.from(pn.querySelectorAll('video'))
-          const run = (v: HTMLVideoElement | undefined, on: boolean, t = 0) => {
-            if (!v) return
-            if (!on) return v.pause()
-            if (v.paused) {
-              v.currentTime = t
-              v.play().catch(() => {})
-            }
-          }
-          run(log, roll >= 1)
-          run(graded, roll >= 2, log?.currentTime ?? 0)
-        }
-      }
+        // services is pulled up a screen over the end of this track, so the footage stops a screen early
+        const roll = b >= 1 && holdsCentre({ top: r.top, bottom: r.bottom - vh }) && !matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (v && roll && v.paused) v.play().catch(() => {})
+        else if (v && !roll && !v.paused) v.pause()
+      } else if (v && !v.paused) v.pause()
     }
     return whileNear(tr, tick)
   }, [])
@@ -103,8 +92,9 @@ export function Position() {
             <div aria-hidden className="pf">
               <div className="pf-screen">
                 {/* the same real shot twice: flat as it comes off the camera, and graded */}
-                <video className="pf-shot pf-shot--log" src="/video/atlas-fold.mp4" poster="/img/crafts/atlas-fold.jpg" muted loop playsInline preload="none" />
-                <video className="pf-shot pf-shot--graded" src="/video/atlas-fold.mp4" poster="/img/crafts/atlas-fold.jpg" muted loop playsInline preload="none" />
+                {/* one decoder: the flat log pass is a grade laid over the same footage, wiped away in pass 3 */}
+                <video className="pf-shot" src="/video/atlas-fold.mp4" poster="/img/crafts/atlas-fold.jpg" muted loop playsInline preload="none" />
+                <i aria-hidden className="pf-logpass" />
                 {/* 01: page one of the treatment, before any camera is booked */}
                 <div className="pf-brief">
                   <div className="pf-page">
