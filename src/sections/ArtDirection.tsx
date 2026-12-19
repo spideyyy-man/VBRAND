@@ -145,7 +145,8 @@ export function ArtDirection() {
         let cam = -1 + 0.7 * smooth(0.88, 0.96, t)
         for (let j = 0; j < PLATES.length; j++) cam += smooth(0.1 + j * 0.2, 0.18 + j * 0.2, t)
         pn.style.setProperty('--w', smooth(0.08, 0.17, t).toFixed(4))
-        pn.style.setProperty('--c', smooth(0.9, 0.98, t).toFixed(4))
+        // the closing line holds, then clears before the pin lets go (it rode up under the nav)
+        pn.style.setProperty('--c', (smooth(0.9, 0.96, t) * (1 - smooth(0.975, 0.999, t))).toFixed(4))
         let on = -1
         PLATES.forEach((_, i) => {
           const rel = cam - i

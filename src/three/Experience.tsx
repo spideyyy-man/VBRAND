@@ -21,8 +21,9 @@ function canvasOpacity(f: number) {
   if (f < 6.45) return 1
   if (f < 6.9) return 1 - (f - 6.45) / 0.45
   if (f < 7.5) return 0
-  if (f < 7.9) return (f - 7.5) / 0.4
-  return 1
+  // studio and contact are the copy-dense close: the mark stays a backdrop there instead of a slab across the text
+  if (f < 7.9) return ((f - 7.5) / 0.4) * 0.45
+  return 0.45
 }
 
 class GLBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {

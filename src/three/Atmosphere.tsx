@@ -44,7 +44,7 @@ function floorTexture() {
   ctx.fillStyle = glow
   ctx.fillRect(0, 0, size, size)
 
-  ctx.strokeStyle = 'rgba(245,243,239,0.10)'
+  ctx.strokeStyle = 'rgba(245,243,239,0.07)'
   ctx.lineWidth = 1
   const step = size / 16
   for (let i = 0; i <= 16; i++) {
@@ -116,11 +116,9 @@ export function Atmosphere() {
       </mesh>
 
       <mesh ref={floorRef} geometry={floorGeo} rotation={[-Math.PI / 2, 0, 0]} position={[0, -10, 0]}>
-        <meshStandardMaterial
+        {/* unlit: the scene's point lights flooded a lit floor into a grey slab with a visible edge; it now shows exactly its dark grid and fogs out */}
+        <meshBasicMaterial
           map={floorTex ?? undefined}
-          color="#ffffff"
-          metalness={0.55}
-          roughness={0.6}
           transparent
           opacity={0.9}
           depthWrite={false}

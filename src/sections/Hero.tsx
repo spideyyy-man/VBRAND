@@ -39,6 +39,8 @@ const smooth = (a: number, b: number, v: number) => {
 export function Hero({ booted }: { booted: boolean }) {
   const sec = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
+  const knock = useRef<HTMLDivElement>(null)
+  const film = useRef<HTMLVideoElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
   const tc = useRef<HTMLSpanElement>(null)
   const head = useRef<HTMLSpanElement>(null)
@@ -93,7 +95,8 @@ export function Hero({ booted }: { booted: boolean }) {
    */
   useEffect(() => {
     const el = sec.current
-    const st = stage.current
+    const st = knock.current
+    const v = film.current
     const h1 = title.current
     if (!el || !st || !h1) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -179,8 +182,14 @@ export function Hero({ booted }: { booted: boolean }) {
         // the splice marks belong to the assembled cut, so they go first
         const cutAlpha = String(1 - smooth(0, 0.18, p))
         cuts.forEach((c) => (c.style.opacity = cutAlpha))
-        // the stage goes from black to the lit world as the letters clear
+        // the black falls away as the letters clear and the film fills the frame; the film then hands over to the world
         st.style.backgroundColor = `rgba(5,5,5,${(1 - smooth(0.2, 0.6, p)).toFixed(3)})`
+        if (v) {
+          v.style.opacity = (1 - smooth(0.75, 1, y / vh)).toFixed(3)
+          const roll = !reduce && y < vh // one film at a time: it stops as the premise takes the centre
+          if (roll && v.paused) v.play().catch(() => {})
+          else if (!roll && !v.paused) v.pause()
+        }
         // the playhead runs the whole page
         const max = S.max
         if (head.current) head.current.style.left = `${((y / max) * 100).toFixed(2)}%`
@@ -224,6 +233,7 @@ export function Hero({ booted }: { booted: boolean }) {
         // a fast jump (nav link, fling) can skip the fade-out frames above
         if (dock.current) dock.current.style.visibility = 'hidden'
         if (irisSvg.current) irisSvg.current.style.visibility = 'hidden'
+        if (v && !v.paused) v.pause()
       }
     }
     addEventListener('pointermove', move, { passive: true })
@@ -259,8 +269,36 @@ export function Hero({ booted }: { booted: boolean }) {
   let n = 0
   return (
     <section ref={sec} id="top" data-act="identity" className="relative h-[200svh]">
-      <div ref={stage} className="sticky top-0 flex h-[100svh] flex-col overflow-hidden bg-[#050505] pb-[124px]">
-        <div className="shell flex items-start justify-between gap-6 pt-[104px]">
+      <div ref={stage} className="sticky top-0 isolate h-[100svh] overflow-hidden">
+        {/* the film plays inside the letters: white type on a black multiply layer knocks out to the footage beneath */}
+        <video ref={film} aria-hidden className="absolute inset-0 h-full w-full object-cover" src="/video/hero-knock.mp4" poster="/video/hero-knock.jpg" muted loop playsInline preload="auto" />
+        {/* keeps the labels and the timeline readable once the film fills the frame */}
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(5,5,5,.6),transparent_22%,transparent_68%,rgba(5,5,5,.75))]" />
+        <div ref={knock} className="hero-knock absolute inset-0 flex flex-col bg-[#050505] pb-[124px] pt-[104px]">
+          <div aria-hidden className="h-4" />
+          <div className="shell flex flex-1 items-center">
+            <h1 ref={title} aria-label="Films people remember." className="hero-kinetic relative w-full select-none">
+              {LINES.map((line) => (
+                <span key={line.word} aria-hidden className={`relative flex ${line.align}`}>
+                  <span className={`relative inline-flex ${line.className}`}>
+                    {Array.from(line.word).map((ch) => {
+                      const i = n++
+                      return (
+                        <span key={i} data-glyph-o className="inline-block will-change-transform">
+                          <span data-glyph className="inline-block opacity-0">
+                            {ch}
+                          </span>
+                        </span>
+                      )
+                    })}
+                    <span data-cutline className="absolute -bottom-[0.04em] left-0 h-[2px] w-full origin-left scale-x-0 bg-lime/60" />
+                  </span>
+                </span>
+              ))}
+            </h1>
+          </div>
+        </div>
+        <div className="shell absolute inset-x-0 top-0 flex items-start justify-between gap-6 pt-[104px]">
           <p data-hero-fade className="label opacity-0">
             VBRAND<span className="hidden sm:inline"> <span className="text-paper/45">—</span> video production studio</span>
           </p>
@@ -271,29 +309,6 @@ export function Hero({ booted }: { booted: boolean }) {
             />
             Accepting projects
           </p>
-        </div>
-
-        {/* the assembled headline */}
-        <div className="shell flex flex-1 items-center">
-          <h1 ref={title} aria-label="Films people remember." className="hero-kinetic relative w-full select-none">
-            {LINES.map((line) => (
-              <span key={line.word} aria-hidden className={`relative flex ${line.align}`}>
-                <span className={`relative inline-flex ${line.className}`}>
-                  {Array.from(line.word).map((ch) => {
-                    const i = n++
-                    return (
-                      <span key={i} data-glyph-o className="inline-block will-change-transform">
-                        <span data-glyph className="inline-block opacity-0">
-                          {ch}
-                        </span>
-                      </span>
-                    )
-                  })}
-                  <span data-cutline className="absolute -bottom-[0.04em] left-0 h-[2px] w-full origin-left scale-x-0 bg-lime/60" />
-                </span>
-              </span>
-            ))}
-          </h1>
         </div>
 
       </div>

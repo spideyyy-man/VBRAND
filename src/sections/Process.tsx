@@ -163,7 +163,7 @@ export function Process() {
           if (!el) return
           const d = j - p
           el.style.setProperty('--d', d.toFixed(3))
-          el.style.opacity = String(Math.max(0, Math.min(1, d < 0 ? 1 + d * 2.2 : 1 - d * 0.42)) * intro * (1 - smooth(0, 0.18, c)))
+          el.style.opacity = String(Math.max(0, Math.min(1, d < 0 ? 1 + d * 2.2 : 1 - d * 0.42)) * Math.max(0, intro * 2 - 1) * (1 - smooth(0, 0.18, c)))
         })
         const nk = Math.min(N - 1, Math.round(p))
         if (nk !== ck) {
