@@ -37,6 +37,13 @@ let lastY = 0
 let lastT = 0
 let cleanupFns: Array<() => void> = []
 
+/** Document offset from layout alone: sections are scaled in flight (useFlythrough), and a rect read then would be off. */
+export function docTop(el: Element) {
+  let top = 0
+  for (let n = el as HTMLElement | null; n; n = n.offsetParent as HTMLElement | null) top += n.offsetTop
+  return top
+}
+
 export function measureAnchors() {
   pageH = 0
   // offsetTop is relative to the nearest positioned ancestor, which is wrong for
@@ -44,7 +51,7 @@ export function measureAnchors() {
   const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-act]'))
   anchors = nodes.map((el) => ({
     id: el.dataset.act ?? '',
-    top: Math.round(el.getBoundingClientRect().top + window.scrollY),
+    top: Math.round(docTop(el)),
   }))
   anchors.sort((a, b) => a.top - b.top)
   read()

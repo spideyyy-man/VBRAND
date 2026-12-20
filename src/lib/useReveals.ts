@@ -56,36 +56,50 @@ export function useReveals(deps: unknown[] = []) {
 }
 
 /**
- * Pass-through. A section's copy recedes over the same scroll band in which the camera travels
- * to the next scene (its bottom edge crossing 75% → 10% of the viewport, see actBlend), so text
- * and world leave together instead of the copy scrolling flat over a moving camera. Hero and
- * contact are the bookends: skipped, and pinned scenes ([data-pinned]) leave through their own
- * lens cut instead.
+ * Fly-through. Every hand-off that is not a lens cut is one camera move: the outgoing scene rushes
+ * past the lens (scales up around the screen centre and dissolves, in front), while the incoming one
+ * approaches out of the depth of the 3D world behind it. Both are tied to the scroll, over the same
+ * band in which the WebGL camera travels to the next set (see actBlend), so page and world move as
+ * one shot. The hero's iris and the two pulled-up cuts (-mt, LensCut) keep their own transitions.
  */
-export function useParallax() {
+export function useFlythrough() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const items = gsap.utils
-      .toArray<HTMLElement>('section[data-act]:not(#top):not(#contact):not([data-pinned])')
-      .map((sec) => ({ sec, shell: sec.querySelector<HTMLElement>('.shell'), last: -1 }))
-      .filter((x): x is { sec: HTMLElement; shell: HTMLElement; last: number } => !!x.shell)
+    const secs = gsap.utils.toArray<HTMLElement>('main > section')
+    const cut = (el?: HTMLElement) => !!el && parseFloat(getComputedStyle(el).marginTop) < 0
+    const items = secs.map((sec, i) => ({
+      sec,
+      enter: i > 0 && secs[i - 1].id !== 'top' && !cut(sec),
+      exit: i < secs.length - 1 && sec.id !== 'top' && !cut(secs[i + 1]),
+      last: '',
+    }))
+    const smooth = (v: number) => v * v * (3 - 2 * v)
+    const clamp = (v: number) => Math.min(1, Math.max(0, v))
     const unsub = onScroll((s) => {
       for (const it of items) {
-        const b = box(it.sec).bottom / s.vh
-        const k = Math.min(1, Math.max(0, (0.75 - b) / 0.65))
-        const e = Math.round(k * k * 1000) / 1000 // power2.in
-        if (e === it.last) continue
-        it.last = e
-        it.shell.style.opacity = String(1 - e)
-        it.shell.style.transform = e ? `translate3d(0, ${-70 * e}px, 0) scale(${1 - 0.04 * e})` : ''
+        const b = box(it.sec)
+        const e = it.enter ? smooth(clamp(b.top / s.vh)) : 0 // 1 while still deep, 0 once landed
+        const k = it.exit ? clamp(1 - b.bottom / s.vh) : 0 // 0 in place, 1 once past the lens
+        const kk = k * k
+        // off screen it needs no styling (and a scaled layer per far section would cost memory)
+        const key = b.top < s.vh && b.bottom > 0 && (e || kk) ? `${e.toFixed(3)}|${kk.toFixed(3)}` : ''
+        if (key === it.last) continue
+        it.last = key
+        const st = it.sec.style
+        if (!key) {
+          st.transform = st.opacity = st.transformOrigin = st.zIndex = st.willChange = ''
+          continue
+        }
+        st.willChange = 'transform, opacity'
+        st.transformOrigin = `50% ${(s.vh / 2 - b.top).toFixed(0)}px` // the centre of the screen, not of the section
+        st.transform = `scale(${((1 - 0.36 * e) * (1 + 0.55 * kk)).toFixed(4)})`
+        st.opacity = String((clamp((1 - e) / 0.7) * (1 - kk)).toFixed(3))
+        st.zIndex = kk ? '11' : '' // the scene passing the camera is the nearer one
       }
     })
     return () => {
       unsub()
-      items.forEach((it) => {
-        it.shell.style.opacity = ''
-        it.shell.style.transform = ''
-      })
+      items.forEach(({ sec: { style: st } }) => (st.transform = st.opacity = st.transformOrigin = st.zIndex = st.willChange = ''))
     }
   }, [])
 }

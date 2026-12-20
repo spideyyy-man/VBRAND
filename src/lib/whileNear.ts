@@ -1,5 +1,5 @@
 import gsap from 'gsap'
-import { S } from './scroll'
+import { S, docTop } from './scroll'
 /**
  * Runs `frame` every animation frame, but only while `el` is within a screen
  * and a half of the viewport. Pinned sections each drive their own loop; left
@@ -53,8 +53,7 @@ if (typeof window !== 'undefined') {
 export function box(el: Element) {
   let c = docBox.get(el)
   if (!c || c.gen !== gen) {
-    const r = el.getBoundingClientRect()
-    c = { top: r.top + scrollY, height: r.height, gen }
+    c = { top: docTop(el), height: (el as HTMLElement).offsetHeight, gen }
     docBox.set(el, c)
   }
   const top = c.top - S.y

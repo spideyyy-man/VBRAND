@@ -14,7 +14,7 @@ import { Studio } from './sections/Studio'
 import { Contact } from './sections/Contact'
 import { Footer } from './sections/Footer'
 import { CaseStudy } from './sections/CaseStudy'
-import { useParallax, useReveals } from './lib/useReveals'
+import { useFlythrough, useReveals } from './lib/useReveals'
 import { initScroll, measureAnchors } from './lib/scroll'
 import { requestInquiry } from './lib/inquiry'
 import { PROJECTS, type Project } from './content/site'
@@ -65,7 +65,7 @@ export default function App() {
   const [showCanvas, setShowCanvas] = useState(false)
 
   useReveals()
-  useParallax()
+  useFlythrough()
 
   useEffect(() => initScroll(), [])
 
