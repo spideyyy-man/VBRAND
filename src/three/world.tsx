@@ -1,6 +1,7 @@
 import { ClosingStage, StudioStage } from './stages/mark'
 import { OpeningStage } from './stages/opening'
 import { PremiseStage } from './stages/premise'
+import { PositionStage } from './stages/position'
 import { Reel } from './stages/reel'
 
 /**
@@ -22,6 +23,7 @@ export function World() {
     <>
       <OpeningStage />
       <PremiseStage />
+      <PositionStage />
       {/* position reads on the lit floor alone; the pillars cut through its list */}
       {/* services carries its own photography; a 3D prop there only fought the copy */}
       {/* formats carries its own camera-to-posts film; the 3D eight-frame wall fought it */}

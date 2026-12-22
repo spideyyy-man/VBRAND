@@ -248,7 +248,7 @@ export function PremiseStage() {
     hm.visible = h > 0.001 && leave > 0.001
     if (t > 0.6 && !video.current) {
       const el = document.createElement('video')
-      el.src = '/video/crafts/watch.mp4'
+      el.src = '/video/groundwork.mp4'
       el.muted = true
       el.loop = true
       el.playsInline = true

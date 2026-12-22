@@ -20,6 +20,9 @@ export const W = {
   zoom: 0,
   /** a rack focus a stage can pull: distance to hold focus at, and how much it overrides the cursor (0..1) */
   hold: 0,
+  /** position pin progress, its pass and pass progress, and its board's screen rect */
+  pos: { t: -1, step: -1, bp: 0 },
+  pf: [0, 0, 0, 0] as [number, number, number, number],
   holdK: 0,
   tier: 'low' as 'low' | 'high',
 }

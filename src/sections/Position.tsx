@@ -1,6 +1,7 @@
-import { box, holdsCentre, whileNear } from '../lib/whileNear'
+import { box, whileNear } from '../lib/whileNear'
 import { useEffect, useRef, useState } from 'react'
 import { POSITION, PRINCIPLES } from '../content/site'
+import { W } from '../three/path'
 import { LensCut } from './LensCut'
 
 /**
@@ -22,7 +23,7 @@ export function Position() {
     const pn = pin.current
     if (!tr || !pn) return
     let cur = -2
-    const v = pn.querySelector('video')
+    const screen = pn.querySelector<HTMLElement>('.pf-screen')
     const tick = () => {
       const r = box(tr)
       const vh = innerHeight
@@ -35,12 +36,18 @@ export function Position() {
         }
         const bp = Math.min(1, Math.max(0, (t - Math.max(0, b) * 0.33) / 0.33))
         pn.style.setProperty('--bp', bp.toFixed(3))
-        // the footage only rolls once the brief is written, and only while the pin is on screen
-        // services is pulled up a screen over the end of this track, so the footage stops a screen early
-        const roll = b >= 1 && holdsCentre({ top: r.top, bottom: r.bottom - vh }) && !matchMedia('(prefers-reduced-motion: reduce)').matches
-        if (v && roll && v.paused) v.play().catch(() => {})
-        else if (v && !roll && !v.paused) v.pause()
-      } else if (v && !v.paused) v.pause()
+        // the board is the 3D shot (three/stages/position): hand it the passes and where the board sits, live through the cuts' scaling
+        W.pos.t = t
+        W.pos.step = b
+        W.pos.bp = bp
+        if (screen && t > -0.1 && t < 1.1) {
+          const q = screen.getBoundingClientRect()
+          W.pf[0] = q.left
+          W.pf[1] = q.top
+          W.pf[2] = q.width
+          W.pf[3] = q.height
+        }
+      } else W.pos.t = -1
     }
     return whileNear(tr, tick)
   }, [])
@@ -91,10 +98,7 @@ export function Position() {
             </div>
             <div aria-hidden className="pf">
               <div className="pf-screen">
-                {/* the same real shot twice: flat as it comes off the camera, and graded */}
-                {/* one decoder: the flat log pass is a grade laid over the same footage, wiped away in pass 3 */}
-                <video className="pf-shot" src="/video/atlas-fold.mp4" poster="/img/crafts/atlas-fold.jpg" muted loop playsInline preload="none" />
-                <i aria-hidden className="pf-logpass" />
+                {/* the footage, the glass and the crops are the 3D shot behind this window */}
                 {/* 01: page one of the treatment, before any camera is booked */}
                 <div className="pf-brief">
                   <div className="pf-page">
