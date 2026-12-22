@@ -96,7 +96,7 @@ const BEAM_FRAG = /* glsl */ `
     float dust = noise(vec2(a * 3.0, along * 6.0 - uTime * 0.12)) * 0.6 + noise(vec2(a * 9.0, along * 14.0 + uTime * 0.05)) * 0.4;
     float k = pow(along, 1.6) * (0.55 + 0.45 * dust);
     // a volume, not a surface: thick through the middle, nothing at the silhouette
-    gl_FragColor = vec4(uColor * k * pow(vEdge, 2.6) * 0.075 * uOn, 1.0);
+    gl_FragColor = vec4(uColor * k * pow(vEdge, 2.6) * 0.045 * uOn, 1.0);
   }
 `
 
@@ -248,13 +248,15 @@ function Lens() {
       color: '#000000',
       roughness: 0.04,
       metalness: 0,
-      clearcoat: 1,
+      // a soft coat: at full strength the grazing edge caught the lamp as a neon ring
+      clearcoat: 0.35,
       clearcoatRoughness: 0.02,
+      specularIntensity: 0.45,
       iridescence: 1,
       iridescenceIOR: 1.7,
       iridescenceThicknessMinimum: 240,
       iridescenceThicknessMaximum: 520,
-      envMapIntensity: 5,
+      envMapIntensity: 2.6,
       transparent: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
@@ -262,7 +264,7 @@ function Lens() {
     })
     const metal = new THREE.MeshStandardMaterial({ color: '#6d6d6d', metalness: 1, roughness: 0.3, envMapIntensity: 1.6 })
     const ink = new THREE.MeshStandardMaterial({ color: '#0d0d0d', metalness: 0.6, roughness: 0.55 })
-    const mark = new THREE.MeshBasicMaterial({ color: LIME.clone().multiplyScalar(2.2), toneMapped: false })
+    const mark = new THREE.MeshBasicMaterial({ color: LIME.clone().multiplyScalar(0.28), toneMapped: false })
     return { glass, metal, ink, mark }
   }, [])
   const geos = useMemo(
@@ -500,7 +502,7 @@ const FOG_FRAG = /* glsl */ `
     float edge = smoothstep(60., 18., length(p * vec2(.8, 1.)));
     // lit lime where the beam falls, a cold grey elsewhere
     float pool = exp(-dot(p - vec2(0., 6.), p - vec2(0., 6.)) / 46.);
-    vec3 col = vec3(.018, .022, .026) + vec3(.55, .8, .2) * pool * 1.3;
+    vec3 col = vec3(.018, .022, .026) + vec3(.55, .8, .2) * pool * .45;
     gl_FragColor = vec4(col * n * edge * .5 * uOn, 1.);
   }
 `
@@ -556,7 +558,7 @@ function LightPool() {
             float r = length(vUv - .5) * 2.;
             // a hot centre and a soft shoulder, the way a lamp lands on a wet floor
             float k = exp(-r * r * 9.) * .9 + exp(-r * r * 2.6) * .25;
-            gl_FragColor = vec4(vec3(.62, 1., .24) * k * .55 * uOn, 1.);
+            gl_FragColor = vec4(vec3(.62, 1., .24) * k * .22 * uOn, 1.);
           }
         `,
         uniforms: { uOn: { value: 0 } },
@@ -618,7 +620,7 @@ const DUST_FRAG = /* glsl */ `
   void main() {
     float r = length(gl_PointCoord - .5);
     float a = smoothstep(.5, 0., r);
-    gl_FragColor = vec4(vec3(.85, 1., .6) * a * vLit * uOn * 1.4, 1.);
+    gl_FragColor = vec4(vec3(.85, 1., .6) * a * vLit * uOn * .9, 1.);
   }
 `
 

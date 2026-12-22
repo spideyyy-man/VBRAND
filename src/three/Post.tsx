@@ -58,8 +58,8 @@ const FRAG = /* glsl */ `
     }
     float focus = mix(n > 0. ? f / n : 44., uHold, uHoldK);
     float here = dist(uv);
-    float coc = clamp(abs(here - focus) / max(focus, .1) * .8, 0., 1.) * uDof;
-    float lod = coc * 2.6;
+    float coc = clamp(abs(here - focus) / max(focus, .1) * .45, 0., 1.) * uDof;
+    float lod = coc * 1.8;
 
     // chromatic fringe grows toward the edges and with speed
     vec2 ca = c * (.0025 + uSpeed * .012) * r;
@@ -81,22 +81,20 @@ const FRAG = /* glsl */ `
       col = mix(col, z / 6., clamp(uSpeed * 1.6, 0., .85));
     }
 
-    // bloom off the mip chain: only what runs hot
+    // bloom off the mip chain: only the light sources themselves; a low threshold hazed every lit surface
     vec3 b = vec3(0);
-    b += max(textureLod(tColor, uv, 3.).rgb - 1.1, 0.) * .45;
-    b += max(textureLod(tColor, uv, 4.).rgb - .85, 0.) * .6;
-    b += max(textureLod(tColor, uv, 5.).rgb - .6, 0.) * .8;
-    b += max(textureLod(tColor, uv, 6.).rgb - .45, 0.) * .9;
+    b += max(textureLod(tColor, uv, 3.).rgb - 2.2, 0.) * .25;
+    b += max(textureLod(tColor, uv, 5.).rgb - 1.8, 0.) * .3;
     col += b;
 
-    // anamorphic streak: hot points stretch sideways in a cool line
+    // anamorphic streak: only the hottest points stretch sideways in a cool line
     float s = 0.;
     // sampled from a deep mip at a step below its texel size, so it reads as one line, not a row of copies
     for (int i = -10; i <= 10; i++) {
       float w = 1. - abs(float(i)) / 11.;
-      s += max(luma(textureLod(tColor, uv + vec2(float(i) * .009, 0.), 6.).rgb) - .9, 0.) * w * w;
+      s += max(luma(textureLod(tColor, uv + vec2(float(i) * .009, 0.), 6.).rgb) - 2., 0.) * w * w;
     }
-    col += vec3(.45, .75, 1.) * s * .06;
+    col += vec3(.45, .75, 1.) * s * .04;
 
     col *= uExposure;
     col = aces(col * 1.05);
