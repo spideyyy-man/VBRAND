@@ -85,7 +85,7 @@ export default function App() {
 
   useEffect(() => {
     const idle = window.requestIdleCallback
-      ? window.requestIdleCallback(() => setShowCanvas(true), { timeout: 1500 })
+      ? window.requestIdleCallback(() => setShowCanvas(true), { timeout: 350 })
       : window.setTimeout(() => setShowCanvas(true), 260)
     return () => {
       if (window.cancelIdleCallback && typeof idle === 'number') window.cancelIdleCallback(idle)

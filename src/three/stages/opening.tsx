@@ -18,6 +18,7 @@ import { W } from '../path'
 const LIME = new THREE.Color('#c6ff3d')
 const FLOOR_Y = -3.2
 const TITLE_Z = -11
+const LAMP_Y = 10.4
 
 /** A fluorescent tube striking: dark, three failed strikes, a dim catch, then full with a faint buzz. */
 function strike(t: number) {
@@ -51,6 +52,9 @@ export function OpeningStage() {
       <WetFloor />
       <Lens />
       <ProjectedTitle />
+      <LightPool />
+      <GroundFog />
+      <BeamDust />
     </>
   )
 }
@@ -92,13 +96,14 @@ const BEAM_FRAG = /* glsl */ `
     float dust = noise(vec2(a * 3.0, along * 6.0 - uTime * 0.12)) * 0.6 + noise(vec2(a * 9.0, along * 14.0 + uTime * 0.05)) * 0.4;
     float k = pow(along, 1.6) * (0.55 + 0.45 * dust);
     // a volume, not a surface: thick through the middle, nothing at the silhouette
-    gl_FragColor = vec4(uColor * k * pow(vEdge, 2.2) * 0.07 * uOn, 1.0);
+    gl_FragColor = vec4(uColor * k * pow(vEdge, 2.6) * 0.075 * uOn, 1.0);
   }
 `
 
 function WorkLight() {
   const spot = useRef<THREE.SpotLight>(null)
   const beam = useRef<THREE.Mesh>(null)
+  const lamp = useRef<THREE.Mesh>(null)
   const clock = useStageClock()
   const target = useMemo(() => {
     const o = new THREE.Object3D()
@@ -120,7 +125,7 @@ function WorkLight() {
     [],
   )
   // a cone from the lamp (apex up) to a pool on the floor
-  const geo = useMemo(() => new THREE.CylinderGeometry(0.12, 6.2, 15.8, 48, 1, true), [])
+  const geo = useMemo(() => new THREE.CylinderGeometry(0.14, 5.4, 13.6, 64, 1, true), [])
   useEffect(() => () => (geo.dispose(), mat.dispose()), [geo, mat])
 
   useFrame((state) => {
@@ -133,17 +138,19 @@ function WorkLight() {
     mat.uniforms.uOn.value = on * hero
     mat.uniforms.uTime.value = state.clock.elapsedTime
     if (beam.current) beam.current.visible = hero > 0.01
+    // the tube itself goes dark between strikes
+    if (lamp.current) lamp.current.scale.setScalar(on > 0.02 ? 1 : 0.0001)
   })
 
   return (
     <>
       <primitive object={target} />
-      <spotLight ref={spot} position={[0, 12.6, -0.4]} target={target} angle={0.42} penumbra={0.75} distance={40} decay={1.7} color={LIME} />
-      <mesh ref={beam} geometry={geo} material={mat} position={[0, 12.6 - 7.9, -0.4]} renderOrder={2} />
+      <spotLight ref={spot} position={[0, LAMP_Y, -0.4]} target={target} angle={0.42} penumbra={0.75} distance={40} decay={1.7} color={LIME} />
+      <mesh ref={beam} geometry={geo} material={mat} position={[0, LAMP_Y - 6.8, -0.4]} renderOrder={2} />
       {/* the lamp itself: a hot bar the bloom picks up */}
-      <mesh position={[0, 12.65, -0.4]}>
-        <boxGeometry args={[1.3, 0.06, 0.16]} />
-        <meshBasicMaterial color={LIME.clone().multiplyScalar(6)} toneMapped={false} />
+      <mesh ref={lamp} position={[0, LAMP_Y + 0.05, -0.4]}>
+        <boxGeometry args={[1.6, 0.07, 0.18]} />
+        <meshBasicMaterial color={LIME.clone().multiplyScalar(9)} toneMapped={false} />
       </mesh>
     </>
   )
@@ -153,8 +160,40 @@ function WorkLight() {
 /* the floor                                                           */
 /* ------------------------------------------------------------------ */
 
+/** Puddles: a soft noise the reflection is pushed through, so it shivers and streaks like water on asphalt. */
+function rippleTexture() {
+  const s = 256
+  const c = document.createElement('canvas')
+  c.width = c.height = s
+  const ctx = c.getContext('2d')!
+  ctx.fillStyle = '#808080'
+  ctx.fillRect(0, 0, s, s)
+  for (let i = 0; i < 220; i++) {
+    const x = Math.random() * s, y = Math.random() * s, r = 4 + Math.random() * 26
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r)
+    const v = Math.random() > 0.5 ? 255 : 0
+    g.addColorStop(0, `rgba(${v},${v},${v},0.35)`)
+    g.addColorStop(1, `rgba(${v},${v},${v},0)`)
+    ctx.fillStyle = g
+    ctx.fillRect(x - r, y - r, r * 2, r * 2)
+  }
+  const tex = new THREE.CanvasTexture(c)
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping
+  tex.repeat.set(14, 14)
+  return tex
+}
+
 function WetFloor() {
   const ref = useRef<THREE.Mesh>(null)
+  const ripple = useMemo(rippleTexture, [])
+  // an empty environment of its own: the studio HDRI otherwise greys the whole floor
+  const noEnv = useMemo(() => {
+    const t = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1)
+    t.mapping = THREE.EquirectangularReflectionMapping
+    t.needsUpdate = true
+    return t
+  }, [])
+  useEffect(() => () => (ripple.dispose(), noEnv.dispose()), [ripple, noEnv])
   useFrame(() => {
     // the stage floor belongs to the opening; later acts have their own ground
     if (ref.current) ref.current.visible = W.f < 1.3
@@ -164,17 +203,21 @@ function WetFloor() {
       <planeGeometry args={[420, 420]} />
       <MeshReflectorMaterial
         resolution={W.tier === 'high' ? 1024 : 512}
-        blur={[520, 120]}
-        mixBlur={1.4}
-        mixStrength={3.2}
-        mixContrast={1.1}
-        mirror={0.85}
-        depthScale={1.1}
-        minDepthThreshold={0.25}
-        maxDepthThreshold={1.2}
-        roughness={1}
+        blur={[90, 380]}
+        mixBlur={0.9}
+        mixStrength={9}
+        mixContrast={1.25}
+        mirror={1}
+        depthScale={2.2}
+        minDepthThreshold={0.1}
+        maxDepthThreshold={1.6}
+        distortionMap={ripple}
+        distortion={0.22}
+        roughness={0.55}
         metalness={1}
-        color="#000000"
+        envMap={noEnv}
+        envMapIntensity={0}
+        color="#7c7c7c"
       />
     </mesh>
   )
@@ -193,6 +236,8 @@ const ELEMENTS = [
   { r: 1.4, z: 0.6, to: 8.8 },
   { r: 1.5, z: -0.4, to: 6.3 },
 ]
+
+const LENS_SIZE = 1.45
 
 function Lens() {
   const group = useRef<THREE.Group>(null)
@@ -259,13 +304,13 @@ function Lens() {
       p.position.x = Math.sin(i * 2.1) * 0.9 * k
       p.position.y = Math.cos(i * 1.7) * 0.6 * k
       p.rotation.set(Math.sin(i * 1.3) * 0.5 * k, Math.cos(i * 0.9) * 0.6 * k, t * 0.02 * (i % 2 ? 1 : -1))
-      p.scale.setScalar(1 + ease * (0.55 + i * 0.08))
+      p.scale.setScalar(LENS_SIZE * (1 + ease * (0.4 + i * 0.06)))
     })
     if (!W.reduce) {
       const settle = 1 - THREE.MathUtils.smoothstep(W.f, 0.05, 0.4)
       g.rotation.y = (Math.sin(t * 0.21) * 0.22 + W.px * 0.25) * settle
       g.rotation.x = (Math.sin(t * 0.16) * 0.06 - W.py * 0.12) * settle
-      g.position.y = Math.sin(t * 0.6) * 0.12 * settle
+      g.position.y = 0.6 + Math.sin(t * 0.6) * 0.12 * settle
     }
   })
 
@@ -356,12 +401,12 @@ const TITLE_FRAG = /* glsl */ `
     float line = clamp(floor((1. - vUv.y) * 3.), 0., 2.);
     float on = line < .5 ? uOn.x : line < 1.5 ? uOn.y : uOn.z;
     // scattering: thick haze glows, thin haze lets the beam through
-    float haze = .45 + .9 * n;
+    float haze = .7 + .55 * n;
     float keep = smoothstep(uBreak * 1.25 - .25, uBreak * 1.25, n);
     float a = t.a * keep * on;
     if (a < .35) discard; // the core writes depth so the focus can land on it; bloom makes the glow
     float scan = .93 + .07 * sin(vUv.y * 720. + uTime * 4.);
-    gl_FragColor = vec4(t.rgb * a * haze * scan * 2.4, 1.);
+    gl_FragColor = vec4(t.rgb * a * haze * scan * 1.35, 1.);
   }
 `
 const HAZE_FRAG = /* glsl */ `
@@ -423,7 +468,7 @@ function ProjectedTitle() {
   })
 
   return (
-    <group position={[0, 3.4, TITLE_Z]}>
+    <group position={[0, 5.6, TITLE_Z]}>
       <mesh ref={haze} position={[0, 0, -0.6]} material={mats.h} renderOrder={3}>
         <planeGeometry args={[TITLE_W * 1.6, TITLE_H * 1.9]} />
       </mesh>
@@ -432,4 +477,190 @@ function ProjectedTitle() {
       </mesh>
     </group>
   )
+}
+
+/* ------------------------------------------------------------------ */
+/* the air: the pool where the beam lands, ground fog, dust in the light */
+/* ------------------------------------------------------------------ */
+
+/** On for the opening only; everything below hands over as the camera passes the lens. */
+const heroOn = () => W.light * (1 - THREE.MathUtils.smoothstep(W.f, 0.85, 1.2))
+
+const FOG_FRAG = /* glsl */ `
+  uniform float uTime;
+  uniform float uOn;
+  uniform float uSeed;
+  varying vec2 vUv;
+  ${NOISE}
+  void main() {
+    vec2 p = (vUv - .5) * vec2(120., 80.);
+    // rolls slowly across the stage; thicker in drifts, gone toward the edges
+    float n = fbm(p * .055 + vec2(uTime * .035 + uSeed, uTime * .012));
+    n = smoothstep(.35, .85, n);
+    float edge = smoothstep(60., 18., length(p * vec2(.8, 1.)));
+    // lit lime where the beam falls, a cold grey elsewhere
+    float pool = exp(-dot(p - vec2(0., 6.), p - vec2(0., 6.)) / 46.);
+    vec3 col = vec3(.018, .022, .026) + vec3(.55, .8, .2) * pool * 1.3;
+    gl_FragColor = vec4(col * n * edge * .5 * uOn, 1.);
+  }
+`
+
+function GroundFog() {
+  const group = useRef<THREE.Group>(null)
+  const mats = useMemo(
+    () =>
+      [0, 1, 2].map(
+        (i) =>
+          new THREE.ShaderMaterial({
+            vertexShader: TITLE_VERT,
+            fragmentShader: FOG_FRAG,
+            uniforms: { uTime: { value: 0 }, uOn: { value: 0 }, uSeed: { value: i * 3.7 } },
+            transparent: true,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            side: THREE.DoubleSide,
+            toneMapped: false,
+          }),
+      ),
+    [],
+  )
+  useEffect(() => () => mats.forEach((m) => m.dispose()), [mats])
+  useFrame((state) => {
+    const on = heroOn()
+    if (group.current) group.current.visible = on > 0.005
+    mats.forEach((m) => {
+      m.uniforms.uTime.value = state.clock.elapsedTime
+      m.uniforms.uOn.value = on
+    })
+  })
+  return (
+    <group ref={group}>
+      {mats.map((m, i) => (
+        <mesh key={i} material={m} rotation={[-Math.PI / 2, 0, 0]} position={[0, FLOOR_Y + 0.25 + i * 0.55, 0]} renderOrder={1}>
+          <planeGeometry args={[120, 80]} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+function LightPool() {
+  const mat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        vertexShader: TITLE_VERT,
+        fragmentShader: /* glsl */ `
+          uniform float uOn;
+          varying vec2 vUv;
+          void main() {
+            float r = length(vUv - .5) * 2.;
+            // a hot centre and a soft shoulder, the way a lamp lands on a wet floor
+            float k = exp(-r * r * 9.) * .9 + exp(-r * r * 2.6) * .25;
+            gl_FragColor = vec4(vec3(.62, 1., .24) * k * .55 * uOn, 1.);
+          }
+        `,
+        uniforms: { uOn: { value: 0 } },
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        toneMapped: false,
+      }),
+    [],
+  )
+  const ref = useRef<THREE.Mesh>(null)
+  useEffect(() => () => mat.dispose(), [mat])
+  useFrame(() => {
+    const on = heroOn()
+    mat.uniforms.uOn.value = on
+    if (ref.current) ref.current.visible = on > 0.005
+  })
+  return (
+    <mesh ref={ref} material={mat} rotation={[-Math.PI / 2, 0, 0]} position={[0, FLOOR_Y + 0.02, -0.4]} renderOrder={1}>
+      <planeGeometry args={[14, 14]} />
+    </mesh>
+  )
+}
+
+const DUST_VERT = /* glsl */ `
+  uniform float uTime;
+  uniform vec2 uMouse;
+  uniform float uTop;
+  uniform float uDrop;
+  attribute vec4 seed;
+  varying float vLit;
+  void main() {
+    vec3 p = position;
+    // slow fall and sway; wraps top to bottom so the beam never empties
+    float fall = mod(p.y - uTime * (.05 + seed.x * .08) - uTop, uDrop) + uTop - uDrop;
+    p.y = fall;
+    p.x += sin(uTime * (.2 + seed.y * .3) + seed.z * 6.28) * .35;
+    p.z += cos(uTime * (.17 + seed.x * .25) + seed.w * 6.28) * .35;
+    // lit only inside the cone
+    float h = clamp((uTop - p.y) / uDrop, 0., 1.);
+    float rad = .14 + 5.4 * h;
+    float d = length(p.xz - vec2(0., -.4));
+    vLit = smoothstep(rad, rad * .55, d) * (.2 + .8 * pow(seed.w, 3.));
+    vec4 mv = modelViewMatrix * vec4(p, 1.);
+    vec4 clip = projectionMatrix * mv;
+    // the cursor stirs the air: motes near it on screen are pushed aside
+    vec2 ndc = clip.xy / clip.w;
+    vec2 away = ndc - uMouse;
+    float near = smoothstep(.22, 0., length(away));
+    clip.xy += normalize(away + 1e-4) * near * .12 * clip.w;
+    vLit *= 1. + near * 1.5;
+    gl_Position = clip;
+    gl_PointSize = (1.2 + seed.z * 2.2) * 70. / -mv.z;
+  }
+`
+const DUST_FRAG = /* glsl */ `
+  uniform float uOn;
+  varying float vLit;
+  void main() {
+    float r = length(gl_PointCoord - .5);
+    float a = smoothstep(.5, 0., r);
+    gl_FragColor = vec4(vec3(.85, 1., .6) * a * vLit * uOn * 1.4, 1.);
+  }
+`
+
+function BeamDust() {
+  const ref = useRef<THREE.Points>(null)
+  const count = W.tier === 'high' ? 1400 : 700
+  const geo = useMemo(() => {
+    const pos = new Float32Array(count * 3)
+    const seed = new Float32Array(count * 4)
+    for (let i = 0; i < count; i++) {
+      const h = Math.random()
+      const a = Math.random() * Math.PI * 2
+      // most motes inside the cone, a few drifting just outside it
+      const r = (0.14 + 5.4 * h) * Math.sqrt(Math.random()) * 1.25
+      pos.set([Math.cos(a) * r, LAMP_Y - h * 13.6, -0.4 + Math.sin(a) * r], i * 3)
+      seed.set([Math.random(), Math.random(), Math.random(), Math.random()], i * 4)
+    }
+    const g = new THREE.BufferGeometry()
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+    g.setAttribute('seed', new THREE.BufferAttribute(seed, 4))
+    return g
+  }, [count])
+  const mat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        vertexShader: DUST_VERT,
+        fragmentShader: DUST_FRAG,
+        uniforms: { uTime: { value: 0 }, uMouse: { value: new THREE.Vector2(9, 9) }, uOn: { value: 0 }, uTop: { value: LAMP_Y }, uDrop: { value: 13.6 } },
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        toneMapped: false,
+      }),
+    [],
+  )
+  useEffect(() => () => (geo.dispose(), mat.dispose()), [geo, mat])
+  useFrame((state) => {
+    const on = heroOn()
+    if (ref.current) ref.current.visible = on > 0.005
+    mat.uniforms.uOn.value = on
+    mat.uniforms.uTime.value = W.reduce ? 0 : state.clock.elapsedTime
+    mat.uniforms.uMouse.value.set(W.px, -W.py)
+  })
+  return <points ref={ref} geometry={geo} material={mat} frustumCulled={false} renderOrder={2} />
 }

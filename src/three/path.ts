@@ -34,7 +34,7 @@ type Key = {
  * faded out, which is where the camera relocates back to the studio side.
  */
 const ALL_KEYS: Key[] = [
-  /* 0  the camera, facing you   */ { pos: [0, 0, 34], tgt: [0, 0, 0], fov: 30 },
+  /* 0  the stage, from the floor */ { pos: [0, -1.5, 34], tgt: [0, 1.2, 0], fov: 30 },
   /* 1  at the glass             */ { pos: [0, 0, 5.4], tgt: [0, 0, -30], fov: 52 }, // just ahead of the front element (z 4.5)
   /* 2  the crowded category     */ { pos: [7, 2.2, -16], tgt: [-2, 1.4, -26], fov: 46 },
   /* 3  the turn                 */ { pos: [0, 2.0, -26], tgt: [0, 1.6, -38], fov: 44 },

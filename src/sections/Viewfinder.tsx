@@ -30,16 +30,15 @@ export function Viewfinder() {
       <span className="absolute left-1/2 top-1/2 h-3 w-px -translate-x-1/2 -translate-y-1/2 bg-paper/25" />
       <span className="absolute left-1/2 top-1/2 h-px w-3 -translate-x-1/2 -translate-y-1/2 bg-paper/25" />
 
-      <p className="label absolute left-1/2 top-[74px] flex -translate-x-1/2 items-center gap-3 text-[0.62rem] text-paper/70">
-        <span className="vf-rec inline-block h-[7px] w-[7px] rounded-full bg-[#ff3b2f]" />
-        REC
-        <span ref={tc} className="tabular-nums text-paper/90">00:00:00:00</span>
-      </p>
       <p className="label absolute right-[18px] top-1/2 origin-center -translate-y-1/2 translate-x-1/2 rotate-90 whitespace-nowrap text-[0.58rem] text-paper/45">
         24 FPS &nbsp;·&nbsp; 180° &nbsp;·&nbsp; ISO 800 &nbsp;·&nbsp; T2.1 &nbsp;·&nbsp; 35MM &nbsp;·&nbsp; 2.39:1
       </p>
-      <p className="label absolute left-[18px] top-1/2 origin-center -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap text-[0.58rem] text-paper/45">
-        A-CAM &nbsp;·&nbsp; FOCUS FOLLOWS CURSOR
+      {/* the edges are the one place no section puts copy */}
+      <p className="label absolute left-[18px] top-1/2 flex origin-center -translate-x-1/2 -translate-y-1/2 -rotate-90 items-center gap-3 whitespace-nowrap text-[0.58rem] text-paper/45">
+        <span className="vf-rec inline-block h-[6px] w-[6px] rounded-full bg-[#ff3b2f]" />
+        <span className="text-paper/75">REC</span>
+        <span ref={tc} className="tabular-nums text-paper/90">00:00:00:00</span>
+        &nbsp;·&nbsp; A-CAM &nbsp;·&nbsp; FOCUS FOLLOWS CURSOR
       </p>
     </div>
   )

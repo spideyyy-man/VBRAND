@@ -81,9 +81,9 @@ const FRAG = /* glsl */ `
 
     // bloom off the mip chain: only what runs hot
     vec3 b = vec3(0);
-    b += max(textureLod(tColor, uv, 3.).rgb - .85, 0.) * .5;
-    b += max(textureLod(tColor, uv, 4.).rgb - .7, 0.) * .65;
-    b += max(textureLod(tColor, uv, 5.).rgb - .55, 0.) * .8;
+    b += max(textureLod(tColor, uv, 3.).rgb - 1.1, 0.) * .45;
+    b += max(textureLod(tColor, uv, 4.).rgb - .85, 0.) * .6;
+    b += max(textureLod(tColor, uv, 5.).rgb - .6, 0.) * .8;
     b += max(textureLod(tColor, uv, 6.).rgb - .45, 0.) * .9;
     col += b;
 
