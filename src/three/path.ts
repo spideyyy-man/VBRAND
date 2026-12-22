@@ -14,6 +14,13 @@ export const W = {
   reduce: false,
   /** the opening work light, 0 (dark) to 1 (caught); Post drives exposure from it */
   light: 0,
+  /** premise pin progress (0..1 over its beats, <0 before), its board's screen rect [left, top, w, h] in px, and the storm's zoom blur */
+  premise: -1,
+  board: [0, 0, 0, 0] as [number, number, number, number],
+  zoom: 0,
+  /** a rack focus a stage can pull: distance to hold focus at, and how much it overrides the cursor (0..1) */
+  hold: 0,
+  holdK: 0,
   tier: 'low' as 'low' | 'high',
 }
 

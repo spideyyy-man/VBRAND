@@ -47,7 +47,7 @@ export function Position() {
 
   return (
     // pulled up a screen so it lies over the end of the premise: the lens shuts on the premise, opens here
-    <section data-act="position" data-pinned aria-labelledby="position-title" className="relative z-10 -mt-[100svh]">
+    <section data-act="position" data-act-offset="0.8" data-pinned aria-labelledby="position-title" className="relative z-10 -mt-[100svh]">
       {/* the reel link lands once the iris is open */}
       <span id="position" aria-hidden className="absolute left-0 top-[50svh] h-px w-px" />
       <LensCut track={track} pin={pin} prev="#problem .premise" />

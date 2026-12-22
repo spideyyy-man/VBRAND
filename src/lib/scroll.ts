@@ -50,9 +50,10 @@ export function measureAnchors() {
   // markers nested inside sections. Use document-absolute geometry instead.
   // inside main only: an act marker anywhere else (an overlay, a follower) would shift every camera key
   const nodes = Array.from(document.querySelectorAll<HTMLElement>('main [data-act]'))
+  // data-act-offset (in screens) moves a scene's mark down its section: a scene cut in behind an iris is marked where the iris shuts
   anchors = nodes.map((el) => ({
     id: el.dataset.act ?? '',
-    top: Math.round(docTop(el)),
+    top: Math.round(docTop(el) + Number(el.dataset.actOffset ?? 0) * window.innerHeight),
   }))
   anchors.sort((a, b) => a.top - b.top)
   read()

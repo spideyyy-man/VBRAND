@@ -562,49 +562,11 @@ section[data-off] *, section[data-off] *::before, section[data-off] *::after,
 @media (prefers-reduced-motion: reduce) { .hero-play { animation: none; } }
 
 /* ---- premise: the feed and its three beats ---- */
-.feed-card { display: flex; flex-direction: column; gap: 6px; }
-.feed-thumb {
-  position: relative; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden;
-  background: #161616 center / cover no-repeat;
-  transition: filter .9s ease calc(var(--i) * 45ms);
-}
-.feed-dur {
-  position: absolute; left: 6px; top: 6px; padding: 1px 5px; border-radius: 3px;
-  background: rgb(0 0 0 / .55); font: 500 9px/1.4 ui-monospace, monospace; color: #f5f3ef;
-}
-.feed-sound {
-  position: absolute; right: 6px; top: 6px; display: flex; align-items: center; gap: 3px;
-  padding: 2px 5px; border-radius: 3px; background: rgb(0 0 0 / .55); color: #f5f3ef;
-}
-.feed-sound .spk { width: 11px; height: 11px; }
-.feed-bars { display: flex; align-items: flex-end; gap: 1px; height: 9px; }
-.feed-bars i { width: 2px; height: 12px; transform-origin: 50% 100%; background: #c6ff3d; animation: soundBar .5s ease-in-out infinite alternate; }
-.feed-bars i:nth-child(2) { animation-delay: -.2s; }
-.feed-bars i:nth-child(3) { animation-delay: -.35s; }
-.feed-prog { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #f5f3ef; transform-origin: left; animation: feedProg 5s linear infinite; }
-@keyframes feedProg { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.feed-title { position: relative; font-size: .78rem; line-height: 1.25; color: #f5f3ef; }
-.feed-title-a, .feed-title-b { display: block; transition: opacity .5s ease calc(var(--i) * 45ms), filter .5s ease calc(var(--i) * 45ms); }
-.feed-title-b { position: absolute; inset: 0; opacity: 0; color: rgb(245 243 239 / .7); }
-.feed-meta { font: 500 9px/1 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: rgb(245 243 239 / .62); }
-
 /* speaker: waves on, slash drawn in when muted */
 .spk-slash { stroke-dasharray: 12; stroke-dashoffset: 12; transition: stroke-dashoffset .5s ease; }
 .spk-wave { transition: opacity .35s ease; }
 .premise[data-mute='1'] .spk-slash, .beat[data-on] .beat-icon.spk .spk-slash { stroke-dashoffset: 0; }
 .premise[data-mute='1'] .spk-wave, .beat[data-on] .beat-icon.spk .spk-wave { opacity: 0; }
-.premise[data-mute='1'] .feed-bars i { animation-play-state: paused; height: 2px; background: rgb(245 243 239 / .4); }
-.premise[data-mute='1'] .feed-sound { color: #ff6a5a; }
-
-/* sameness: every shot greys into the same clip */
-.premise[data-same='1'] .feed-thumb { filter: grayscale(1) brightness(.5) contrast(.7); }
-.premise[data-same='1'] .feed-title-a { opacity: 0; filter: blur(4px); }
-.premise[data-same='1'] .feed-title-b { opacity: 1; }
-
-/* the scroll: the feed smears while it races */
-.feed-cols { transition: filter .4s ease, opacity .6s ease; }
-.premise[data-beat='0'] .feed-cols { opacity: .82; } /* was a blur over a full-screen moving feed: repainted every frame */
-.premise[data-beat='3'] .feed-cols { opacity: .22; }
 
 .feed-chip {
   position: absolute; right: 14px; top: 14px; z-index: 2; padding: 7px 11px; border-radius: 999px;
@@ -623,7 +585,7 @@ section[data-off] *, section[data-off] *::before, section[data-off] *::after,
 .premise[data-beat='1'] .feed-bigmute { opacity: 1; transform: none; }
 .premise[data-beat='1'] .feed-bigmute .spk-slash { color: #ff6a5a; stroke: #ff6a5a; }
 .feed-verdict {
-  position: absolute; inset: auto 8% 50% 8%; z-index: 2; transform: translateY(50%);
+  position: absolute; inset: auto 6% 5% 6%; z-index: 2; /* under the frame that lands in the board */
   font-family: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif; font-weight: 500;
   font-size: clamp(1.5rem, 3vw, 2.8rem); line-height: 1.02; letter-spacing: -0.03em; color: #f5f3ef; text-align: center;
   opacity: 0; transition: opacity .6s ease;
@@ -664,7 +626,7 @@ section[data-off] *, section[data-off] *::before, section[data-off] *::after,
   .beat-k { font-size: 1.35rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .feed-bars i, .feed-prog, .beat-icon--scroll span { animation: none; }
+  .beat-icon--scroll span { animation: none; }
 }
 
 /* pinned scenes: keep the 3D off the text side, same weight as Scene's scrim */
@@ -675,7 +637,8 @@ section[data-off] *, section[data-off] *::before, section[data-off] *::after,
 /* the lens cut scales these whole stages from script: kept on their own layers so a zoom composites instead of re-rasterising the stage every frame */
 .premise, .pframe-pin, .svc-pin { will-change: transform; }
 .svc-pin .pin-scrim { background: linear-gradient(90deg, rgba(16,16,16,.92) 0%, rgba(16,16,16,.84) 55%, rgba(16,16,16,.7) 100%); }
-#problem .pin-scrim { background: linear-gradient(90deg, rgba(16,16,16,.92) 0%, rgba(16,16,16,.9) 55%, rgba(16,16,16,.84) 100%); }
+/* the storm is the feed: the scrim holds only behind the heading and the beats */
+#problem .pin-scrim { background: linear-gradient(180deg, rgba(16,16,16,.7) 0%, rgba(16,16,16,0) 32%), linear-gradient(90deg, rgba(16,16,16,.1) 0%, rgba(16,16,16,.1) 52%, rgba(16,16,16,.78) 64%, rgba(16,16,16,.85) 100%); }
 
 /* ---- position: one frame under the heading, the principles beside it ---- */
 .pf { display: flex; min-height: 0; flex: 1; flex-direction: column; opacity: .35; transition: opacity .8s ease; }

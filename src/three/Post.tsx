@@ -32,6 +32,8 @@ const FRAG = /* glsl */ `
   uniform float uExposure;
   uniform float uSpeed;
   uniform float uDof;
+  uniform float uHold;
+  uniform float uHoldK;
   varying vec2 vUv;
 
   float dist(vec2 uv) {
@@ -54,7 +56,7 @@ const FRAG = /* glsl */ `
       float d = dist(uFocus + o);
       if (d < 60.) { f += d; n += 1.; }
     }
-    float focus = n > 0. ? f / n : 44.;
+    float focus = mix(n > 0. ? f / n : 44., uHold, uHoldK);
     float here = dist(uv);
     float coc = clamp(abs(here - focus) / max(focus, .1) * .8, 0., 1.) * uDof;
     float lod = coc * 2.6;
@@ -142,6 +144,8 @@ export function Post() {
         uExposure: { value: 0 },
         uSpeed: { value: 0 },
         uDof: { value: 1 },
+        uHold: { value: 0 },
+        uHoldK: { value: 0 },
       },
       depthTest: false,
       depthWrite: false,
@@ -176,9 +180,11 @@ export function Post() {
     const v = delta > 0 ? Math.abs(W.f - L.f) / delta : 0
     L.f = W.f
     L.speed += (Math.min(1, v * 0.9) - L.speed) * (1 - Math.exp(-delta * 8))
-    u.uSpeed.value = W.reduce ? 0 : L.speed
+    u.uSpeed.value = W.reduce ? 0 : Math.max(L.speed, W.zoom)
     u.uDof.value = W.reduce ? 0 : 1
     u.uExposure.value = W.light
+    u.uHold.value = W.hold
+    u.uHoldK.value = W.holdK
 
     gl.setRenderTarget(rt)
     gl.render(scene, camera)

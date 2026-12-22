@@ -2,32 +2,17 @@ import { box, whileNear } from '../lib/whileNear'
 import { useEffect, useRef, useState } from 'react'
 import { OPENING } from '../content/narrative'
 import { S } from '../lib/scroll'
+import { W } from '../three/path'
 
 /**
  * The premise, told on the feed itself.
  *
- * The board is a live feed of the stock shots every brand reaches for. The
+ * The feed itself is the 3D storm behind the copy (three/stages/premise). The
  * section pins while the three beats play out on it in turn: the feed races
  * (the scroll), the sound dies (the mute), and every shot turns into the same
- * grey clip (the sameness). The closing line lands on what is left.
+ * grey clip (the sameness). On the verdict one frame lands in the board, which
+ * is why this writes its pin progress and the board's screen rect to W.
  */
-const SHOTS = [
-  { k: 'Hands on the rig', t: '0:06' },
-  { k: 'Gear close-up', t: '0:04' },
-  { k: 'Viewfinder shot', t: '0:03' },
-  { k: 'Coffee pour', t: '0:08' },
-  { k: 'Office at night', t: '0:05' },
-  { k: 'Product on velvet', t: '0:04' },
-  { k: 'Lifestyle portrait', t: '0:03' },
-  { k: 'Slow-motion smile', t: '0:07' },
-  { k: 'Macro texture', t: '0:02' },
-  { k: 'Golden-hour skyline', t: '0:09' },
-  { k: 'Behind the scenes', t: '0:06' },
-  { k: 'Monitor glow', t: '0:05' },
-]
-const COLUMNS = [0, 1, 2].map((c) => SHOTS.map((s, i) => ({ ...s, i })).filter((s) => s.i % 3 === c))
-const SPEED = [1, 1.3, 0.82]
-
 function Speaker({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={`spk ${className}`} aria-hidden>
@@ -61,7 +46,7 @@ function BeatIcon({ i }: { i: number }) {
 export function Problem() {
   const track = useRef<HTMLDivElement>(null)
   const pin = useRef<HTMLDivElement>(null)
-  const cols = useRef<(HTMLDivElement | null)[]>([])
+  const board = useRef<HTMLDivElement>(null)
   const speedOut = useRef<HTMLSpanElement>(null)
   const [beat, setBeat] = useState(-1)
 
@@ -70,13 +55,7 @@ export function Problem() {
     const pn = pin.current
     if (!tr || !pn) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let last = performance.now(), off = 0, speed = 28, cur = -2, lastOut = ''
-    // column heights only change on resize; reading them per frame forced a layout every frame
-    let halves: number[] = []
-    const measure = () => (halves = cols.current.map((c) => (c ? c.scrollHeight / 2 : 0)))
-    measure()
-    addEventListener('resize', measure)
-    document.fonts?.ready.then(measure).catch(() => {})
+    let last = performance.now(), speed = 28, cur = -2, lastOut = ''
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
@@ -93,13 +72,15 @@ export function Problem() {
         // the feed: idles, races on the scroll beat (and with the visitor's own flick), slows after
         const goal = reduce ? 0 : b === 0 ? 300 + Math.min(600, Math.abs(S.vel) * 900) : b >= 3 ? 10 : 30
         speed += (goal - speed) * Math.min(1, dt * 3)
-        off += speed * dt
-        cols.current.forEach((c, i) => {
-          if (!c) return
-          const half = halves[i] || 0
-          const y = half ? (off * SPEED[i]) % half : 0
-          c.style.transform = `translate3d(0, ${(-y).toFixed(1)}px, 0)`
-        })
+        W.premise = t
+        // where the landing frame goes; read live, as the lens cut scales the board on the way out. Only near the verdict: it costs a style flush
+        if (t > 0.6 && board.current) {
+          const q = board.current.getBoundingClientRect()
+          W.board[0] = q.left
+          W.board[1] = q.top
+          W.board[2] = q.width
+          W.board[3] = q.height
+        }
         // its last screen sits under position's iris: the hidden feed's loops stop there (see section[data-off] in index.css)
         const idle = r.bottom < vh
         if (idle !== pn.hasAttribute('data-off')) pn.toggleAttribute('data-off', idle)
@@ -107,11 +88,7 @@ export function Problem() {
         if (out !== lastOut && speedOut.current) speedOut.current.textContent = lastOut = out
       }
     }
-    const stop = whileNear(tr, tick)
-    return () => {
-      stop()
-      removeEventListener('resize', measure)
-    }
+    return whileNear(tr, tick)
   }, [])
 
   const beats = OPENING.problem.beats
@@ -142,39 +119,7 @@ export function Problem() {
                   Live · 12 shots
                 </p>
               </div>
-              <div aria-hidden className="feed relative min-h-0 flex-1 overflow-hidden rounded-[6px] border border-paper/12 bg-[#0b0b0b]">
-                <div className="feed-cols grid h-full grid-cols-3 gap-3 p-3">
-                  {COLUMNS.map((col, ci) => (
-                    <div key={ci} className="min-h-0 overflow-hidden">
-                      <div ref={(el) => {
-                        cols.current[ci] = el
-                      }} className="flex flex-col gap-3 will-change-transform">
-                        {[...col, ...col].map((s, n) => (
-                          <div key={n} className="feed-card" style={{ ['--i' as string]: s.i }}>
-                            <div className="feed-thumb" style={{ backgroundImage: `url(/img/feed/${String(s.i).padStart(2, '0')}.jpg)` }}>
-                              <span className="feed-dur">{s.t}</span>
-                              <span className="feed-sound">
-                                <Speaker />
-                                <span className="feed-bars">
-                                  <i /><i /><i />
-                                </span>
-                              </span>
-                              <span className="feed-prog" style={{ animationDelay: `${-s.i * 0.7}s` }} />
-                            </div>
-                            <p className="feed-title">
-                              <span className="feed-title-a">{s.k}</span>
-                              <span className="feed-title-b">Stock B-roll</span>
-                            </p>
-                            <p className="feed-meta">@brand · Sponsored</p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#0b0b0b] to-transparent" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0b0b0b] to-transparent" />
-
+              <div ref={board} aria-hidden className="feed relative min-h-0 flex-1 overflow-hidden rounded-[6px] border border-paper/12">
                 {/* what each beat does to the feed */}
                 <span className="feed-chip feed-chip--scroll">
                   ▲ <span ref={speedOut}>0.3</span> posts / sec
