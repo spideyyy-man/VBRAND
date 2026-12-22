@@ -48,7 +48,8 @@ export function measureAnchors() {
   pageH = 0
   // offsetTop is relative to the nearest positioned ancestor, which is wrong for
   // markers nested inside sections. Use document-absolute geometry instead.
-  const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-act]'))
+  // inside main only: an act marker anywhere else (an overlay, a follower) would shift every camera key
+  const nodes = Array.from(document.querySelectorAll<HTMLElement>('main [data-act]'))
   anchors = nodes.map((el) => ({
     id: el.dataset.act ?? '',
     top: Math.round(docTop(el)),

@@ -48,7 +48,7 @@ export function Cursor() {
         mag.style.translate = `${((x - mx) * 0.18).toFixed(1)}px ${((y - my) * 0.18).toFixed(1)}px`
       }
       const zone = t?.closest<HTMLElement>('[data-zone], [data-act]')
-      el.dataset.act = zone?.dataset.zone ?? zone?.dataset.act ?? ''
+      el.dataset.over = zone?.dataset.zone ?? zone?.dataset.act ?? ''
       el.style.opacity = '1'
       if (dot.current) {
         dot.current.style.opacity = '1'

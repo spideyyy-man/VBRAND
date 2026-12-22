@@ -1,5 +1,5 @@
-import { Suspense } from 'react'
-import { ClosingStage, LensCamera, MarkStage, StudioStage } from './stages/mark'
+import { ClosingStage, StudioStage } from './stages/mark'
+import { OpeningStage } from './stages/opening'
 import { ProblemStage } from './stages/story'
 import { Reel } from './stages/reel'
 
@@ -20,10 +20,7 @@ import { Reel } from './stages/reel'
 export function World() {
   return (
     <>
-      <MarkStage />
-      <Suspense fallback={null}>
-        <LensCamera />
-      </Suspense>
+      <OpeningStage />
       <ProblemStage />
       {/* position reads on the lit floor alone; the pillars cut through its list */}
       {/* services carries its own photography; a 3D prop there only fought the copy */}

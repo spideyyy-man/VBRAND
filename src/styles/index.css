@@ -527,7 +527,7 @@ section[data-off] *, section[data-off] *::before, section[data-off] *::after,
   transition: transform .5s var(--ease-out), border-radius .5s var(--ease-out), background-color .4s, border-color .4s, opacity .4s;
 }
 /* over the film sections the ring becomes a viewfinder: four corners, no circle */
-.cursor-follow[data-act='services']::before, .cursor-follow[data-act='art']::before, .cursor-follow[data-act='content']::before, .cursor-follow[data-act='process']::before {
+.cursor-follow[data-over='services']::before, .cursor-follow[data-over='art']::before, .cursor-follow[data-over='content']::before, .cursor-follow[data-over='process']::before {
   border-radius: 0; border-color: transparent;
   --m: linear-gradient(#fff, #fff);
   background: var(--m) 0 0 / 9px 1px, var(--m) 0 0 / 1px 9px, var(--m) 100% 0 / 9px 1px, var(--m) 100% 0 / 1px 9px,
@@ -1070,3 +1070,8 @@ section[data-off] *, section[data-off] *::before, section[data-off] *::after,
 @media (prefers-reduced-motion: reduce) {
   .qf-track { height: 100svh; }
 }
+
+/* the REC light: on, a beat off, like a monitor's tally */
+.vf-rec { animation: vfRec 1.6s steps(1, end) infinite; box-shadow: 0 0 8px rgba(255, 59, 47, 0.7); }
+@keyframes vfRec { 0%, 62% { opacity: 1; } 63%, 100% { opacity: 0.15; } }
+@media (prefers-reduced-motion: reduce) { .vf-rec { animation: none; } }

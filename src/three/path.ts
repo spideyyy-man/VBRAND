@@ -12,6 +12,8 @@ export const W = {
   px: 0,
   py: 0,
   reduce: false,
+  /** the opening work light, 0 (dark) to 1 (caught); Post drives exposure from it */
+  light: 0,
   tier: 'low' as 'low' | 'high',
 }
 

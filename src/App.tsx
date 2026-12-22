@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, lazy, Suspense } from 'react'
 import { Nav } from './sections/Nav'
 import { Cursor } from './sections/Cursor'
+import { Viewfinder } from './sections/Viewfinder'
 import { Intro } from './sections/Intro'
 import { Hero } from './sections/Hero'
 import { Problem } from './sections/Problem'
@@ -162,6 +163,7 @@ export default function App() {
           <Experience />
         </Suspense>
       )}
+      <Viewfinder />
       <Cursor />
       <Nav booted={booted} />
 

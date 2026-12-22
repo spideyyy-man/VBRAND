@@ -3,6 +3,8 @@ import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { W } from './path'
 
+const FOG = new THREE.Color('#101010')
+
 /** Vertical gradient skydome so no frame is ever flat black. */
 function atmosphereTexture() {
   const c = document.createElement('canvas')
@@ -75,6 +77,7 @@ function floorTexture() {
 
 export function Atmosphere() {
   const camera = useThree((s) => s.camera)
+  const scene = useThree((s) => s.scene)
   const skyRef = useRef<THREE.Mesh>(null)
   const floorRef = useRef<THREE.Mesh>(null)
 
@@ -95,7 +98,15 @@ export function Atmosphere() {
   )
 
   useFrame(() => {
-    if (skyRef.current) skyRef.current.position.copy(camera.position)
+    const sky = skyRef.current
+    if (sky) {
+      sky.position.copy(camera.position)
+      // the opening is a black soundstage; the haze comes up once we are through the lens
+      const k = 0.2 + 0.8 * THREE.MathUtils.smoothstep(W.f, 0.9, 1.3)
+      ;(sky.material as THREE.MeshBasicMaterial).color.setScalar(k)
+      // the fog goes black with it, or the far floor reads as grey concrete
+      if (scene.fog) scene.fog.color.copy(FOG).multiplyScalar(k)
+    }
     if (floorRef.current && !W.reduce) {
       // keep the floor centred under the camera so it reads as endless
       floorRef.current.position.x = camera.position.x
