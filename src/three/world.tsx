@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import { ClosingStage, LensCamera, MarkStage, StudioStage } from './stages/mark'
 import { ProblemStage } from './stages/story'
+import { Reel } from './stages/reel'
 
 /**
  * The 10-scene environment set (the other stages are kept in their files but unmounted).
@@ -27,6 +28,8 @@ export function World() {
       {/* position reads on the lit floor alone; the pillars cut through its list */}
       {/* services carries its own photography; a 3D prop there only fought the copy */}
       {/* formats carries its own camera-to-posts film; the 3D eight-frame wall fought it */}
+      {/* the travel between services, craft and formats runs past the work */}
+      <Reel />
       <StudioStage />
       <ClosingStage />
     </>
