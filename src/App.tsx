@@ -164,6 +164,11 @@ export default function App() {
         </Suspense>
       )}
       <Viewfinder />
+      {/* the editor's cuts between sections draw here (lib/useReveals: useFlythrough) */}
+      <div id="cutfx" aria-hidden className="pointer-events-none fixed inset-0 z-[35]" style={{ visibility: 'hidden' }}>
+        <i className="cut-whip" />
+        <i className="cut-leak" />
+      </div>
       <Cursor />
       <Nav booted={booted} />
 

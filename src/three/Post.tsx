@@ -34,6 +34,7 @@ const FRAG = /* glsl */ `
   uniform float uDof;
   uniform float uHold;
   uniform float uHoldK;
+  uniform float uWhip;
   varying vec2 vUv;
 
   float dist(vec2 uv) {
@@ -79,6 +80,13 @@ const FRAG = /* glsl */ `
       vec3 z = vec3(0);
       for (int i = 1; i <= 6; i++) z += textureLod(tColor, uv - c * uSpeed * .09 * float(i) / 6., 1.).rgb;
       col = mix(col, z / 6., clamp(uSpeed * 1.6, 0., .85));
+    }
+
+    // whip pan: the world smears sideways
+    if (uWhip > .01) {
+      vec3 w = vec3(0);
+      for (int i = -6; i <= 6; i++) w += textureLod(tColor, uv + vec2(float(i) * uWhip * .018, 0.), 1.).rgb;
+      col = mix(col, w / 13., clamp(uWhip * 1.4, 0., 1.));
     }
 
     // bloom off the mip chain: only the light sources themselves; a low threshold hazed every lit surface
@@ -144,6 +152,7 @@ export function Post() {
         uDof: { value: 1 },
         uHold: { value: 0 },
         uHoldK: { value: 0 },
+        uWhip: { value: 0 },
       },
       depthTest: false,
       depthWrite: false,
@@ -183,6 +192,7 @@ export function Post() {
     u.uExposure.value = W.light
     u.uHold.value = W.hold
     u.uHoldK.value = W.holdK
+    u.uWhip.value = W.reduce ? 0 : W.whip
 
     gl.setRenderTarget(rt)
     gl.render(scene, camera)

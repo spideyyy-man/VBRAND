@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import gsap from 'gsap'
 import { onScroll } from './scroll'
 import { box } from './whileNear'
+import { W } from '../three/path'
 
 /*
  * No ScrollTrigger here: on every scroll tick it read pageYOffset after the pinned sections
@@ -75,31 +76,97 @@ export function useFlythrough() {
     }))
     const smooth = (v: number) => v * v * (3 - 2 * v)
     const clamp = (v: number) => Math.min(1, Math.max(0, v))
+    // an editor's cut, named on the incoming section: data-cut="rack" | "whip" | "leak"; anything else flies through
+    const cutOf = (i: number) => (i >= 0 && i < secs.length ? secs[i].dataset.cut ?? '' : '')
+    const fx = document.getElementById('cutfx')
+    let lastFx = ''
     const unsub = onScroll((s) => {
-      for (const it of items) {
+      let whip = 0
+      let whipDir = 0
+      let leak = 0
+      for (const [idx, it] of items.entries()) {
         const b = box(it.sec)
         const e = it.enter ? smooth(clamp(b.top / s.vh)) : 0 // 1 while still deep, 0 once landed
         const k = it.exit ? clamp(1 - b.bottom / s.vh) : 0 // 0 in place, 1 once past the lens
         const kk = k * k
+        const cin = it.enter ? cutOf(idx) : ''
+        const cout = it.exit ? cutOf(idx + 1) : ''
+        // the cut's own moment, 0..1..0 across the hand-over, read from whichever side is moving
+        if (cin === 'whip' && e) {
+          whip = Math.max(whip, Math.sin(Math.PI * (1 - e)))
+          whipDir = 1 - e
+        }
+        if (cout === 'whip' && k) {
+          whip = Math.max(whip, Math.sin(Math.PI * k))
+          whipDir = k
+        }
+        if (cin === 'leak' && e) leak = Math.max(leak, Math.sin(Math.PI * (1 - e)))
+        if (cout === 'leak' && k) leak = Math.max(leak, Math.sin(Math.PI * k))
         // off screen it needs no styling (and a scaled layer per far section would cost memory)
         const key = b.top < s.vh && b.bottom > 0 && (e || kk) ? `${e.toFixed(3)}|${kk.toFixed(3)}` : ''
         if (key === it.last) continue
         it.last = key
         const st = it.sec.style
         if (!key) {
-          st.transform = st.opacity = st.transformOrigin = st.zIndex = st.willChange = ''
+          st.transform = st.opacity = st.transformOrigin = st.zIndex = st.willChange = st.filter = ''
           continue
         }
         st.willChange = 'transform, opacity'
         st.transformOrigin = `50% ${(s.vh / 2 - b.top).toFixed(0)}px` // the centre of the screen, not of the section
-        st.transform = `scale(${((1 - 0.36 * e) * (1 + 0.55 * kk)).toFixed(4)})`
-        st.opacity = String((clamp((1 - e) / 0.7) * (1 - kk)).toFixed(3))
         st.zIndex = kk ? '11' : '' // the scene passing the camera is the nearer one
+        // each side of a hand-over moves the way its cut does
+        const parts: string[] = []
+        let op = 1
+        let blur = 0
+        if (e) {
+          if (cin === 'whip') {
+            parts.push(`translate3d(${(e * e * 70).toFixed(2)}vw,0,0) skewX(${(-e * 6).toFixed(2)}deg)`)
+            op *= clamp((1 - e) / 0.5)
+          } else if (cin === 'leak') {
+            parts.push(`scale(${(1 + 0.04 * e).toFixed(4)})`)
+            op *= 1 - e
+          } else if (cin === 'rack') {
+            parts.push(`scale(${(1 + 0.03 * e).toFixed(4)})`)
+            op *= clamp((1 - e) / 0.6)
+            blur = Math.max(blur, e)
+          } else {
+            parts.push(`scale(${(1 - 0.36 * e).toFixed(4)})`)
+            op *= clamp((1 - e) / 0.7)
+          }
+        }
+        if (k) {
+          if (cout === 'whip') {
+            parts.push(`translate3d(${(-kk * 70).toFixed(2)}vw,0,0) skewX(${(-k * 6).toFixed(2)}deg)`)
+            op *= 1 - kk
+          } else if (cout === 'leak') {
+            parts.push(`scale(${(1 + 0.05 * k).toFixed(4)})`)
+            op *= 1 - k
+          } else if (cout === 'rack') {
+            op *= 1 - kk
+            blur = Math.max(blur, k)
+          } else {
+            parts.push(`scale(${(1 + 0.55 * kk).toFixed(4)})`)
+            op *= 1 - kk
+          }
+        }
+        st.transform = parts.join(' ')
+        st.opacity = op.toFixed(3)
+        // the focus racks off one scene onto the next; stepped, so the blur re-rasterises a handful of times, not every frame
+        st.filter = blur > 0.05 ? `blur(${Math.ceil(blur * 6) * 2}px)` : ''
+      }
+      W.whip = whip
+      const f = `${whip.toFixed(3)}|${whipDir.toFixed(3)}|${leak.toFixed(3)}`
+      if (fx && f !== lastFx) {
+        lastFx = f
+        fx.style.setProperty('--whip', whip.toFixed(3))
+        fx.style.setProperty('--wx', `${(whipDir * -100).toFixed(1)}%`)
+        fx.style.setProperty('--leak', leak.toFixed(3))
+        fx.style.visibility = whip || leak ? '' : 'hidden'
       }
     })
     return () => {
       unsub()
-      items.forEach(({ sec: { style: st } }) => (st.transform = st.opacity = st.transformOrigin = st.zIndex = st.willChange = ''))
+      items.forEach(({ sec: { style: st } }) => (st.transform = st.opacity = st.transformOrigin = st.zIndex = st.willChange = st.filter = ''))
     }
   }, [])
 }

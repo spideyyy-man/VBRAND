@@ -141,7 +141,7 @@ export function Services() {
 
   return (
     // pulled up a screen so it lies over the end of the position: the lens shuts there, opens here
-    <section data-act="services" data-pinned aria-labelledby="services-title" className="relative z-10 -mt-[100svh]">
+    <section data-act="services" data-act-offset="0.8" data-pinned aria-labelledby="services-title" className="relative z-10 -mt-[100svh]">
       {/* nav jumps land once the iris is open; also what the nav watches for "you are here" */}
       <span id="services" aria-hidden className="pointer-events-none absolute bottom-0 left-0 top-[50svh] w-px" />
       <LensCut track={track} pin={pin} prev=".pframe-pin" cut="shutter" />

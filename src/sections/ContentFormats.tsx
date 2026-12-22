@@ -192,7 +192,7 @@ export function ContentFormats() {
   const words = CONTENT.claim.split(' ')
 
   return (
-    <section data-act="content" data-pinned id="content" aria-labelledby="content-title" className="relative z-10">
+    <section data-act="content" data-cut="whip" data-pinned id="content" aria-labelledby="content-title" className="relative z-10">
       <div ref={track} className="qf-track relative">
         <div ref={pin} data-in={inView ? '1' : ''} className="qf-pin sticky top-0 h-[100svh] overflow-hidden">
           {/* the claim first, in the centre */}

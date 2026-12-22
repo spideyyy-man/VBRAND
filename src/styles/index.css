@@ -1030,3 +1030,24 @@ section[data-off] *, section[data-off] *::before, section[data-off] *::after,
 .vf-rec { animation: vfRec 1.6s steps(1, end) infinite; box-shadow: 0 0 8px rgba(255, 59, 47, 0.7); }
 @keyframes vfRec { 0%, 62% { opacity: 1; } 63%, 100% { opacity: 0.15; } }
 @media (prefers-reduced-motion: reduce) { .vf-rec { animation: none; } }
+
+/* ---- the editor's cuts (lib/useReveals: useFlythrough drives --whip, --wx, --leak) ---- */
+#cutfx > i { position: absolute; inset: 0; display: block; }
+/* whip pan: the frame streaks sideways under a dark smear */
+.cut-whip {
+  opacity: var(--whip, 0);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 2.2vh, rgb(245 243 239 / .05) 2.2vh 2.5vh, transparent 2.5vh 6vh),
+    linear-gradient(90deg, rgb(12 12 12 / .1), rgb(12 12 12 / .75) 45%, rgb(12 12 12 / .75) 55%, rgb(12 12 12 / .1));
+  transform: translateX(var(--wx, 0%)) scaleX(2);
+}
+/* light leak: warm film-edge light blooming over the dissolve */
+.cut-leak {
+  opacity: var(--leak, 0);
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(55% 75% at 8% 28%, rgb(255 128 40 / .85), transparent 62%),
+    radial-gradient(45% 60% at 92% 78%, rgb(255 64 32 / .6), transparent 66%),
+    radial-gradient(35% 45% at 46% 52%, rgb(255 226 170 / .55), transparent 70%);
+  transform: translateX(calc((1 - var(--leak, 0)) * -6%));
+}

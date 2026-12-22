@@ -200,7 +200,7 @@ export function ArtDirection() {
   const words = ART_DIRECTION.claim.split(' ')
 
   return (
-    <section data-act="art" data-pinned id="art" aria-labelledby="art-title" className="relative z-10">
+    <section data-act="art" data-cut="rack" data-pinned id="art" aria-labelledby="art-title" className="relative z-10">
       <div ref={track} className="relative h-[420svh]">
         <div ref={pin} data-in={inView ? '1' : ''} className="art-pin sticky top-0 h-[100svh] overflow-hidden">
           {/* the point first, in the centre: what a budget actually buys */}

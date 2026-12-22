@@ -11,6 +11,7 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
     <section
       id="work"
       data-act="work"
+      data-cut="leak"
       className="relative z-10 bg-paper py-[12vh] text-obsidian"
       aria-labelledby="work-title"
     >
