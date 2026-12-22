@@ -34,13 +34,15 @@ const smooth = (a: number, b: number, v: number) => {
  * pointer wipes between the two. One decoder; the canvas just copies its frames.
  */
 function Take({ p, on, videoRef }: { p: (typeof PLATES)[number]; on: boolean; videoRef: (el: HTMLVideoElement | null) => void }) {
-  const [open, setOpen] = useState(false)
+  // the active frame always shows the comparison: a hover-only reveal was missed as the frames switch sides
+  const open = on
+  const [hover, setHover] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const film = useRef<HTMLVideoElement | null>(null)
   const cv = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
-    if (!on) setOpen(false)
+    if (!on) setHover(false)
   }, [on])
 
   useEffect(() => {
@@ -48,31 +50,33 @@ function Take({ p, on, videoRef }: { p: (typeof PLATES)[number]; on: boolean; vi
     const ctx = c?.getContext('2d')
     if (!open || !c || !ctx) return
     let raf = 0
-    const draw = () => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const t0 = performance.now()
+    if (!hover) root.current?.style.setProperty('--x', '0.5') // reduced motion holds the seam mid-frame
+    const draw = (now: number) => {
       const v = film.current
       if (v && v.readyState >= 2) ctx.drawImage(v, 0, 0, c.width, c.height)
+      // left alone, the seam sweeps on its own; the pointer takes it over
+      if (!hover && !reduce) root.current?.style.setProperty('--x', (0.5 + 0.36 * Math.sin((now - t0) / 1400)).toFixed(4))
       raf = requestAnimationFrame(draw)
     }
-    draw()
+    raf = requestAnimationFrame(draw)
     return () => cancelAnimationFrame(raf)
-  }, [open])
+  }, [open, hover])
 
   const move = (e: RPE) => {
     const r = root.current?.getBoundingClientRect()
     if (r) root.current!.style.setProperty('--x', Math.min(0.96, Math.max(0.04, (e.clientX - r.left) / r.width)).toFixed(4))
   }
-  const enter = () => {
-    root.current?.style.setProperty('--x', '0.5')
-    if (on) setOpen(true)
-  }
-  const leave = () => setOpen(false)
+  const enter = () => on && setHover(true)
+  const leave = () => setHover(false)
 
   return (
     <div
       ref={root}
       data-open={open ? '1' : ''}
       data-k={p.k}
-      data-cursor={open ? '' : 'Compare'}
+      data-cursor={hover ? '' : 'Compare'}
       tabIndex={on ? 0 : -1}
       aria-label={`${p.k}. Without it: ${p.without.toLowerCase()}. What it cost: ${p.cost}`}
       onPointerEnter={enter}
