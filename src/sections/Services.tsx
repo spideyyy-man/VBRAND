@@ -5,6 +5,7 @@ import { SERVICES } from '../content/site'
 import { PRICING } from '../content/pricing'
 import { requestInquiry } from '../lib/inquiry'
 import { PICKS } from '../three/picks'
+import { W } from '../three/path'
 import { lenis } from '../lib/scroll'
 import { LensCut } from './LensCut'
 import { SCENES, ServiceScene } from './ServiceScenes'
@@ -58,15 +59,13 @@ export function Services() {
   const slot = useRef<HTMLDivElement>(null)
   const [idx, setIdx] = useState(0)
   const [hot, setHot] = useState<number | null>(null)
-  // footage rolls only while the pin is on screen: craft 01 used to play from page load, the last one long after leaving
-  const [live, setLive] = useState(false)
   const active = SERVICES[idx]
 
   useEffect(() => {
     const tr = track.current
     const pn = pin.current
     if (!tr || !pn) return
-    let cur = -1, wasLive = false
+    let cur = -1
     // progress goes only on the three things that show it: set on the pin, every element inside restyled each frame
     const scenes = pn.querySelectorAll<HTMLElement>('.svc-scene')
     const tabs = pn.querySelectorAll<HTMLElement>('.svc-tab')
@@ -74,11 +73,12 @@ export function Services() {
     const tick = () => {
       const r = box(tr)
       const vh = innerHeight
-      const nowLive = holdsCentre(r)
-      if (nowLive !== wasLive) setLive((wasLive = nowLive))
+      // footage rolls only while the pin holds the screen
+      W.svc.live = holdsCentre(r)
       if (r.bottom > -vh && r.top < vh * 2) {
+        const raw = -r.top / Math.max(1, r.height - vh)
         // the first tenth of the pin belongs to the iris opening, so craft 01 gets a full stretch after it
-        const t = Math.min(0.9999, Math.max(0, (-r.top / Math.max(1, r.height - vh) - LEAD) / (1 - LEAD)))
+        const t = Math.min(0.9999, Math.max(0, (raw - LEAD) / (1 - LEAD)))
         const k = Math.floor(t * N)
         if (k !== cur) {
           if (cur >= 0) cue('tick')
@@ -91,7 +91,21 @@ export function Services() {
         }
         const bp = (t * N - k).toFixed(3)
         for (const el of [scenes[k], tabs[k], prog]) el?.style.setProperty('--bp', bp)
-      }
+        // the 3D sets (three/stages/services): the camera holds on a craft, then cranes to the next over the last stretch of it
+        const go = k < N - 1 && !W.reduce ? Math.min(1, Math.max(0, (t * N - k - 0.72) / 0.28)) : 0
+        const tr = go * go * (3 - 2 * go)
+        W.svc.t = raw
+        W.svc.c = k + tr
+        // the crew's overlays leave with the camera and come back with the next set
+        pn.style.setProperty('--tr', Math.sin(Math.PI * tr).toFixed(3))
+        const q = scenes[k]?.querySelector('.sv-frame')?.getBoundingClientRect()
+        if (q) {
+          W.sf[0] = q.left
+          W.sf[1] = q.top
+          W.sf[2] = q.width
+          W.sf[3] = q.height
+        }
+      } else W.svc.t = -1
     }
     return whileNear(tr, tick)
   }, [])
@@ -152,10 +166,7 @@ export function Services() {
 
           {/* no card: one motion piece per craft is the page itself, wiped in and scrubbed by the scroll */}
           <div className="svc-stage pointer-events-none absolute inset-y-0 left-1/2 -z-[5] w-screen -translate-x-1/2 overflow-hidden">
-            {/* each craft lights the room in its own shot's colour */}
-            {SERVICES.map((s, i) => (
-              <div key={s.id} aria-hidden data-s={i === idx ? 'on' : ''} className="svc-bg" style={{ backgroundImage: `url(${SCENES[s.id].poster.replace('/crafts/', '/crafts/soft/')})` }} />
-            ))}
+            {/* the room and the shots themselves are the 3D sets behind the page (three/stages/services) */}
             {SERVICES.map((s, i) => (
               <div
                 key={s.id}
@@ -165,7 +176,7 @@ export function Services() {
                 data-s={i === idx ? 'on' : i < idx ? 'past' : ''}
                 className="svc-scene"
               >
-                <ServiceScene id={s.id} on={live && i === idx} />
+                <ServiceScene id={s.id} />
               </div>
             ))}
             <span aria-hidden className="svc-prog" />

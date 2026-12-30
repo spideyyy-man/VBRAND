@@ -25,6 +25,9 @@ export const W = {
   /** position pin progress, its pass and pass progress, and its board's screen rect */
   pos: { t: -1, step: -1, bp: 0 },
   pf: [0, 0, 0, 0] as [number, number, number, number],
+  /** services pin progress (raw, <0 before), where the camera is along the eight sets (2.4 = craning from set 2 to 3), whether the pin holds the screen; and its frame's screen rect */
+  svc: { t: -1, c: 0, live: false },
+  sf: [0, 0, 0, 0] as [number, number, number, number],
   holdK: 0,
   tier: 'low' as 'low' | 'high',
 }

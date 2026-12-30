@@ -1,11 +1,12 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
 /**
  * One real shot per craft, with the overlay a crew would actually see on set.
  *
  * Overlays read `--bp` (0 → 1 across the craft's stretch of the pin), so they
- * play as you scroll and rewind when you scroll back. Only the craft on screen
- * plays its footage; the rest hold their poster frame.
+ * play as you scroll and rewind when you scroll back. The shot itself plays on the
+ * monitor of the craft's 3D set behind the page (three/stages/services); this frame is
+ * see-through and only carries what the crew sees over it.
  */
 
 const Chips = ({ items, cls = '' }: { items: string[]; cls?: string }) => (
@@ -52,25 +53,10 @@ export const SCENES: Record<string, { src: string; poster: string; label: string
   retainer: { src: '/video/first-take.mp4', poster: '/img/crafts/first-take.jpg', label: 'A clapperboard on set, the weeks of a month filling with shoot days' },
 }
 
-export function ServiceScene({ id, on }: { id: string; on: boolean }) {
-  const root = useRef<HTMLDivElement>(null)
-  const s = SCENES[id]
-
-  useEffect(() => {
-    const vids = root.current?.querySelectorAll('video') ?? []
-    const run = on && !matchMedia('(prefers-reduced-motion: reduce)').matches
-    vids.forEach((el) => {
-      if (!run) return el.pause()
-      if (!el.getAttribute('src')) el.src = s.src
-      el.currentTime = 0
-      el.play().catch(() => {})
-    })
-  }, [on, s.src])
-
+export function ServiceScene({ id }: { id: string }) {
   return (
-    <div ref={root} className="sv" data-k={id}>
+    <div className="sv" data-k={id}>
       <div className="sv-frame">
-        <video poster={s.poster} muted loop playsInline preload="none" className="sv-video" />
         {/* post: the same frame, flat as shot, wiped away by the scroll */}
         {/* the flat log side is a grade over the same footage: a second decoder halved the frame rate */}
         {id === 'post' && <i aria-hidden className="sv-log" />}
